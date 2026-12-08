@@ -1,0 +1,831 @@
+/*
+ * estilo.css – Horários de Missa em Itabira
+ * Visual sóbrio e solene, inspirado no missadiariabh.com: títulos serifados em
+ * maiúsculas espaçadas, texto sem serifa, botões retangulares azul-escuros,
+ * linhas finas e bastante espaço.
+ * Público: pessoas idosas no celular. Contraste de no mínimo 7:1 no texto,
+ * áreas de toque de 48px, nada escondido em menus de "três tracinhos".
+ * Tamanhos em rem: base de 20px (125% do padrão do navegador).
+ */
+
+/* ---------- Fontes (arquivos locais na pasta fonts/, licença OFL) ---------- */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-italico.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans-italico.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --serifa: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sem-serifa: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --azul: #1f3049;          /* botões, links e títulos (12:1 sobre o fundo) */
+  --azul-hover: #2e4566;
+  --texto: #222222;         /* 15:1 */
+  --cinza: #4f4f4f;         /* "já aconteceu": cinza, mas ainda 7,8:1 */
+  --vermelho: #7a1414;      /* "Atualizado em" e avisos (10:1) */
+  --fundo: #fafafa;         /* quase branco, como no modelo */
+  --linha: #d5d9df;         /* divisórias finas (decorativas) */
+  --linha-forte: #6b7686;   /* bordas de controles (4,6:1) */
+  --foco: #1f3049;
+  --foco-escuro: #ffd166;   /* foco sobre a faixa escura */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 125%; /* 20px */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sem-serifa);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+  overflow-wrap: break-word;
+}
+
+img, iframe { max-width: 100%; }
+
+a { color: var(--azul); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.faixa :focus-visible { outline-color: var(--foco-escuro); }
+/* Títulos e <main> recebem foco só por programa (ao escolher um dia):
+   não precisam de contorno, pois não são clicáveis. */
+main:focus, [tabindex="-1"]:focus { outline: none; }
+
+h1, h2, h3 { line-height: 1.25; color: var(--azul); }
+
+/* Texto só para leitor de tela */
+.sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---------- Pular para o conteúdo ---------- */
+.pular {
+  position: absolute;
+  left: 0.5rem;
+  top: -20rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--azul);
+  color: #fff;
+}
+.pular:focus { top: 0.5rem; outline-color: var(--foco-escuro); }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho { background: #fff; }
+.cabecalho-dentro {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.logo {
+  display: inline-block;
+  min-height: 48px;
+  color: var(--azul);
+  font-family: var(--serifa);
+  text-decoration: none;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.logo-1 {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  font-weight: 600;
+  padding-left: 0.15em;
+}
+.logo-linha { display: block; white-space: nowrap; }
+.logo-2 { font-size: 1.75rem; letter-spacing: 0.16em; font-weight: 600; }
+.logo-3 { font-size: 0.75rem; letter-spacing: 0.22em; font-weight: 600; }
+
+/* Menu: no celular, botões visíveis em duas colunas (nunca "três tracinhos").
+   Vira uma coluna só quando a letra fica grande demais (zoom). */
+.menu { flex: 1 1 100%; }
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6rem, calc(50% - 0.25rem))), 1fr));
+  gap: 0.5rem;
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 48px;
+  padding: 0.35rem 0.5rem;
+  text-align: center;
+  line-height: 1.25;
+  color: var(--azul);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 1px solid var(--linha-forte);
+}
+.menu a:hover { text-decoration: underline; }
+.menu a[aria-current="page"] {
+  background: #e9edf3;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* Telas largas: logo à esquerda, menu à direita, abas só com texto */
+@media (min-width: 56em) {
+  .menu { flex: 1 1 auto; }
+  .menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 1.75rem;
+  }
+  .menu a { border: 0; padding: 0 0.1rem; }
+  .menu a[aria-current="page"] { background: none; }
+}
+
+/* ---------- Faixa de destaque ---------- */
+.faixa {
+  color: #fff;
+  text-align: center;
+  background-color: #1b2333;
+  /* TROCAR FOTO: img/exemplo-faixa.svg é uma ilustração de exemplo, livre de
+     direitos. Trocar por foto de igreja de Itabira tirada pela equipe.
+     A camada escura (0,72) garante o contraste do texto branco. */
+  background-image:
+    linear-gradient(rgba(18, 20, 26, 0.72), rgba(18, 20, 26, 0.72)),
+    url("../img/exemplo-faixa.svg");
+  background-size: cover;
+  background-position: center;
+}
+.faixa-dentro {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 2.5rem;
+}
+.faixa-titulo {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-family: var(--serifa);
+  font-size: 2.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.faixa-hoje {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+.faixa-frase {
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  font-size: 0.9rem;
+}
+
+/* Botões dos dias: 2 por linha no celular, 4 por linha no computador */
+.botoes-dias {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 58rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 40em) {
+  .botoes-dias { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 1.5rem; }
+}
+/* Com zoom muito grande, um botão por linha */
+@media (max-width: 15em) {
+  .botoes-dias { grid-template-columns: 1fr; }
+}
+.botao-dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 100%;
+  min-height: 48px;
+  padding: 0.4rem 0.25rem;
+  background: var(--azul);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  line-height: 1.25;
+}
+@media (min-width: 40em) {
+  .botao-dia { letter-spacing: 0.1em; }
+}
+.botao-dia:hover { background: var(--azul-hover); }
+/* Dia de hoje: só um sublinhado no nome, sem mudar o tamanho do botão */
+.botao-dia.hoje .botao-texto {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+/* Dia aberto agora (páginas Missas e Confissões) */
+.botao-dia[aria-current="true"] {
+  background: #fff;
+  color: var(--azul);
+}
+.seta-dir { font-size: 1.35em; line-height: 1; }
+
+.por-igreja { margin: 1.25rem 0 0; }
+.link-por-igreja {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 48px;
+  padding: 0 0.5rem;
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+.link-por-igreja[aria-current="true"] { font-weight: 700; text-decoration-thickness: 2px; }
+
+/* Faixa fina e semitransparente na parte de baixo, como no modelo */
+.faixa-atualizado {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--vermelho);
+  font-size: 0.85rem;
+}
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3.5rem;
+}
+.titulo-pagina {
+  margin: 0 0 0.5rem;
+  font-family: var(--serifa);
+  font-size: 1.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.atualizado-linha {
+  margin: 0 0 2rem;
+  font-size: 0.8rem;
+  color: var(--vermelho);
+}
+
+/* Títulos de seção: "SEGUNDA-FEIRA" serifado e espaçado, com traço curto */
+.titulo-secao {
+  margin: 3rem 0 1.25rem;
+  font-family: var(--serifa);
+  font-size: 1.45rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.titulo-secao::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  margin-top: 0.6rem;
+  background: var(--linha-forte);
+}
+.conteudo > .titulo-secao:first-child,
+#visao > :first-child .titulo-secao,
+#visao > .titulo-secao:first-child,
+section:first-child > .titulo-secao:first-child { margin-top: 0; }
+.marca-hoje {
+  font-family: var(--sem-serifa);
+  font-size: 0.7rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--cinza);
+}
+
+.aviso-relogio {
+  margin: 0 0 2rem;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--vermelho);
+}
+.aviso-relogio::before { content: "⚠ "; }
+
+.mensagem-erro {
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 3px solid var(--vermelho);
+}
+.mensagem-erro p { margin: 0.25rem 0; }
+
+/* ---------- Listas por horário (estilo do segundo print) ---------- */
+.grupo-hora { margin: 0 0 0.75rem; }
+.hora {
+  margin: 0;
+  font-family: var(--sem-serifa);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+.igrejas-hora { list-style: none; margin: 0; padding: 0; }
+.linha-igreja { margin: 0; }
+.linha-igreja + .linha-igreja { margin-top: 0.4rem; }
+/* Nas listas, o "Como chegar?" não aumenta a altura da linha: a parte visível
+   é baixa, mas a área de toque continua com 48px de altura (camada invisível
+   ::before), como pede o CLAUDE.md. */
+.linha-igreja > .como-chegar {
+  position: relative;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  vertical-align: baseline;
+}
+.linha-igreja > .como-chegar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 48px;
+  transform: translateY(-50%);
+}
+.bairro, .obs { font-style: italic; }
+.ja-aconteceu { font-weight: 400; font-style: italic; }
+.passado, .passado .hora, .passado a { color: var(--cinza); }
+.rotulo-passadas {
+  margin: 1.5rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linha);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cinza);
+}
+
+/* Blocos por igreja ("Por igreja", Adoração) */
+.bloco-igreja {
+  padding: 1.25rem 0 0.5rem;
+  border-top: 1px solid var(--linha);
+}
+.bloco-igreja:last-child { border-bottom: 1px solid var(--linha); }
+.nome-igreja {
+  margin: 0 0 0.4rem;
+  font-family: var(--sem-serifa);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.nome-igreja .bairro { font-weight: 400; color: var(--texto); }
+.lista-dias { list-style: none; margin: 0 0 0.25rem; padding: 0; }
+.lista-dias li { margin: 0.2rem 0; }
+.linha-como-chegar { margin: 0; }
+
+.telefone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* ---------- Como chegar? ---------- */
+.como-chegar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 0.35rem;
+  vertical-align: middle;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--azul);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.como-chegar:hover { text-decoration-thickness: 2px; }
+.seta {
+  display: inline-block;
+  font-size: 0.75em;
+  transition: transform 0.25s ease;
+}
+.como-chegar[aria-expanded="true"] .seta { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .seta { transition: none; }
+}
+
+.como-chegar-painel { margin: 0.25rem 0 1.25rem; }
+.endereco-completo { margin: 0 0 0.6rem; }
+.mapa {
+  display: block;
+  /* Margem livre à direita (3rem) para rolar a página com o dedo
+     sem arrastar o mapa. */
+  width: calc(100% - 3rem);
+  max-width: 36rem;
+  height: 250px;
+  border: 1px solid var(--linha-forte);
+}
+.como-chegar-app { margin: 0.75rem 0 0; }
+.nova-aba { font-weight: 400; }
+
+/* ---------- Botões (links com cara de botão) ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.55rem 1.25rem;
+  color: #fff;
+  background: var(--azul);
+  border: 1px solid var(--azul);
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.botao:hover { background: var(--azul-hover); }
+.botao-claro { background: #fff; color: var(--azul); }
+.botao-claro:hover { background: #e9edf3; }
+
+/* ---------- Página Início ---------- */
+
+/* Rolagem suave do "Saiba mais", só para quem não pediu menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* 1. Faixa grande com fotos passando */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background: #1b2333;
+}
+@media (min-width: 48em) {
+  .hero { min-height: 70vh; }
+}
+.carrossel, .hero-pelicula { position: absolute; inset: 0; }
+.carrossel-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+.carrossel-foto.visivel { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .carrossel-foto { transition: none; }
+}
+/* Película escura: garante contraste de 7:1 do texto branco sobre qualquer foto */
+.hero-pelicula { background: rgba(15, 17, 22, 0.72); }
+.hero-conteudo { position: relative; padding: 3rem 1rem; }
+.hero :focus-visible, .faixa-ajude :focus-visible { outline-color: var(--foco-escuro); }
+.hero-titulo {
+  margin: 0 0 2rem;
+  color: #fff;
+  font-family: var(--serifa);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.hero-1, .hero-3 {
+  display: block;
+  font-size: 1.1rem;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em; /* compensa o espaçamento da última letra */
+}
+.hero-2 {
+  display: block;
+  margin: 0.2rem 0 0.3rem;
+  font-size: 3.4rem;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+}
+@media (min-width: 48em) {
+  .hero-1, .hero-3 { font-size: 1.4rem; }
+  .hero-2 { font-size: 5.5rem; }
+}
+.botao-hero {
+  border-color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0.75rem 1.75rem;
+}
+
+/* 2. Boas-vindas */
+.bem-vindo {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 3.5rem 1rem 1rem;
+  text-align: center;
+}
+.titulo-centro::after { margin-left: auto; margin-right: auto; }
+.bem-vindo .titulo-secao { margin-top: 0; }
+.notas { font-size: 0.8rem; font-style: italic; }
+.bem-vindo .atualizado-linha { margin: 1.25rem 0 0; }
+
+/* 3. Hoje */
+.secao-hoje { padding-top: 2rem; padding-bottom: 1.5rem; }
+.hoje-data { margin: -0.5rem 0 1rem; font-size: 0.85rem; color: var(--cinza); }
+
+/* 4 e 5. Cartões compactos com foto e fundo bege */
+.cartoes, .cartoes-largos {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 0;
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 40em) {
+  .cartoes-largos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* metade da largura: foto mais "deitada" para ter a mesma altura das de cima */
+  .cartoes-largos .cartao img { aspect-ratio: 9 / 2; }
+}
+@media (min-width: 56em) {
+  .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.cartoes-largos { padding-top: 1.25rem; padding-bottom: 2.5rem; }
+.cartao {
+  display: flex;
+  flex-direction: column;
+  background: #f3ede1; /* bege-claro */
+}
+.cartao img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+}
+.cartao-corpo { flex: 1; padding: 1rem 1rem 0.25rem; font-size: 0.9rem; }
+.cartao-corpo p { margin: 0 0 0.25rem; }
+.cartao-titulo {
+  margin: 0;
+  font-family: var(--serifa);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.cartao-titulo::after { /* traço curto dourado (decorativo) */
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 0.45rem 0 0.6rem;
+  background: #a8842c;
+}
+.cartao-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.cartao-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 48px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* 6. Faixa "Ajude a melhorar nosso site" */
+.faixa-ajude {
+  color: #fff;
+  text-align: center;
+  background-color: #1b2333;
+  /* Foto em img/faixa-ajude.webp (créditos em img/CREDITOS.md). A camada escura
+     (0,75) garante o contraste do texto branco. */
+  background-image:
+    linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
+    url("../img/faixa-ajude.webp");
+  background-size: cover;
+  background-position: center;
+}
+.faixa-ajude-dentro { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; }
+.faixa-ajude p { margin: 0 0 0.2rem; }
+.titulo-ajude {
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-family: var(--serifa);
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.faixa-ajude .ajude-chamada {
+  margin: 0.75rem 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- Exame de Consciência ---------- */
+.introducao { margin: 0 0 1.5rem; }
+
+/* Itens retráteis discretos ("Por que preciso me confessar...") */
+.retrateis { margin: 0 0 1rem; }
+.retratil { border-top: 1px solid var(--linha); }
+.retratil:last-child { border-bottom: 1px solid var(--linha); }
+.retratil summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--azul);
+  cursor: pointer;
+  list-style: none;
+}
+.retratil summary::-webkit-details-marker { display: none; }
+.retratil-titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.retratil summary:hover .retratil-titulo { text-decoration-thickness: 2px; }
+.retratil[open] summary .seta { transform: rotate(180deg); }
+.retratil-corpo { padding: 0 0 1.5rem; }
+
+.secao-exame h3 {
+  margin: 2rem 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.referencia { font-size: 0.8em; color: var(--cinza); }
+.oracao, .citacao {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 1px solid var(--linha-forte);
+  font-family: var(--serifa);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+.oracao p, .citacao p { margin: 0; }
+.citacao-fonte { font-size: 0.85em; }
+.destaque {
+  margin: 2rem 0 0.5rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--linha);
+}
+.destaque p:first-child { margin-top: 0; }
+
+/* Mandamentos: perguntas sempre visíveis, título serifado */
+.mandamento { margin: 2.25rem 0 0; }
+.secao-exame h3.mandamento-titulo {
+  margin: 0;
+  font-family: var(--serifa);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.mandamento-sub { margin: 0.15rem 0 0.5rem; font-style: italic; }
+.perguntas { margin: 0; padding-left: 1.25rem; }
+.perguntas li { margin: 0.5rem 0; }
+
+.acoes-exame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 3rem 0 0;
+}
+
+/* ---------- Sugestões ---------- */
+.em-breve {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px dashed var(--linha-forte);
+}
+.em-breve p { margin: 0; }
+
+/* Faixa do topo da página Sugestões: foto de vitral (img/faixa-contribua.webp,
+   créditos em img/CREDITOS.md). A camada escura (0,75) garante o contraste. */
+.faixa-contribua {
+  background-image:
+    linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
+    url("../img/faixa-contribua.webp");
+}
+.faixa-frase-ultima { margin-bottom: 0.5rem; }
+
+/* Formulário: nome de cada campo visível acima dele; bordas finas, cantos retos */
+.formulario { margin: 0; }
+.campo { margin: 0 0 1.25rem; }
+.campo label { display: block; margin: 0 0 0.3rem; font-weight: 600; }
+.campo input,
+.campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--linha-forte); /* 4,6:1 com o fundo */
+  border-radius: 0;
+}
+.campo textarea { resize: vertical; }
+.campo [aria-invalid="true"] { border: 2px solid var(--vermelho); }
+.form-aviso p { margin: 0 0 1rem; padding: 0.5rem 0 0.5rem 0.75rem; border-left: 3px solid var(--azul); }
+.form-acoes { margin: 0; text-align: right; }
+.form-acoes .botao { text-transform: uppercase; letter-spacing: 0.12em; padding-left: 2rem; padding-right: 2rem; }
+.obrigado {
+  margin: 1rem 0;
+  font-family: var(--serifa);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Rodapé (escuro, em todas as páginas) ---------- */
+.rodape {
+  background: #2f3133; /* cinza-carvão */
+  color: #eeeeee;      /* 11:1 */
+}
+.rodape-dentro {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.rodape-titulo {
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-family: var(--serifa);
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.rodape a { color: #fff; }
+.rodape :focus-visible { outline-color: var(--foco-escuro); }
+
+/* ---------- Impressão ---------- */
+@media print {
+  html { font-size: 12pt; }
+  body { background: #fff; }
+  .pular, .cabecalho, .rodape, .hero, .cartoes, .cartoes-largos, .faixa-ajude, .botoes-dias, .por-igreja, .como-chegar,
+  .como-chegar-painel, .botao, button, .acoes-exame { display: none !important; }
+  .faixa { background: none; color: #000; text-align: left; }
+  .faixa-titulo { color: #000; }
+  .retrateis { display: none !important; }
+  .conteudo { max-width: none; padding: 0; }
+}

@@ -1,0 +1,77 @@
+{
+  "_aviso": "EXEMPLO: as 3 igrejas abaixo são FICTÍCIAS, só para testar o site. Troque pelas igrejas e horários reais antes de divulgar.",
+  "igrejas": [
+    {
+      "id": "exemplo-sao-exemplo",
+      "nome": "Igreja de São Exemplo (FICTÍCIA)",
+      "endereco": "Rua Fictícia, 100",
+      "bairro": "Centro",
+      "telefone": "(31) 0000-0001",
+      "latitude": -19.6195,
+      "longitude": -43.2265,
+      "missas": [
+        { "dia": "domingo", "hora": "07:00", "obs": "" },
+        { "dia": "domingo", "hora": "10:00", "obs": "" },
+        { "dia": "domingo", "hora": "19:00", "obs": "" },
+        { "dia": "terca", "hora": "07:00", "obs": "" },
+        { "dia": "terca", "hora": "19:00", "obs": "" },
+        { "dia": "quarta", "hora": "19:00", "obs": "" },
+        { "dia": "quinta", "hora": "07:00", "obs": "" },
+        { "dia": "sexta", "hora": "19:00", "semanas": [1], "obs": "Missa do Sagrado Coração de Jesus" },
+        { "dia": "sabado", "hora": "17:00", "obs": "" }
+      ],
+      "confissoes": [
+        { "dia": "terca", "hora": "15:00", "ate": "17:00", "obs": "" },
+        { "dia": "sabado", "hora": "09:00", "ate": "11:00", "obs": "" }
+      ],
+      "adoracoes": [
+        { "dia": "quinta", "hora": "15:00", "ate": "18:00", "obs": "" }
+      ]
+    },
+    {
+      "id": "exemplo-capela-teste",
+      "nome": "Capela Nossa Senhora do Teste (FICTÍCIA)",
+      "endereco": "Avenida Modelo, 250",
+      "bairro": "Bairro Exemplo",
+      "telefone": "(31) 0000-0002",
+      "latitude": -19.6240,
+      "longitude": -43.2320,
+      "missas": [
+        { "dia": "domingo", "hora": "08:30", "obs": "" },
+        { "dia": "segunda", "hora": "19:30", "obs": "" },
+        { "dia": "terca", "hora": "12:00", "obs": "" },
+        { "dia": "quinta", "hora": "19:30", "obs": "" },
+        { "dia": "sabado", "hora": "08:00", "semanas": [1, 3], "obs": "" }
+      ],
+      "confissoes": [
+        { "dia": "quinta", "hora": "18:30", "ate": "19:15", "obs": "Antes da missa" }
+      ],
+      "adoracoes": [
+        { "dia": "terca", "hora": "08:00", "ate": "12:00", "obs": "" },
+        { "dia": "sexta", "hora": "20:00", "ate": "22:00", "semanas": [1], "obs": "Adoração com música" }
+      ]
+    },
+    {
+      "id": "exemplo-santuario-modelo",
+      "nome": "Santuário Modelo (FICTÍCIO)",
+      "endereco": "Praça do Teste, s/n",
+      "bairro": "Vila Exemplo",
+      "telefone": "(31) 0000-0003",
+      "latitude": -19.6150,
+      "longitude": -43.2215,
+      "missas": [
+        { "dia": "domingo", "hora": "09:00", "obs": "" },
+        { "dia": "domingo", "hora": "18:00", "obs": "" },
+        { "dia": "terca", "hora": "19:30", "obs": "" },
+        { "dia": "quarta", "hora": "07:00", "obs": "" },
+        { "dia": "sexta", "hora": "07:00", "obs": "" },
+        { "dia": "sabado", "hora": "19:00", "obs": "Missa com bênção dos enfermos" }
+      ],
+      "confissoes": [
+        { "dia": "quarta", "hora": "08:00", "ate": "10:00", "obs": "" },
+        { "dia": "sexta", "hora": "15:00", "ate": "17:00", "semanas": [1], "obs": "" }
+      ],
+      "adoracoes": []
+    }
+  ]
+}

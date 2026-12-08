@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Esta página aparece para qualquer endereço errado, até em pastas que não
+       existem (ex.: /missas_itabira/a/b). Para o CSS e os links funcionarem,
+       apontamos a base para a raiz do site:
+       - em usuario.github.io/missas_itabira/ → "/missas_itabira/"
+       - em domínio próprio → "/" */
+    (function () {
+      var base = '/';
+      if (/\.github\.io$/.test(location.hostname)) {
+        var pasta = location.pathname.split('/')[1];
+        if (pasta) { base = '/' + pasta + '/'; }
+      }
+      var b = document.createElement('base');
+      b.href = base;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada – Horários de Missa em Itabira</title>
+  <meta name="description" content="Página não encontrada.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/data-real.js" defer></script>
+</head>
+<body data-pagina="">
+  <header id="cabecalho"></header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="conteudo">
+      <h1 id="titulo" class="titulo-pagina">Página não encontrada</h1>
+      <p id="atualizado" class="atualizado-linha" hidden></p>
+      <p>Esta página não existe ou mudou de endereço.</p>
+      <p><a class="botao" href="index.html"><span>Voltar ao início</span> <span class="seta-dir" aria-hidden="true">›</span></a></p>
+      <p><a class="botao" href="missas.html"><span>Ver horários de missa</span> <span class="seta-dir" aria-hidden="true">›</span></a></p>
+    </div>
+  </main>
+
+  <footer id="rodape"></footer>
+</body>
+</html>

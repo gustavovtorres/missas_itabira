@@ -1,0 +1,71 @@
+# Publica o site no GitHub Pages a cada envio (push) para a branch main.
+# Antes de publicar:
+#   1. confere se dados/horarios.json está escrito corretamente (se houver erro,
+#      o site antigo continua no ar e o erro aparece na aba Actions);
+#   2. cria dados/atualizado.json com a data da última alteração na pasta dados/.
+#
+# Configuração necessária (uma vez só): Settings → Pages → Source: "GitHub Actions".
+
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite publicar à mão pela aba Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Baixar o repositório (com todo o histórico, para a data sair certa)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Conferir se os arquivos de dados estão corretos
+        run: |
+          for arquivo in dados/*.json; do
+            python3 -m json.tool "$arquivo" > /dev/null || {
+              echo "::error file=$arquivo::Erro de digitação em $arquivo. Confira vírgulas, aspas e chaves."
+              exit 1
+            }
+          done
+
+      - name: Gerar a data "Atualizado em"
+        run: |
+          # Data (no horário de Brasília) do último commit que mexeu na pasta dados/.
+          # Equivale a: git log -1 --format=%cs -- dados/
+          # mas convertida para o fuso de Itabira, porque edições feitas pelo site
+          # do GitHub são gravadas em UTC (às 22h de Brasília já é "amanhã" em UTC).
+          DATA=$(TZ=America/Sao_Paulo git log -1 --date=format-local:%Y-%m-%d --format=%cd -- dados/)
+          if [ -n "$DATA" ]; then
+            echo "{\"data\": \"$DATA\"}" > dados/atualizado.json
+            echo "Atualizado em: $DATA"
+          fi
+
+      - name: Separar só os arquivos do site
+        run: |
+          mkdir _site
+          cp -r *.html css js img fonts dados _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Publicar
+        id: publicacao
+        uses: actions/deploy-pages@v4

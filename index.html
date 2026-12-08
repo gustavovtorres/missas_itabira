@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horários de Missa em Itabira</title>
+  <meta name="description" content="Horários de missas, confissões e adoração nas igrejas de Itabira-MG.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/data-real.js" defer></script>
+  <script src="js/carrossel.js" defer></script>
+  <script src="js/como-chegar.js" defer></script>
+  <script src="js/horarios.js" defer></script>
+  <script src="js/pagina-inicio.js" defer></script>
+</head>
+<body data-pagina="inicio">
+  <header id="cabecalho"></header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- 1. Faixa grande com fotos passando (lista das fotos em js/carrossel.js) -->
+    <section class="hero" aria-labelledby="titulo">
+      <div id="carrossel" class="carrossel" aria-hidden="true"></div>
+      <div class="hero-pelicula" aria-hidden="true"></div>
+      <div class="hero-conteudo">
+        <h1 id="titulo" class="hero-titulo">
+          <span class="hero-1">Horários de</span>
+          <span class="hero-2">Missa</span>
+          <span class="hero-3">em Itabira</span>
+        </h1>
+        <p><a class="botao botao-hero" href="#bem-vindo">Saiba mais <span aria-hidden="true">»</span></a></p>
+      </div>
+    </section>
+
+    <!-- 2. Boas-vindas -->
+    <section id="bem-vindo" class="bem-vindo" tabindex="-1" aria-labelledby="titulo-bem-vindo">
+      <h2 id="titulo-bem-vindo" class="titulo-secao titulo-centro">Seja bem-vindo(a)</h2>
+      <p>Aqui você encontrará informações sobre horários de missas, confissões e adorações na cidade de Itabira/MG.</p>
+      <p>Caso queira contribuir com informações ou atualizações sobre os horários da sua paróquia, entre em contato conosco clicando <a href="sugestoes.html">aqui</a>.</p>
+      <p class="notas">* Nos esforçaremos ao máximo para manter as informações atualizadas neste site.<br>
+        ** Este site não tem ligação com a Diocese de Itabira-Coronel Fabriciano.</p>
+      <p id="atualizado" class="atualizado-linha" hidden></p>
+    </section>
+
+    <!-- 3. Missas de hoje -->
+    <section class="conteudo secao-hoje" aria-labelledby="titulo-hoje">
+      <noscript><p class="mensagem-erro">Para ver os horários, ative o JavaScript do navegador.</p></noscript>
+      <h2 id="titulo-hoje" class="titulo-secao">Hoje</h2>
+      <p id="hoje" class="hoje-data"></p>
+      <div id="missas-hoje" aria-busy="true"><p>Carregando os horários…</p></div>
+    </section>
+
+    <!-- 4. Três cartões (fotos em img/cartoes/, créditos em img/CREDITOS.md) -->
+    <div class="cartoes">
+      <article class="cartao">
+        <img src="img/cartoes/adoracao.webp" alt="" loading="lazy" width="800" height="267">
+        <div class="cartao-corpo">
+          <h2 class="cartao-titulo">Informações sobre adorações</h2>
+          <p>Veja os dias, horários e locais de Adoração Eucarística.</p>
+          <p class="cartao-links"><a class="cartao-link" href="adoracao.html">Saiba mais<span class="sr"> sobre adorações</span> <span aria-hidden="true">»</span></a></p>
+        </div>
+      </article>
+      <article class="cartao">
+        <img src="img/cartoes/missas.webp" alt="" loading="lazy" width="800" height="267">
+        <div class="cartao-corpo">
+          <h2 class="cartao-titulo">Missas por dias de semana</h2>
+          <p>Veja os horários de missa por dias de semana em Itabira.</p>
+          <p class="cartao-links"><a class="cartao-link" href="missas.html">Saiba mais<span class="sr"> sobre as missas</span> <span aria-hidden="true">»</span></a></p>
+        </div>
+      </article>
+      <article class="cartao">
+        <img src="img/cartoes/confissoes.webp" alt="" loading="lazy" width="800" height="267">
+        <div class="cartao-corpo">
+          <h2 class="cartao-titulo">Informações sobre confissões</h2>
+          <p>Veja os dias, horários e locais que reunimos que atendem confissão.</p>
+          <p class="cartao-links">
+            <a class="cartao-link" href="confissoes.html">Por dia<span class="sr"> (confissões)</span> <span aria-hidden="true">»</span></a>
+            <a class="cartao-link" href="confissoes.html#por-igreja">Por paróquia<span class="sr"> (confissões)</span> <span aria-hidden="true">»</span></a>
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 5. Dois cartões lado a lado (metade da largura cada) -->
+    <div class="cartoes-largos">
+      <article class="cartao">
+        <img src="img/cartoes/exame.webp" alt="" loading="lazy" width="800" height="267">
+        <div class="cartao-corpo">
+          <h2 class="cartao-titulo">Exame de consciência</h2>
+          <p>Prepare-se para uma boa confissão com um roteiro simples, à luz dos Mandamentos.</p>
+          <p class="cartao-links"><a class="cartao-link" href="exame.html">Saiba mais<span class="sr"> sobre o exame de consciência</span> <span aria-hidden="true">»</span></a></p>
+        </div>
+      </article>
+      <article class="cartao">
+        <img src="img/cartoes/dias-de-preceito.webp" alt="" loading="lazy" width="800" height="267">
+        <div class="cartao-corpo">
+          <h2 class="cartao-titulo">Dias de preceito</h2>
+          <p>Toque em saiba mais para entender quais são os dias de preceito em que nós, católicos, devemos ir à Santa Missa.</p>
+          <p class="cartao-links"><a class="cartao-link" href="dias-de-preceito.html">Saiba mais<span class="sr"> sobre os dias de preceito</span> <span aria-hidden="true">»</span></a></p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 6. Faixa "Ajude a melhorar" (foto em img/faixa-ajude.webp) -->
+    <section class="faixa-ajude" aria-labelledby="titulo-ajude">
+      <div class="faixa-ajude-dentro">
+        <h2 id="titulo-ajude" class="titulo-ajude">Ajude a melhorar nosso site.</h2>
+        <p>Sentiu falta dos dias e horários de missa da sua paróquia aqui no site?</p>
+        <p>Percebeu alguma informação errada em nosso site?</p>
+        <p>Quer sugerir algum horário de missa, adoração e confissão em nosso site?</p>
+        <p class="ajude-chamada">Clique no botão abaixo e contribua!</p>
+        <p><a class="botao botao-hero" href="sugestoes.html">Quero contribuir</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape"></footer>
+</body>
+</html>

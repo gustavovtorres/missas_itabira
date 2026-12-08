@@ -1,0 +1,11 @@
+# Materiais de terceiros: ficam só no computador, nunca no repositório
+referencias/Exame-de-Consciencia.pdf
+referencias/modelo-missadiariabh.png
+referencias/modelo-*.png
+
+# Anotações de trabalho e rascunhos (ficam só no computador)
+referencias/guia-site-missas-itabira.md
+referencias/textos-confissao.md
+
+# Gerado pelo workflow de publicação
+dados/atualizado.json

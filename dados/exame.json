@@ -1,0 +1,295 @@
+{
+  "_como_editar": "Textos da página Exame de Consciência. Use **texto** para negrito e *texto* para itálico. Tipos de bloco: paragrafo, subtitulo, lista-numerada, citacao, oracao, destaque, mandamentos. Os itens de 'retrateis' aparecem fechados, logo abaixo da introdução, e não são impressos.",
+  "introducao": "Use as perguntas abaixo para lembrar, com calma e diante de Deus, os pecados que vai levar à confissão.",
+  "retrateis": [
+    {
+      "id": "por-que-confessar",
+      "titulo": "Por que preciso me confessar antes de comungar?",
+      "blocos": [
+        {
+          "tipo": "subtitulo",
+          "texto": "A Eucaristia é o próprio Jesus"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Na Comunhão recebemos o Corpo, o Sangue, a Alma e a Divindade de Nosso Senhor Jesus Cristo. Por isso, São Paulo pede que cada um examine a si mesmo antes de comungar, porque quem recebe o Corpo do Senhor sem estar preparado \"come e bebe a própria condenação\" (cf. 1Cor 11,27-29)."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Quem está em pecado grave deve primeiro se confessar"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A Igreja ensina que quem tem consciência de ter cometido um pecado grave (mortal) **não deve comungar sem antes receber a absolvição na confissão**. (CIC 1385; cân. 916)"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Um pecado é grave (mortal) quando reúne, ao mesmo tempo, três condições: (CIC 1857)"
+        },
+        {
+          "tipo": "lista-numerada",
+          "itens": [
+            "**Matéria grave** — algo seriamente contra os Mandamentos;",
+            "**Plena consciência** — a pessoa sabia que era errado;",
+            "**Pleno consentimento** — a pessoa fez livremente, por vontade própria."
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Se você tiver dúvida se um pecado foi grave, não fique angustiado: pergunte ao padre na confissão."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "E os pecados leves?"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Os pecados veniais (leves) não impedem a Comunhão. O ato penitencial do início da Missa e a própria Eucaristia, recebida com fé, nos purificam dessas faltas. (CIC 1394)"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "E se eu não conseguir me confessar antes?"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Se você tem consciência de um pecado grave e ainda não conseguiu se confessar, **não comungue**. Participe da Missa normalmente, faça uma comunhão espiritual (pedindo a Jesus, no coração, que venha até você) e **procure um sacerdote o quanto antes** para se confessar. Os horários de confissão em Itabira estão no fim desta página."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "O preceito da Páscoa"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Todo católico deve comungar **pelo menos uma vez por ano, no tempo da Páscoa** (cân. 920). Por isso, é costume confessar-se na Quaresma, para receber Jesus bem preparado."
+        }
+      ]
+    },
+    {
+      "id": "boa-confissao",
+      "titulo": "O que é necessário para uma boa confissão?",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Na confissão, é o próprio Jesus quem perdoa os nossos pecados por meio do sacerdote. Da nossa parte, a Igreja pede algumas atitudes simples, que podemos resumir em cinco passos:"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "1. Exame de consciência"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Antes de ir ao padre, paramos alguns minutos, em silêncio, e pedimos a luz do Espírito Santo para lembrar os pecados cometidos desde a última confissão. Uma boa forma de fazer isso é percorrer os Dez Mandamentos, como no roteiro desta página. Faça o exame com calma, sem medo e sem exagero. (CIC 1454)"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "2. Arrependimento (contrição)"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "É a dor sincera por ter ofendido a Deus, que é tão bom para nós. Não é preciso \"sentir\" uma emoção forte: o que importa é rejeitar de verdade o pecado que cometemos. Quando nos arrependemos por amor a Deus, o arrependimento é chamado de *contrição perfeita*; quando é por medo das consequências do pecado, é *imperfeito*, mas também é suficiente para receber o perdão na confissão. (CIC 1451–1453)"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "3. Propósito de não pecar mais"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Junto com o arrependimento vem a decisão firme de mudar de vida, com a ajuda de Deus, e de evitar as situações que nos levam a pecar. Não é uma promessa de nunca mais cair, mas um desejo sincero de lutar. (CIC 1451)"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "4. Confissão dos pecados ao padre"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Dizemos ao padre os nossos pecados com simplicidade e sinceridade. Os pecados graves devem ser todos confessados, dizendo de que tipo foram e, se possível, quantas vezes. Se esquecermos algum sem querer, a confissão continua válida e basta dizê-lo na próxima vez. Mas esconder de propósito um pecado grave, por vergonha, torna a confissão inválida. Lembre-se: o padre está ali para ajudar, e é obrigado a guardar segredo absoluto de tudo o que ouve (sigilo sacramental). (CIC 1456, 1467; cân. 988)"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "5. Cumprir a penitência (satisfação)"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "No final, o padre indica uma penitência — normalmente uma oração ou uma boa obra. Devemos cumpri-la o quanto antes. E, se o nosso pecado prejudicou alguém, devemos reparar o dano na medida do possível: devolver o que foi tirado, desfazer uma mentira ou uma calúnia, pedir perdão. (CIC 1459–1460)"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Com que frequência devo me confessar?"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A Igreja pede que todo católico confesse seus pecados graves **pelo menos uma vez por ano** (cân. 989). Mas recomenda vivamente a confissão frequente, também dos pecados mais leves (veniais), porque ela nos ajuda a crescer na fé e a combater os maus hábitos. (CIC 1458)"
+        },
+        {
+          "tipo": "destaque",
+          "texto": "**Não tenha medo!** A confissão não é um tribunal para condenar, mas o encontro com a misericórdia de Deus, que sempre espera por nós. Veja os horários de confissão em Itabira e procure um padre.",
+          "botao": "Ver horários de confissão"
+        }
+      ]
+    }
+  ],
+  "secoes": [
+    {
+      "id": "oracao-antes",
+      "titulo": "Oração antes do exame",
+      "blocos": [
+        {
+          "tipo": "oracao",
+          "texto": "Meu Deus e Senhor, eu me preparo para receber o santo Sacramento da Penitência. Iluminai o meu espírito, a fim de que eu conheça claramente o número e a gravidade dos meus pecados, deles me arrependa, e os confesse ao sacerdote com verdadeira dor e firme propósito de nunca mais Vos tornar a ofender. Amém."
+        }
+      ]
+    },
+    {
+      "id": "exame",
+      "titulo": "Exame pelos Mandamentos",
+      "blocos": [
+        {
+          "tipo": "citacao",
+          "texto": "“Se queres entrar para a vida eterna, guarda os Mandamentos.”",
+          "fonte": "Mt 19, 16-17"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Examinemos cuidadosamente a nossa consciência, sem ansiedade nem escrúpulo, procurando conhecer a espécie (natureza) e o número dos pecados cometidos."
+        },
+        {
+          "tipo": "mandamentos",
+          "itens": [
+            {
+              "titulo": "Confissão precedente",
+              "perguntas": [
+                "Quando foi a minha última confissão?",
+                "Escondi algum pecado mortal por vergonha?"
+              ]
+            },
+            {
+              "titulo": "1º Mandamento",
+              "subtitulo": "Amar a Deus sobre todas as coisas",
+              "perguntas": [
+                "Tenho posto em dúvida alguma verdade de fé? Critiquei algum ensinamento da Igreja?",
+                "Rezo diariamente? Distraio-me voluntariamente nas orações?",
+                "Deixei-me levar pelo desânimo? Revoltei-me contra Deus?",
+                "Frequentei lugares ou cultos contrários à fé católica? Fiz coisas supersticiosas? Consultei “videntes”, feiticeiros, benzedores, cartomantes, etc.?",
+                "Tenho sido orgulhoso ou vaidoso? Sou teimoso, arrogante ou malcriado? Sou invejoso?",
+                "Sou avarento passando o dia inteiro pensando em dinheiro ou em obter coisas?",
+                "Tenho me demorado em pensamentos sobre mim, exagerando as minhas qualidades?"
+              ]
+            },
+            {
+              "titulo": "2º Mandamento",
+              "subtitulo": "Não invocar o Santo Nome de Deus em vão",
+              "perguntas": [
+                "Tenho pronunciado sem respeito o nome de Deus ou dos Santos?",
+                "Falei sem respeito das coisas sagradas, da Igreja, ou de sacerdotes? Permiti que outros o fizessem na minha presença? Ridicularizei padres, freiras, religiosos, catequistas, etc.?",
+                "Tenho jurado à toa ou jurado falso?",
+                "Deixei de cumprir alguma promessa que fiz?"
+              ]
+            },
+            {
+              "titulo": "3º Mandamento",
+              "subtitulo": "Santificar os domingos e festas de guarda",
+              "perguntas": [
+                "Faltei à Missa em algum domingo ou dia santo? Impedi que alguém que dependesse de mim a assistisse? Cheguei atrasado à Eucaristia por culpa própria?",
+                "Cumpri o preceito do descanso nos domingos e festas de guarda? Obriguei outros a trabalharem?",
+                "Tenho deixado de me confessar? Escondi algum pecado na Confissão?",
+                "Cumpri o preceito de receber a Comunhão pelo menos uma vez ao ano no período da Páscoa?",
+                "Comunguei alguma vez consciente de um pecado mortal não confessado?",
+                "Tenho me apresentado para a Sagrada Comunhão com espírito frio e pouco recolhido?",
+                "Contribuo para as necessidades da Igreja segundo as minhas possibilidades?",
+                "Guardei a abstinência de carne nas sextas-feiras? Jejuei Quarta-feira de cinzas e Sexta-feira Santa?"
+              ]
+            },
+            {
+              "titulo": "4º Mandamento",
+              "subtitulo": "Honrar pai, mãe e legítimos superiores",
+              "perguntas": [
+                "Faltei à obediência aos meus pais e superiores? Faltei-lhes ao respeito?",
+                "Deixei de lhes manifestar o devido amor? Deixei de ajudá-los espiritual e materialmente?",
+                "Zanguei-me com a minha esposa (com o meu marido)? Tratei-a(o) mal por palavras ou ações?",
+                "Dei mau exemplo aos meus filhos ou subordinados, não cumprindo os meus deveres religiosos, familiares, sociais ou profissionais?",
+                "Ao corrigir os meus filhos deixo-me dominar pela ira? Omito repreensões ou advertências que sei serem necessárias para a formação deles? Regulei o uso que fazem da televisão, internet, celular, revistas e outros instrumentos que podem apresentar algum risco para a sua formação moral?",
+                "Descuidei-me de dar aos filhos a formação religiosa? Atrasei o Batismo ou a Primeira Comunhão deles por negligência?",
+                "Deixei de ajudar, dentro das minhas possibilidades, os meus familiares nas suas necessidades espirituais ou materiais?"
+              ]
+            },
+            {
+              "titulo": "5º Mandamento",
+              "subtitulo": "Não matar, nem causar, a si ou ao próximo, dano ao corpo ou à alma",
+              "perguntas": [
+                "Tive inimizade, ódio ou rancor contra alguém? Era meu familiar?",
+                "Fiz ou desejei mal a alguém? Aconselhei alguém a fazê-lo? Insultei alguém? Alegrei-me com as desgraças alheias? Tive inveja de alguém?",
+                "Deixei de perdoar as ofensas que recebi?",
+                "Desleixei-me quanto à minha saúde? Atentei contra a minha vida? Desejei morrer?",
+                "Fiz, aconselhei ou facilitei a alguém a praticar o aborto ou a eutanásia?",
+                "Prejudiquei a minha saúde embriagando-me ou comendo em excesso? Fiz uso de drogas?",
+                "Cheguei a ferir ou tirar a vida do próximo? Fui imprudente ao dirigir automóveis?",
+                "Preocupei-me com o próximo, advertindo-o de algum grave perigo material ou espiritual?",
+                "Tive mau convívio, por culpa própria, com os meus familiares, amigos ou conhecidos?",
+                "Disse palavrões?",
+                "Dei escândalo?",
+                "Por preguiça, deixei de me levantar à hora devida?"
+              ]
+            },
+            {
+              "titulo": "6º e 9º Mandamentos",
+              "subtitulo": "Guardar a castidade nas palavras, obras, pensamentos e desejos",
+              "perguntas": [
+                "Vi coisas indecentes? (na rua, na internet, no celular, na TV, em revistas ou em filmes)",
+                "Tenho pensado ou desejado coisas impuras?",
+                "Pratiquei ações impuras? Sozinho ou acompanhado?",
+                "Havia alguma circunstância na ação impura – de parentesco, pessoa casada, consagrada a Deus ou menor de idade – que tornou mais grave aquela ação?",
+                "Olhei para alguém com intenção de obter um prazer impuro?",
+                "Tive liberdades no namoro?",
+                "Faltei à fidelidade conjugal por pensamentos ou ações?",
+                "Dei atenção a conversas imorais ou participei delas?",
+                "Mantenho amizades que me levam ao pecado? Estou disposto a abandoná-las?",
+                "Tenho faltado ao pudor, despindo-me levianamente à vista de outra pessoa?",
+                "Visto-me com modéstia ou utilizo roupas que realçam algumas partes do corpo?",
+                "Assisti a espetáculos, li revistas, livros ou mensagens que me colocaram em ocasião próxima de pecar?"
+              ]
+            },
+            {
+              "titulo": "7º e 10º Mandamentos",
+              "subtitulo": "Não furtar, nem reter injustamente ou danificar os bens do próximo. Não cobiçar as coisas alheias",
+              "perguntas": [
+                "Roubei algum objeto ou alguma quantia em dinheiro? Ajudei alguém a roubar?",
+                "Tive inveja dos outros, dos seus bens, das suas qualidades pessoais?",
+                "Paguei o justo salário aos empregados? Retenho ou atraso indevidamente o pagamento de bens e serviços? Lesei alguém nos seus direitos?",
+                "Reparei os prejuízos causados ou restituí as coisas roubadas na medida das minhas possibilidades?",
+                "Trabalhei com empenho as horas que devia, ou desperdicei tempo no meu trabalho?",
+                "Prejudiquei alguém com enganos, coações, etc., nos contratos ou relações comerciais?",
+                "Gastei mais do que permitem as minhas possibilidades? Tenho o vício do jogo?"
+              ]
+            },
+            {
+              "titulo": "8º Mandamento",
+              "subtitulo": "Não mentir. Não levantar falsos testemunhos, nem difamar o próximo",
+              "perguntas": [
+                "Menti? Reparei os prejuízos que as minhas mentiras possam ter causado?",
+                "Minto habitualmente com a desculpa de que se trata de mentiras que não prejudicam ninguém?",
+                "Prestei falso juramento ou dei falso testemunho?",
+                "Difamei, revelando sem motivo justo os defeitos alheios?",
+                "Caluniei, atribuindo ao próximo defeitos falsos? Exagerei os defeitos do próximo?",
+                "Disse mal dos outros, baseando-me apenas em boatos? Fiz juízos falsos ou temerários?",
+                "Semeei discórdias e inimizades com as minhas palavras?",
+                "Permiti que outros falassem mal do próximo? Escutei com gosto tais conversas?",
+                "Procurei reparar os prejuízos causados pelas minhas palavras (pela calúnia, difamação, etc.), por exemplo, falando dos aspectos positivos dessa pessoa?",
+                "Enganei o próximo, assegurando-lhe que uma coisa, na realidade proibida, era boa ou lícita?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ato-de-contricao",
+      "titulo": "Ato de Contrição",
+      "blocos": [
+        {
+          "tipo": "oracao",
+          "texto": "Meu Pai e meu Deus, reconheço com muita dor que pequei! Eu vos ofendi, ó meu Redentor, e mereci os vossos castigos. Por Maria, minha e vossa Mãe, declaro que não quero pecar mais. Por Ela, eu Vos peço perdão."
+        }
+      ]
+    }
+  ]
+}
