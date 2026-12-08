@@ -45,7 +45,7 @@
   --azul: #1f3049;          /* botões, links e títulos (12:1 sobre o fundo) */
   --azul-hover: #2e4566;
   --texto: #222222;         /* 15:1 */
-  --cinza: #4f4f4f;         /* "já aconteceu": cinza, mas ainda 7,8:1 */
+  --cinza: #4f4f4f;         /* notas e referências: cinza, mas ainda 7,8:1 */
   --vermelho: #7a1414;      /* "Atualizado em" e avisos (10:1) */
   --fundo: #fafafa;         /* quase branco, como no modelo */
   --linha: #d5d9df;         /* divisórias finas (decorativas) */
@@ -414,17 +414,6 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   transform: translateY(-50%);
 }
 .bairro, .obs { font-style: italic; }
-.ja-aconteceu { font-weight: 400; font-style: italic; }
-.passado, .passado .hora, .passado a { color: var(--cinza); }
-.rotulo-passadas {
-  margin: 1.5rem 0 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--linha);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--cinza);
-}
 
 /* Blocos por igreja ("Por igreja", Adoração) */
 .bloco-igreja {
@@ -514,8 +503,6 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   cursor: pointer;
 }
 .botao:hover { background: var(--azul-hover); }
-.botao-claro { background: #fff; color: var(--azul); }
-.botao-claro:hover { background: #e9edf3; }
 
 /* ---------- Página Início ---------- */
 
@@ -567,20 +554,20 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 }
 .hero-1, .hero-3 {
   display: block;
-  font-size: 1.1rem;
+  font-size: 0.85rem;
   letter-spacing: 0.4em;
   padding-left: 0.4em; /* compensa o espaçamento da última letra */
 }
 .hero-2 {
   display: block;
   margin: 0.2rem 0 0.3rem;
-  font-size: 3.4rem;
+  font-size: 2.55rem;
   letter-spacing: 0.22em;
   padding-left: 0.22em;
 }
 @media (min-width: 48em) {
-  .hero-1, .hero-3 { font-size: 1.4rem; }
-  .hero-2 { font-size: 5.5rem; }
+  .hero-1, .hero-3 { font-size: 1.05rem; }
+  .hero-2 { font-size: 4.1rem; }
 }
 .botao-hero {
   border-color: #fff;
@@ -824,27 +811,29 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 }
 
 /* ---------- Rodapé (escuro, em todas as páginas) ---------- */
+/* Pequeno e discreto: título menor, texto de ~14px em cinza-claro, numa linha
+   só no computador, com pouco espaço em cima e embaixo. */
 .rodape {
   background: #2f3133; /* cinza-carvão */
-  color: #eeeeee;      /* 11:1 */
+  color: #c4c4c4;      /* cinza-claro: 7,5:1 */
 }
 .rodape-dentro {
-  max-width: 42rem;
+  max-width: 70rem;    /* largo o bastante para a frase caber numa linha no computador */
   margin: 0 auto;
-  padding: 2.5rem 1rem 3rem;
+  padding: 1rem 1rem 1.1rem;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.7rem;   /* 14px */
 }
+.rodape-dentro p { margin: 0; }
 .rodape-titulo {
-  margin: 0 0 0.75rem;
-  color: #fff;
+  margin: 0 0 0.15rem;
+  color: #e6e6e6;
   font-family: var(--serifa);
-  font-size: 1.3rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.16em;
 }
-.rodape a { color: #fff; }
 .rodape :focus-visible { outline-color: var(--foco-escuro); }
 
 /* ---------- Impressão ---------- */

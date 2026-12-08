@@ -54,7 +54,7 @@
   function mandamento(item) {
     // TODO: caixas para marcar os pecados (fase futura). Cada pergunta abaixo
     // ganhará um <input type="checkbox"> com <label>, só no navegador (sem
-    // salvar nem enviar nada), com botões "Limpar tudo" e "Imprimir".
+    // salvar nem enviar nada), com um botão "Limpar tudo".
     var perguntas = el('ul', { classe: 'perguntas' }, (item.perguntas || []).map(function (p) {
       return el('li', {}, texto(p));
     }));
@@ -131,13 +131,8 @@
       caixa.appendChild(secao);
     });
 
-    var imprimir = el('button', { type: 'button', classe: 'botao botao-claro' }, 'Imprimir');
-    imprimir.addEventListener('click', function () { window.print(); });
-    caixa.appendChild(el('p', { classe: 'acoes-exame' }, [
-      botaoLink('Ver horários de confissão', 'confissoes.html'),
-      ' ',
-      imprimir
-    ]));
+    caixa.appendChild(el('p', { classe: 'acoes-exame' },
+      botaoLink('Ver horários de confissão', 'confissoes.html')));
   }
 
   fetch('dados/exame.json', { cache: 'no-cache' })

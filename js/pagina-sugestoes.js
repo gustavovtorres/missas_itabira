@@ -23,10 +23,10 @@
    *       'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
    *    e) Em "campos", cole cada código "entry.NNNN" no campo certo.
    *    Enquanto "endereco" estiver vazio, o botão "Enviar" só mostra o aviso
-   *    "Formulário em breve" com o link do WhatsApp.
+   *    "Formulário em breve" com o e-mail do site.
    *
-   * 2. WHATSAPP (COLE AQUI O NÚMERO DO WHATSAPP)
-   *    Só números: 55 + DDD + número. Exemplo: '5531999998888'.
+   * 2. E-MAIL DO SITE: aparece no aviso "Formulário em breve" e quando o
+   *    envio falha.
    */
   var FORMULARIO = {
     endereco: '', // ex.: 'https://docs.google.com/forms/d/e/XXXX/formResponse'
@@ -36,7 +36,7 @@
       mensagem: ''  // ex.: 'entry.333333'
     }
   };
-  var WHATSAPP = ''; // ex.: '5531999998888'
+  var EMAIL = 'missasitabira@gmail.com';
   /* ======================================================== */
 
   var form = document.getElementById('form-contribua');
@@ -56,19 +56,11 @@
     aviso.appendChild(p);
   }
 
-  function linkWhatsapp(texto) {
-    var numero = WHATSAPP.replace(/\D/g, '');
-    if (numero.length < 12) { return texto; } // sem número: só o texto
-    var msg = 'Olá! Tenho uma sugestão para o site Horários de Missa em Itabira: ' + valor('mensagem');
+  // Link mailto: com o e-mail do site (abre o aplicativo de e-mail).
+  function linkEmail() {
     var a = document.createElement('a');
-    a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg);
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = texto;
-    var sr = document.createElement('span');
-    sr.className = 'sr';
-    sr.textContent = ' (abre o WhatsApp)';
-    a.appendChild(sr);
+    a.href = 'mailto:' + EMAIL;
+    a.textContent = EMAIL;
     return a;
   }
 
@@ -104,7 +96,7 @@
     e.preventDefault();
 
     if (!configurado) {
-      mostrarAviso(['Formulário em breve. Enquanto isso, ', linkWhatsapp('fale conosco pelo WhatsApp'), '.']);
+      mostrarAviso(['Formulário em breve. Enquanto isso, envie sua sugestão para ', linkEmail(), '.']);
       return;
     }
     if (faltando()) { return; }
@@ -122,7 +114,7 @@
       .then(agradecer)
       .catch(function () {
         botao.disabled = false;
-        mostrarAviso(['Não foi possível enviar. Confira a internet e tente de novo, ou ', linkWhatsapp('fale conosco pelo WhatsApp'), '.']);
+        mostrarAviso(['Não foi possível enviar. Confira a internet e tente de novo, ou envie sua sugestão para ', linkEmail(), '.']);
       });
   });
 })();

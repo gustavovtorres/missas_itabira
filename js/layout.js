@@ -107,8 +107,6 @@
         '<h2 class="rodape-titulo">Atenção:</h2>' +
         '<p>Este site não tem nenhuma relação com a Diocese de Itabira-Coronel Fabriciano ' +
         'ou com nenhuma paróquia da região.</p>' +
-        '<p>Viu um horário errado ou falta alguma igreja? ' +
-        '<a href="sugestoes.html">Envie uma sugestão</a>.</p>' +
       '</div>';
   }
 

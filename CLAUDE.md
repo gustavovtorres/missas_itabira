@@ -146,7 +146,8 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   1. Faixa grande de fotos (largura total; ~70% da altura da tela no computador e
      60% no celular) com fotos que passam sozinhas a cada 6 s, com esmaecimento
      suave (`js/carrossel.js`). Por cima, em branco e serifado: "HORÁRIOS DE" /
-     "MISSA" (bem grande) / "EM ITABIRA" (é o `h1`) e o botão "SAIBA MAIS »",
+     "MISSA" (grande, mas sem exagero: ~4rem no computador) / "EM ITABIRA"
+     (é o `h1`) e o botão "SAIBA MAIS »",
      que rola até as boas-vindas.
      - Lista das fotos num único lugar: `FOTOS` em `js/carrossel.js`; arquivos em
        `img/carrossel/`; créditos em `img/carrossel/CREDITOS.md`.
@@ -163,11 +164,13 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
      ("Terça-feira, 8 de dezembro"); abaixo, duas colunas lado a lado no
      computador (uma embaixo da outra no celular): "Missas" e "Confissões"
      (subtítulos `h3`), em lista compacta com "Como chegar?". Confissões mostram
-     o intervalo ("09h às 11h"). Mesma regra de "já aconteceu" nas duas colunas:
-     o horário passa para "já aconteceu" quando o seu fim (`ate`, ou a própria
-     `hora` se não houver `ate`) já passou. Sem nada no dia: "Não há missas
-     cadastradas para hoje." / "Não há confissões cadastradas para hoje.", com
-     link para a página correspondente.
+     o intervalo ("09h às 11h"). Mostra **só o que ainda vai acontecer hoje**
+     (não há parte "já aconteceram"). Mesma regra nas duas colunas: o horário
+     some quando o seu fim (`ate`, ou a própria `hora` se não houver `ate`) já
+     passou. Se tudo do dia já passou: "Não há mais missas hoje." / "Não há
+     mais confissões hoje.", com botão para ver as de amanhã. Sem nada no dia:
+     "Não há missas cadastradas para hoje." / "Não há confissões cadastradas
+     para hoje.", com link para a página correspondente.
   - **Início enxuto**: espaços verticais pequenos entre as seções (faixa de
     fotos → boas-vindas → HOJE → cartões, e entre os cartões). Meta: no
     computador (1920x1080), logo depois da faixa de fotos aparecem juntos as
@@ -203,9 +206,12 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - Cabeçalho, menu, linha "Atualizado em" e rodapé vêm de um único arquivo:
   `js/layout.js`. Mudança no menu vale para todas as páginas.
 - Rodapé escuro (cinza-carvão) em todas as páginas: título "ATENÇÃO:" serifado
-  e espaçado, "Este site não tem nenhuma relação com a Diocese de
-  Itabira-Coronel Fabriciano ou com nenhuma paróquia da região." e link para
-  Sugestões.
+  e espaçado e "Este site não tem nenhuma relação com a Diocese de
+  Itabira-Coronel Fabriciano ou com nenhuma paróquia da região." (sem link
+  para Sugestões).
+  - Pequeno e discreto, como no modelo: título "ATENÇÃO:" pequeno, texto em
+    ~14px, cinza-claro (contraste 7:1), numa linha só no computador, com pouco
+    espaço em cima e embaixo.
 
 ## "Atualizado em" (todas as páginas)
 
@@ -307,10 +313,12 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   Mandamentos." (Mt 19,16-17) e a frase "Examinemos cuidadosamente a nossa
   consciência…" (sem os parágrafos "Será difícil, se não impossível…") →
   perguntas de cada Mandamento já abertas (título do Mandamento
-  serifado) → Ato de Contrição → botões "Ver horários de confissão" e "Imprimir".
+  serifado) → Ato de Contrição → botão "Ver horários de confissão" (**sem**
+  botão "Imprimir").
   - **Não** usar o texto da Contrição Perfeita do PDF (nem a nota que apontava
     para ele) e **não** mostrar aviso "Texto em revisão".
-  - Na impressão: esconder menu, botões, rodapé e os dois itens retráteis.
+  - Se a pessoa imprimir pelo navegador: esconder menu, botões, rodapé e os dois
+    itens retráteis.
 - Sugestões (como a página "Contribua" do missadiariabh.com, adaptada):
   - faixa no topo com foto escurecida de vitral, título "CONTRIBUA COM O NOSSO
     SITE" e a frase "Para contribuir com informações para o nosso site é
@@ -321,12 +329,13 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     "Enviar" à direita. Depois de enviar: "Obrigado pelo envio!" no lugar do
     formulário;
   - as respostas vão para um Formulário Google (endereço `.../formResponse` e
-    códigos `entry.XXXX`). Isso e o número do WhatsApp ficam **num único lugar**:
+    códigos `entry.XXXX`). Isso e o e-mail do site ficam **num único lugar**:
     o bloco CONFIGURAÇÃO no começo de `js/pagina-sugestoes.js` (marcado com
-    `COLE AQUI O LINK DO FORMULÁRIO` e `COLE AQUI O NÚMERO DO WHATSAPP`);
+    `COLE AQUI O LINK DO FORMULÁRIO`);
+  - e-mail do site: missasitabira@gmail.com. O site **não** tem WhatsApp;
   - enquanto o formulário não estiver configurado, "Enviar" mostra "Formulário
-    em breve. Enquanto isso, fale conosco pelo WhatsApp." com o link do WhatsApp
-    (sem número, só o texto).
+    em breve. Enquanto isso, envie sua sugestão para missasitabira@gmail.com."
+    (o e-mail é um link `mailto:`).
 
 ## Forma de trabalho
 
@@ -340,6 +349,8 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   só horários semanais e mensais (campo `semanas`).
 
 - Caixas para marcar pecados no Exame de Consciência: só um `// TODO` no lugar.
-- Formulário Google de Sugestões e número do WhatsApp: a preencher no bloco
-  CONFIGURAÇÃO de `js/pagina-sugestoes.js`.
-- Chave do Google Maps, domínio próprio e fotos reais das igrejas.
+- Formulário Google de Sugestões: a preencher no bloco CONFIGURAÇÃO de
+  `js/pagina-sugestoes.js`.
+- Chave do Google Maps e domínio próprio.
+- Fotos reais das igrejas de Itabira: o responsável vai enviar; até lá, as
+  fotos atuais continuam.

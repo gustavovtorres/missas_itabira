@@ -1,7 +1,7 @@
 /*
  * pagina-inicio.js – seção "HOJE" da página Início: a data ("Terça-feira, 8 de dezembro")
- * e duas colunas, "Missas" e "Confissões", com os horários de hoje (próximos em cima;
- * os que já passaram embaixo, em cinza, com "já aconteceu").
+ * e duas colunas, "Missas" e "Confissões", só com os horários que ainda vão
+ * acontecer hoje (os que já passaram não aparecem).
  * O carrossel de fotos fica em js/carrossel.js.
  */
 (function () {
@@ -20,8 +20,7 @@
       vazio: 'Não há missas cadastradas para hoje.',
       linkVazio: 'Ver os horários de missa',
       acabou: 'Não há mais missas hoje.',
-      amanha: 'Ver as missas de amanhã',
-      passadas: 'Missas que já aconteceram hoje:'
+      amanha: 'Ver as missas de amanhã'
     },
     {
       tipo: 'confissoes',
@@ -30,12 +29,11 @@
       vazio: 'Não há confissões cadastradas para hoje.',
       linkVazio: 'Ver os horários de confissão',
       acabou: 'Não há mais confissões hoje.',
-      amanha: 'Ver as confissões de amanhã',
-      passadas: 'Confissões que já aconteceram hoje:'
+      amanha: 'Ver as confissões de amanhã'
     }
   ];
 
-  /* Regra de "já aconteceu" (igual para as duas colunas): o horário passou
+  /* Regra para esconder o que já passou (igual nas duas colunas): o horário passou
      quando o seu fim já passou. O fim é o "ate", se houver (ex.: confissão das
      09h às 11h continua valendo às 10h); senão, a própria hora de início. */
   function jaAconteceu(h, agoraMin) {
@@ -54,7 +52,6 @@
     var itens = H.selecionar(dados, col.tipo, function (h) { return H.aconteceEm(h, agora); });
     var agoraMin = agora.hora * 60 + agora.minuto;
     var proximas = itens.filter(function (i) { return !jaAconteceu(i.horario, agoraMin); });
-    var passadas = itens.filter(function (i) { return jaAconteceu(i.horario, agoraMin); });
 
     // Só redesenha se algo mudou (para não fechar um mapa aberto à toa).
     var chave = agora.ano + '-' + agora.mes + '-' + agora.dia + '|' + proximas.length;
@@ -76,11 +73,6 @@
       var amanha = H.DIAS[(agora.diaSemana + 1) % 7];
       caixa.appendChild(el('p', {}, col.acabou));
       caixa.appendChild(el('p', {}, linkSeta('botao', col.pagina + '#' + amanha, col.amanha)));
-    }
-
-    if (passadas.length) {
-      caixa.appendChild(el('p', { classe: 'rotulo-passadas' }, col.passadas));
-      caixa.appendChild(H.gruposPorHorario(passadas, { passado: true, nivel: 4 }));
     }
   }
 
