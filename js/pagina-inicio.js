@@ -1,6 +1,7 @@
 /*
- * pagina-inicio.js – seção "HOJE" da página Início: a data ("Terça-feira, 8 de dezembro") e a lista
- * das missas de hoje (próximas em cima; as que já passaram embaixo, em cinza).
+ * pagina-inicio.js – seção "HOJE" da página Início: a data ("Terça-feira, 8 de dezembro")
+ * e duas colunas, "Missas" e "Confissões", com os horários de hoje (próximos em cima;
+ * os que já passaram embaixo, em cinza, com "já aconteceu").
  * O carrossel de fotos fica em js/carrossel.js.
  */
 (function () {
@@ -9,46 +10,83 @@
   var el = H.el;
 
   var caixaHoje = document.getElementById('hoje');
-  var caixaLista = document.getElementById('missas-hoje');
 
-  var ultimaChave = '';
+  /* Textos e destino de cada coluna. */
+  var COLUNAS = [
+    {
+      tipo: 'missas',
+      caixa: document.getElementById('missas-hoje'),
+      pagina: 'missas.html',
+      vazio: 'Não há missas cadastradas para hoje.',
+      linkVazio: 'Ver os horários de missa',
+      acabou: 'Não há mais missas hoje.',
+      amanha: 'Ver as missas de amanhã',
+      passadas: 'Missas que já aconteceram hoje:'
+    },
+    {
+      tipo: 'confissoes',
+      caixa: document.getElementById('confissoes-hoje'),
+      pagina: 'confissoes.html',
+      vazio: 'Não há confissões cadastradas para hoje.',
+      linkVazio: 'Ver os horários de confissão',
+      acabou: 'Não há mais confissões hoje.',
+      amanha: 'Ver as confissões de amanhã',
+      passadas: 'Confissões que já aconteceram hoje:'
+    }
+  ];
 
-  function desenhar(dados, agora) {
-    var itens = H.selecionar(dados, 'missas', function (h) { return H.aconteceEm(h, agora); });
+  /* Regra de "já aconteceu" (igual para as duas colunas): o horário passou
+     quando o seu fim já passou. O fim é o "ate", se houver (ex.: confissão das
+     09h às 11h continua valendo às 10h); senão, a própria hora de início. */
+  function jaAconteceu(h, agoraMin) {
+    return H.minutos(h.ate || h.hora) < agoraMin;
+  }
+
+  function linkSeta(classe, href, texto) {
+    return el('a', { classe: classe, href: href }, [
+      el('span', {}, texto),
+      el('span', { classe: 'seta-dir', 'aria-hidden': 'true' }, '›')
+    ]);
+  }
+
+  function desenharColuna(col, dados, agora) {
+    var caixa = col.caixa;
+    var itens = H.selecionar(dados, col.tipo, function (h) { return H.aconteceEm(h, agora); });
     var agoraMin = agora.hora * 60 + agora.minuto;
-    var proximas = itens.filter(function (i) { return H.minutos(i.horario.hora) >= agoraMin; });
-    var passadas = itens.filter(function (i) { return H.minutos(i.horario.hora) < agoraMin; });
+    var proximas = itens.filter(function (i) { return !jaAconteceu(i.horario, agoraMin); });
+    var passadas = itens.filter(function (i) { return jaAconteceu(i.horario, agoraMin); });
 
     // Só redesenha se algo mudou (para não fechar um mapa aberto à toa).
     var chave = agora.ano + '-' + agora.mes + '-' + agora.dia + '|' + proximas.length;
-    if (chave === ultimaChave) { return; }
-    ultimaChave = chave;
+    if (chave === col.ultimaChave) { return; }
+    col.ultimaChave = chave;
 
-    caixaHoje.textContent = H.maiuscula(window.DataReal.textoHoje(agora));
-
-    caixaLista.textContent = '';
-    caixaLista.removeAttribute('aria-busy');
+    caixa.textContent = '';
+    caixa.removeAttribute('aria-busy');
 
     if (!itens.length) {
-      caixaLista.appendChild(el('p', {}, 'Hoje não há missas cadastradas.'));
+      caixa.appendChild(el('p', { classe: 'hoje-vazio' }, col.vazio));
+      caixa.appendChild(el('p', { classe: 'hoje-vazio' }, linkSeta('link-pagina', col.pagina, col.linkVazio)));
       return;
     }
 
     if (proximas.length) {
-      caixaLista.appendChild(H.gruposPorHorario(proximas));
+      caixa.appendChild(H.gruposPorHorario(proximas, { nivel: 4 }));
     } else {
       var amanha = H.DIAS[(agora.diaSemana + 1) % 7];
-      caixaLista.appendChild(el('p', {}, 'Não há mais missas hoje.'));
-      caixaLista.appendChild(el('p', {}, el('a', { classe: 'botao', href: 'missas.html#' + amanha }, [
-        el('span', {}, 'Ver as missas de amanhã'),
-        el('span', { classe: 'seta-dir', 'aria-hidden': 'true' }, '›')
-      ])));
+      caixa.appendChild(el('p', {}, col.acabou));
+      caixa.appendChild(el('p', {}, linkSeta('botao', col.pagina + '#' + amanha, col.amanha)));
     }
 
     if (passadas.length) {
-      caixaLista.appendChild(el('p', { classe: 'rotulo-passadas' }, 'Missas que já aconteceram hoje:'));
-      caixaLista.appendChild(H.gruposPorHorario(passadas, { passado: true }));
+      caixa.appendChild(el('p', { classe: 'rotulo-passadas' }, col.passadas));
+      caixa.appendChild(H.gruposPorHorario(passadas, { passado: true, nivel: 4 }));
     }
+  }
+
+  function desenhar(dados, agora) {
+    caixaHoje.textContent = H.maiuscula(window.DataReal.textoHoje(agora));
+    COLUNAS.forEach(function (col) { desenharColuna(col, dados, agora); });
   }
 
   Promise.all([H.carregar(), window.DataReal.obter()]).then(function (r) {
@@ -61,10 +99,10 @@
     });
   }).catch(function (erro) {
     console.error(erro);
-    H.mostrarErro(caixaLista);
+    COLUNAS.forEach(function (col) { H.mostrarErro(col.caixa); });
   });
 
-  // "Hoje é ..." aparece mesmo se os horários demorarem.
+  // A data de hoje aparece mesmo se os horários demorarem.
   window.DataReal.obter().then(function (hoje) {
     if (!caixaHoje.textContent) { caixaHoje.textContent = H.maiuscula(window.DataReal.textoHoje(hoje)); }
   });

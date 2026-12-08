@@ -230,9 +230,11 @@
   }
 
   /* Agrupa os itens pelo horário: cada horário (h3, em negrito) com a lista
-     de igrejas embaixo. opcoes.passado: letra cinza e "já aconteceu". */
+     de igrejas embaixo. opcoes.passado: letra cinza e "já aconteceu".
+     opcoes.nivel: nível do título do horário (padrão 3; 4 no "HOJE" do Início). */
   function gruposPorHorario(itens, opcoes) {
     var passado = opcoes && opcoes.passado;
+    var nivel = (opcoes && opcoes.nivel) || 3;
     var frag = document.createDocumentFragment();
     var grupos = [];
     var porChave = {};
@@ -245,7 +247,7 @@
       porChave[chave].itens.push(i);
     });
     grupos.forEach(function (g) {
-      var titulo = el('h3', { classe: 'hora' }, elIntervalo(g.horario));
+      var titulo = el('h' + nivel, { classe: 'hora' }, elIntervalo(g.horario));
       if (passado) { titulo.appendChild(el('span', { classe: 'ja-aconteceu' }, ' – já aconteceu')); }
       frag.appendChild(el('div', { classe: 'grupo-hora' + (passado ? ' passado' : '') }, [
         titulo,

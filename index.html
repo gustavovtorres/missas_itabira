@@ -37,19 +37,28 @@
     <!-- 2. Boas-vindas -->
     <section id="bem-vindo" class="bem-vindo" tabindex="-1" aria-labelledby="titulo-bem-vindo">
       <h2 id="titulo-bem-vindo" class="titulo-secao titulo-centro">Seja bem-vindo(a)</h2>
-      <p>Aqui você encontrará informações sobre horários de missas, confissões e adorações na cidade de Itabira/MG.</p>
-      <p>Caso queira contribuir com informações ou atualizações sobre os horários da sua paróquia, entre em contato conosco clicando <a href="sugestoes.html">aqui</a>.</p>
+      <p class="bem-vindo-texto">Aqui você encontrará informações sobre horários de missas, confissões e adorações na cidade de Itabira/MG.<br>
+        Caso queira contribuir com informações ou atualizações sobre os horários da sua paróquia, entre em contato conosco clicando <a href="sugestoes.html">aqui</a>.</p>
       <p class="notas">* Nos esforçaremos ao máximo para manter as informações atualizadas neste site.<br>
         ** Este site não tem ligação com a Diocese de Itabira-Coronel Fabriciano.</p>
       <p id="atualizado" class="atualizado-linha" hidden></p>
     </section>
 
-    <!-- 3. Missas de hoje -->
+    <!-- 3. Hoje: missas e confissões (lado a lado no computador) -->
     <section class="conteudo secao-hoje" aria-labelledby="titulo-hoje">
-      <noscript><p class="mensagem-erro">Para ver os horários, ative o JavaScript do navegador.</p></noscript>
       <h2 id="titulo-hoje" class="titulo-secao">Hoje</h2>
       <p id="hoje" class="hoje-data"></p>
-      <div id="missas-hoje" aria-busy="true"><p>Carregando os horários…</p></div>
+      <noscript><p class="mensagem-erro">Para ver os horários, ative o JavaScript do navegador.</p></noscript>
+      <div class="hoje-colunas">
+        <section class="hoje-coluna" aria-labelledby="titulo-hoje-missas">
+          <h3 id="titulo-hoje-missas" class="subtitulo">Missas</h3>
+          <div id="missas-hoje" aria-busy="true"><p>Carregando os horários…</p></div>
+        </section>
+        <section class="hoje-coluna" aria-labelledby="titulo-hoje-confissoes">
+          <h3 id="titulo-hoje-confissoes" class="subtitulo">Confissões</h3>
+          <div id="confissoes-hoje" aria-busy="true"><p>Carregando os horários…</p></div>
+        </section>
+      </div>
     </section>
 
     <!-- 4. Três cartões (fotos em img/cartoes/, créditos em img/CREDITOS.md) -->

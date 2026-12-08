@@ -93,6 +93,20 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - **Fontes** (arquivos locais em `fonts/`, licença OFL, sem depender de sites
   externos): títulos em **Cormorant Garamond**, em MAIÚSCULAS com letras bem
   espaçadas; texto corrido em **Open Sans**.
+- **Padrão único de fontes** (todas as páginas, principalmente o Exame):
+  - títulos de seção (`h2`): Cormorant Garamond, MAIÚSCULAS espaçadas, com o
+    traço curto embaixo (classe `titulo-secao`);
+  - subtítulos (`h3`, ex.: "O preceito da Páscoa", nomes dos Mandamentos,
+    "Missas"/"Confissões" do HOJE, nome da igreja nos blocos): Cormorant
+    Garamond semibold, **sem** maiúsculas, um pouco maior que o texto;
+  - todo texto corrido, perguntas do exame, orações e o texto dos itens
+    retráteis: Open Sans normal, mesmo tamanho e mesma cor em todo o site.
+    Orações e citações se diferenciam **só** pela linha vertical à esquerda e
+    pelo itálico da própria Open Sans (nunca trocar de fonte);
+  - rótulos dos itens retráteis: mesmo estilo dos `h3`, sem sublinhado, com a
+    seta ▼/▲ à direita;
+  - referências como "(cân. 920)" e "(CIC 1385)": Open Sans menor e cinza;
+  - exceção: os horários das listas ("07h") ficam em Open Sans negrito.
 - **Cabeçalho** branco em todas as páginas:
   - à esquerda, logo na fonte serifada: "HORÁRIOS DE" pequeno em cima e
     "MISSA" grande com "EM ITABIRA" pequeno ao lado, como no print;
@@ -140,10 +154,24 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
      - Sem botão de pausar (decisão do responsável). Com "reduzir movimento"
        ligado, mostra só a primeira foto, parada. Fotos decorativas (`alt=""`);
        só a primeira carrega de imediato.
-  2. "SEJA BEM-VINDO(A)" (centralizado), texto de boas-vindas com link "aqui"
-     para Sugestões, notas pequenas em itálico (* e **) e "Atualizado em".
+  2. "SEJA BEM-VINDO(A)" (centralizado, título um pouco menor que os outros
+     `h2`): os dois parágrafos num só bloco, com quebra de linha simples (`<br>`,
+     sem espaço de parágrafo), em 18px; link "aqui" para Sugestões; as notas
+     com * e ** em letra bem pequena (~14px), itálico, alinhadas à esquerda do
+     bloco, como no modelo; depois "Atualizado em".
   3. "HOJE": embaixo do título, uma linha pequena e discreta só com a data
-     ("Terça-feira, 8 de dezembro") e as missas de hoje (lista compacta).
+     ("Terça-feira, 8 de dezembro"); abaixo, duas colunas lado a lado no
+     computador (uma embaixo da outra no celular): "Missas" e "Confissões"
+     (subtítulos `h3`), em lista compacta com "Como chegar?". Confissões mostram
+     o intervalo ("09h às 11h"). Mesma regra de "já aconteceu" nas duas colunas:
+     o horário passa para "já aconteceu" quando o seu fim (`ate`, ou a própria
+     `hora` se não houver `ate`) já passou. Sem nada no dia: "Não há missas
+     cadastradas para hoje." / "Não há confissões cadastradas para hoje.", com
+     link para a página correspondente.
+  - **Início enxuto**: espaços verticais pequenos entre as seções (faixa de
+    fotos → boas-vindas → HOJE → cartões, e entre os cartões). Meta: no
+    computador (1920x1080), logo depois da faixa de fotos aparecem juntos as
+    boas-vindas e o começo de "HOJE".
   4. Três cartões **compactos** (lado a lado no computador, empilhados no
      celular): foto baixa no topo, fundo bege-claro, título serifado espaçado,
      traço curto dourado, frase em letra um pouco menor e links em maiúsculas

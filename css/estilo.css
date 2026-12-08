@@ -83,7 +83,25 @@ a:hover { text-decoration-thickness: 2px; }
    não precisam de contorno, pois não são clicáveis. */
 main:focus, [tabindex="-1"]:focus { outline: none; }
 
-h1, h2, h3 { line-height: 1.25; color: var(--azul); }
+h1, h2, h3, h4 { line-height: 1.25; color: var(--azul); }
+
+/* ---------- Padrão único de fontes (vale para todo o site) ----------
+   - h2 de seção: Cormorant Garamond, MAIÚSCULAS espaçadas, traço curto embaixo
+     (.titulo-secao);
+   - h3 (subtítulos): Cormorant Garamond semibold, sem maiúsculas, um pouco
+     maior que o texto;
+   - texto corrido, perguntas, orações: Open Sans normal, 1rem, cor --texto
+     (orações só ganham a linha à esquerda e o itálico da própria Open Sans);
+   - referências "(CIC 1385)": Open Sans menor e cinza (.referencia).
+   Exceção: os horários das listas (.hora) ficam em Open Sans negrito. */
+h3, .subtitulo {
+  margin: 1.75rem 0 0.4rem;
+  font-family: var(--serifa);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
 
 /* Texto só para leitor de tela */
 .sr {
@@ -416,8 +434,8 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .bloco-igreja:last-child { border-bottom: 1px solid var(--linha); }
 .nome-igreja {
   margin: 0 0 0.4rem;
-  font-family: var(--sem-serifa);
-  font-size: 1.05rem;
+  font-family: var(--serifa);
+  font-size: 1.25rem;
   font-weight: 600;
 }
 .nome-igreja .bairro { font-weight: 400; color: var(--texto); }
@@ -575,25 +593,42 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .bem-vindo {
   max-width: 42rem;
   margin: 0 auto;
-  padding: 3.5rem 1rem 1rem;
+  padding: 1.5rem 1rem 0;
   text-align: center;
 }
 .titulo-centro::after { margin-left: auto; margin-right: auto; }
-.bem-vindo .titulo-secao { margin-top: 0; }
-.notas { font-size: 0.8rem; font-style: italic; }
-.bem-vindo .atualizado-linha { margin: 1.25rem 0 0; }
+.bem-vindo .titulo-secao { margin: 0 0 0.75rem; font-size: 1.25rem; }
+/* Os dois parágrafos num bloco só, com quebra simples de linha, em 18px */
+.bem-vindo-texto { margin: 0; font-size: 0.9rem; }
+/* Notas * e ** bem pequenas (14px), alinhadas à esquerda, como no modelo */
+.notas { margin: 0.75rem 0 0; font-size: 0.7rem; font-style: italic; text-align: left; }
+.bem-vindo .atualizado-linha { margin: 0.5rem 0 0; text-align: left; font-size: 0.7rem; }
 
-/* 3. Hoje */
-.secao-hoje { padding-top: 2rem; padding-bottom: 1.5rem; }
-.hoje-data { margin: -0.5rem 0 1rem; font-size: 0.85rem; color: var(--cinza); }
+/* 3. Hoje: Missas e Confissões lado a lado no computador */
+.secao-hoje { max-width: 64rem; padding-top: 1.25rem; padding-bottom: 0.75rem; }
+.secao-hoje > .titulo-secao { margin: 0 0 0.75rem; }
+.hoje-data { margin: -0.25rem 0 0.5rem; font-size: 0.85rem; color: var(--cinza); }
+.hoje-colunas { display: grid; gap: 0 3rem; }
+@media (min-width: 48em) {
+  .hoje-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.hoje-coluna > .subtitulo { margin: 0.75rem 0 0.4rem; }
+.hoje-vazio { margin: 0; }
+.link-pagina {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 48px;
+  font-size: 0.85rem;
+}
 
 /* 4 e 5. Cartões compactos com foto e fundo bege */
 .cartoes, .cartoes-largos {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1rem 1rem 0;
+  padding: 0.5rem 1rem 0;
   display: grid;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 @media (min-width: 40em) {
   .cartoes-largos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -603,7 +638,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 @media (min-width: 56em) {
   .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.cartoes-largos { padding-top: 1.25rem; padding-bottom: 2.5rem; }
+.cartoes-largos { padding-top: 0.75rem; padding-bottom: 1.5rem; }
 .cartao {
   display: flex;
   flex-direction: column;
@@ -692,34 +727,34 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   gap: 1rem;
   min-height: 48px;
   padding: 0.5rem 0;
-  font-size: 0.9rem;
   color: var(--azul);
   cursor: pointer;
   list-style: none;
 }
 .retratil summary::-webkit-details-marker { display: none; }
-.retratil-titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.retratil summary:hover .retratil-titulo { text-decoration-thickness: 2px; }
+/* Rótulo no estilo dos subtítulos h3, sem sublinhado; seta ▼/▲ à direita */
+.retratil-titulo {
+  font-family: var(--serifa);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.retratil summary .seta { flex: none; font-size: 0.8rem; }
 .retratil[open] summary .seta { transform: rotate(180deg); }
 .retratil-corpo { padding: 0 0 1.5rem; }
+.retratil-corpo > h3:first-child { margin-top: 0.5rem; }
 
-.secao-exame h3 {
-  margin: 2rem 0 0.4rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-.referencia { font-size: 0.8em; color: var(--cinza); }
+.referencia { font-size: 0.8em; font-style: normal; color: var(--cinza); }
+/* Orações e citações: mesma fonte e tamanho do texto; só a linha à esquerda
+   e o itálico da Open Sans as diferenciam. */
 .oracao, .citacao {
   margin: 1.5rem 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
   border-left: 1px solid var(--linha-forte);
-  font-family: var(--serifa);
   font-style: italic;
-  font-size: 1.3rem;
-  line-height: 1.45;
 }
 .oracao p, .citacao p { margin: 0; }
-.citacao-fonte { font-size: 0.85em; }
+.citacao-fonte { font-style: normal; color: var(--cinza); font-size: 0.8em; }
 .destaque {
   margin: 2rem 0 0.5rem;
   padding: 1.25rem 0 0;
@@ -729,15 +764,8 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 
 /* Mandamentos: perguntas sempre visíveis, título serifado */
 .mandamento { margin: 2.25rem 0 0; }
-.secao-exame h3.mandamento-titulo {
-  margin: 0;
-  font-family: var(--serifa);
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-.mandamento-sub { margin: 0.15rem 0 0.5rem; font-style: italic; }
+.mandamento .mandamento-titulo { margin: 0; }
+.mandamento-sub { margin: 0.15rem 0 0.5rem; }
 .perguntas { margin: 0; padding-left: 1.25rem; }
 .perguntas li { margin: 0.5rem 0; }
 
@@ -789,8 +817,9 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .obrigado {
   margin: 1rem 0;
   font-family: var(--serifa);
-  font-size: 1.6rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  color: var(--azul);
   text-align: center;
 }
 
