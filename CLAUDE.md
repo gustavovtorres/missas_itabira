@@ -326,7 +326,14 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - formulário simples e centralizado, campos de borda fina e cantos retos:
     "Nome", "E-mail ou telefone (opcional)" e "Mensagem" (caixa grande), com o
     nome de cada campo **visível acima** dele; botão azul-escuro retangular
-    "Enviar" à direita. Depois de enviar: "Obrigado pelo envio!" no lugar do
+    "Enviar" à direita.
+  - Enxuto, como no modelo: formulário com ~600px de largura; nomes dos
+    campos pequenos (~15px, normal, cinza-escuro) e colados ao campo (~4px);
+    texto dos campos em ~16px; ~12px entre os campos; "Mensagem" com ~150px;
+    botão "Enviar" com ~130px de largura. Campos e botão ficam com 48px de
+    altura (área de toque mínima), não 44px. Faixa do topo e espaço até o
+    formulário mais baixos, para o formulário inteiro caber na tela do
+    computador logo abaixo da faixa. Depois de enviar: "Obrigado pelo envio!" no lugar do
     formulário;
   - as respostas vão para um Formulário Google (endereço `.../formResponse` e
     códigos `entry.XXXX`). Isso e o e-mail do site ficam **num único lugar**:
