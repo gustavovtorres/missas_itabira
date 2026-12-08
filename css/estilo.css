@@ -638,6 +638,9 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   aspect-ratio: 3 / 1;
   object-fit: cover;
 }
+/* Pintura "A Confissão": recorte um pouco acima do centro, para mostrar
+   inteiros os rostos da penitente e do padre. */
+.cartao img.foto-confissao { object-position: 50% 40%; }
 .cartao-corpo { flex: 1; padding: 1rem 1rem 0.25rem; font-size: 0.9rem; }
 .cartao-corpo p { margin: 0 0 0.25rem; }
 .cartao-titulo {

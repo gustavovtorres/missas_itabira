@@ -186,8 +186,9 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
      preceito.
   6. Faixa baixa com foto escurecida "AJUDE A MELHORAR NOSSO SITE." e botão
      "QUERO CONTRIBUIR" (Sugestões).
-  - Fotos dos cartões em `img/cartoes/` e das faixas em `img/faixa-ajude.webp`
-    e `img/faixa-contribua.webp`; créditos em `img/CREDITOS.md`. Para trocar,
+  - Fotos dos cartões em `img/cartoes/` (a de Confissões em
+    `img/cartao-confissoes.webp`: pintura "A Confissão", de Giuseppe Molteni)
+    e das faixas em `img/faixa-ajude.webp` e `img/faixa-contribua.webp`; créditos em `img/CREDITOS.md`. Para trocar,
     substituir o arquivo mantendo o nome. Usar só fotos com licença livre (de
     preferência domínio público/CC0) e registrar autor e licença.
 - **Fotos em WebP**, leves: no máximo 1600px de largura nas faixas e no
