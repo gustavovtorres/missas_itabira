@@ -347,7 +347,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .nome-igreja a { text-decoration: none; }
 .nome-igreja a:hover { text-decoration: underline; }
 .rotulo-endereco { text-decoration: underline; text-underline-offset: 0.18em; }
-.tipo-horarios { margin-top: 0.5rem !important; font-weight: 700; color: var(--azul); }
+.tipo-horarios { margin-top: 0.6rem !important; font-weight: 700; color: var(--azul); } /* ~12px entre os grupos */
 .linhas-horario {
   list-style: none;
   margin: 0;
@@ -387,8 +387,28 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   transform: translateY(-50%);
 }
 
-.lista-dias { list-style: none; margin: 0 0 0.25rem; padding: 0; }
-.lista-dias li { margin: 0.2rem 0; }
+/* ---------- Página da igreja (igreja.html) ----------
+   Mesmo estilo do bloco das listas, num único bloco bege-claro, numa coluna
+   centralizada; enxuta para caber sem rolar no computador. */
+.conteudo-ficha { padding-top: 1.5rem; padding-bottom: 2rem; }
+.ficha-igreja {
+  padding: 0.5rem 1.25rem 1.1rem;
+  background: #f6f1e7;           /* bege-claro, igual ao das listas */
+  font-size: 0.9rem;
+}
+.ficha-igreja p { margin: 0; }
+.nome-igreja-ficha { font-size: 1.75rem; margin-bottom: 0.4rem; } /* um pouco maior que nas listas */
+/* "« Voltar": discreto, mas com 48px de altura para o toque */
+.voltar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 48px;
+  font-size: 0.8rem;
+  text-decoration-color: rgba(31, 48, 73, 0.6);
+}
+.voltar a span { display: inline-block; } /* a seta « sem sublinhado */
+.ficha-igreja .atualizado-linha { margin: 0.75rem 0 0; font-size: 0.7rem; }
 
 .telefone {
   display: inline-flex;

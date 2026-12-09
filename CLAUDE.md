@@ -65,10 +65,9 @@ Inspirado no visual de missadiariabh.com.
     semana 4 = dias 22 a 28, semana 5 = dias 29 a 31.
     Ex.: "1ª sexta-feira do mês" = sexta entre os dias 1 e 7.
   - Sem o campo, o horário vale para **todas** as semanas.
-  - Nas listas de igrejas, o horário mensal ganha uma linha própria, com as
-    semanas escritas por extenso ("1ª sexta-feira do mês - 19h",
-    "1º e 3º sábado do mês - 8h"); na página da igreja, aparece no dia com a
-    indicação "(só na 1ª sexta-feira do mês)". Sempre em texto (não só por cor).
+  - Nas listas de igrejas e na página da igreja, o horário mensal ganha uma
+    linha própria, com as semanas escritas por extenso ("1ª sexta-feira do mês
+    - 19h", "1º e 3º sábado do mês - 8h"). Sempre em texto (não só por cor).
 
 ## Páginas
 
@@ -78,7 +77,7 @@ Inspirado no visual de missadiariabh.com.
 | Missas | `missas.html` |
 | Confissões | `confissoes.html` |
 | Adoração | `adoracao.html` |
-| Detalhe da igreja | `igreja.html?id=...` |
+| Detalhe da igreja | `igreja.html?id=...` (ficha enxuta; ver "Página da igreja") |
 | Exame de Consciência | `exame.html` |
 | Sugestões | `sugestoes.html` |
 | Dias de preceito | `dias-de-preceito.html` (fora do menu; acesso pelo cartão do Início; texto a escrever com um sacerdote) |
@@ -96,8 +95,7 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - **Padrão único de fontes** (todas as páginas, principalmente o Exame):
   - títulos de seção (`h2`): Cormorant Garamond, MAIÚSCULAS espaçadas, com o
     traço curto embaixo (classe `titulo-secao`);
-  - subtítulos (`h3`, ex.: "O preceito da Páscoa", nomes dos Mandamentos,
-    títulos de seção da página da igreja): Cormorant
+  - subtítulos (`h3`, ex.: "O preceito da Páscoa", nomes dos Mandamentos): Cormorant
     Garamond semibold, **sem** maiúsculas, um pouco maior que o texto;
   - todo texto corrido, perguntas do exame, orações e o texto dos itens
     retráteis: Open Sans normal, mesmo tamanho e mesma cor em todo o site.
@@ -162,7 +160,26 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     `<time datetime="07:00">7h</time>`;
   - igrejas sem horários daquele tipo **não** aparecem na página;
   - o link do endereço e o telefone não aumentam a altura da linha, mas a área
-    de toque continua com ~48px (preenchimento / camada invisível).
+    de toque continua com ~48px (preenchimento / camada invisível);
+  - espaço de ~12px entre os grupos ("Missas:", "Confissões:", "Adoração:").
+  - As peças são as mesmas nas listas e na página da igreja
+    (`js/horarios.js`): `contatoIgreja` (endereço + telefone) e
+    `horariosIgreja` (rótulo + linhas "Dias - Horários").
+- **Página da igreja** (`igreja.html?id=...`, `js/pagina-igreja.js`): enxuta,
+  no **mesmo estilo** do bloco das listas, tudo num único bloco bege-claro numa
+  coluna centralizada:
+  - link discreto "« Voltar" acima do nome: volta para a página anterior do
+    site; se a pessoa chegou direto (link compartilhado), leva para Missas;
+  - nome da igreja como `h1`, em Cormorant Garamond espaçada, sem maiúsculas
+    forçadas, um pouco maior que nas listas;
+  - logo abaixo, "Endereço: <link>" e "Telefone: <link>" (sem título
+    "ENDEREÇO" separado);
+  - depois, "Missas:", "Confissões:" e "Adoração:" (só os que a igreja tiver),
+    com as mesmas linhas "Dias - Horários" das listas, sem títulos grandes com
+    traço;
+  - "Atualizado em" em letra pequena no fim do bloco;
+  - meta: no computador (1920x1080), todas as informações de uma igreja como a
+    Catedral aparecem sem rolar a página.
 - **Página Início** (como a do missadiariabh.com, adaptada), nesta ordem:
   1. Faixa grande de fotos (largura total; ~70% da altura da tela no computador e
      60% no celular) com fotos que passam sozinhas a cada 6 s, com esmaecimento
@@ -231,7 +248,8 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   DD/MM/AAAA" (`<p id="atualizado" data-texto="Site atualizado em">`).
 - Sugestões: faixa fina e semitransparente na parte de baixo da faixa de foto
   ("Atualizado em DD/MM/AAAA"). Início: linha pequena no fim das boas-vindas.
-  Páginas sem faixa: linha pequena abaixo do título.
+  Página da igreja: linha pequena no fim do bloco. Outras páginas sem faixa:
+  linha pequena abaixo do título.
 - Essa data **não** é a data de hoje: é a data da última alteração na pasta `dados/`.
 - O workflow de publicação roda o equivalente a `git log -1 --format=%cs -- dados/`
   e grava o resultado em `dados/atualizado.json` (`{"data": "AAAA-MM-DD"}`) no

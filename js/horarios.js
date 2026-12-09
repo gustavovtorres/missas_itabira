@@ -1,6 +1,7 @@
 /*
  * horarios.js – lê dados/horarios.json e monta as listas de horários.
- * Usado pelas páginas Missas, Confissões, Adoração e pela página da igreja.
+ * Usado pelas páginas Missas, Confissões, Adoração e pela página da igreja
+ * (as duas usam as mesmas peças: contatoIgreja e horariosIgreja).
  *
  * Os dados são editados por pessoas pelo site do GitHub, então este arquivo é
  * tolerante: aceita "terça" ou "terca", "7:00" ou "07:00", e ignora (com um
@@ -96,17 +97,6 @@
   function ordinais(dia, semanas) {
     var ord = DIA_MASCULINO[dia] ? 'º' : 'ª';
     return juntarComE(semanas.map(function (n) { return n + ord; }));
-  }
-
-  /* Para a página da igreja: [1] em "sexta" → "só na 1ª sexta-feira do mês";
-     [1,3] em "sabado" → "só no 1º e no 3º sábado do mês" */
-  function textoSemanas(h) {
-    if (!h.semanas) { return ''; }
-    var masc = DIA_MASCULINO[h.dia];
-    var ord = masc ? 'º' : 'ª';
-    var art = masc ? 'no ' : 'na ';
-    var partes = h.semanas.map(function (n) { return art + n + ord; });
-    return 'só ' + juntarComE(partes) + ' ' + NOME_DIA[h.dia] + ' do mês';
   }
 
   /* ---------- Leitura e limpeza dos dados ---------- */
@@ -317,58 +307,42 @@
     return window.LinkMapa ? window.LinkMapa.criar(igreja, texto) : document.createTextNode(texto);
   }
 
-  /* Lista de horários de uma igreja, um dia por linha (página da igreja):
-     "Segunda-feira: 7h, 19h" ... Devolve null se não houver horários. */
-  function listaPorDia(horarios) {
-    if (!horarios.length) { return null; }
-    var ul = el('ul', { classe: 'lista-dias' });
-    ORDEM.forEach(function (dia) {
-      var doDiaAtual = horarios.filter(function (h) { return h.dia === dia; });
-      if (!doDiaAtual.length) { return; }
-      var li = el('li', {}, el('strong', {}, maiuscula(NOME_DIA[dia]) + ': '));
-      doDiaAtual.forEach(function (h, i) {
-        if (i > 0) { li.appendChild(document.createTextNode(', ')); }
-        li.appendChild(elIntervalo(h));
-        var extra = [textoSemanas(h), h.obs].filter(Boolean).join('; ');
-        if (extra) { li.appendChild(el('span', { classe: 'obs' }, ' (' + extra + ')')); }
-      });
-      ul.appendChild(li);
-    });
-    return ul;
+  /* Rótulos dos tipos de horário, na ordem em que aparecem na página da igreja. */
+  var ROTULOS = { missas: 'Missas:', confissoes: 'Confissões:', adoracoes: 'Adoração:' };
+
+  /* Linhas de contato, iguais nas listas e na página da igreja:
+       Endereço: Rua ..., nº - Bairro, Itabira - MG, CEP   (link para o mapa)
+       Telefone: (31) ...                                  (só se houver)
+     Devolve uma lista de elementos. */
+  function contatoIgreja(igreja) {
+    var partes = [el('p', { classe: 'linha-endereco' }, [
+      el('span', { classe: 'rotulo-endereco' }, 'Endereço'), ': ', elEndereco(igreja)
+    ])];
+    var tel = linkTelefone(igreja.telefone);
+    if (tel) { partes.push(el('p', { classe: 'linha-telefone' }, ['Telefone: ', tel])); }
+    return partes;
+  }
+
+  /* Grupo de horários de um tipo, igual nas listas e na página da igreja:
+       Missas:
+       Terça a sexta-feira - 7h
+     Devolve uma lista de elementos (vazia se não houver horários). */
+  function horariosIgreja(igreja, tipo) {
+    if (!igreja[tipo].length) { return []; }
+    return [
+      el('p', { classe: 'tipo-horarios' }, ROTULOS[tipo]),
+      el('ul', { classe: 'linhas-horario' }, linhasDeHorarios(igreja[tipo]).map(elLinha))
+    ];
   }
 
   /* Bloco de uma igreja nas páginas Missas, Confissões e Adoração (faixa de
-     largura total, fundo bege alternado):
-       Nome da igreja
-       Endereço: Rua ..., nº - Bairro, Itabira - MG, CEP   (link para o mapa)
-       Telefone: (31) ...
-       Missas:
-       Terça a sexta-feira - 7h
-     tipo: "missas", "confissoes" ou "adoracoes"; rotulo: "Missas:" etc. */
-  function blocoIgreja(igreja, tipo, rotulo) {
+     largura total, fundo bege alternado): nome (link para a página da
+     igreja), contato e os horários do tipo da página. */
+  function blocoIgreja(igreja, tipo) {
     var dentro = el('div', { classe: 'bloco-dentro' }, [
       el('h2', { classe: 'nome-igreja' }, linkIgreja(igreja))
-    ]);
-
-    dentro.appendChild(el('p', { classe: 'linha-endereco' }, [
-      el('span', { classe: 'rotulo-endereco' }, 'Endereço'), ': ', elEndereco(igreja)
-    ]));
-
-    var tel = linkTelefone(igreja.telefone);
-    if (tel) { dentro.appendChild(el('p', { classe: 'linha-telefone' }, ['Telefone: ', tel])); }
-
-    dentro.appendChild(el('p', { classe: 'tipo-horarios' }, rotulo));
-    dentro.appendChild(el('ul', { classe: 'linhas-horario' },
-      linhasDeHorarios(igreja[tipo]).map(elLinha)));
-
+    ].concat(contatoIgreja(igreja), horariosIgreja(igreja, tipo)));
     return el('div', { classe: 'bloco-igreja' }, dentro);
-  }
-
-  /* Título de seção no estilo solene: "MISSAS" com traço curto embaixo. */
-  function tituloSecao(texto, nivel, id) {
-    var atributos = { classe: 'titulo-secao', tabindex: '-1' };
-    if (id) { atributos.id = id; }
-    return el('h' + (nivel || 2), atributos, texto);
   }
 
   /* Mostra uma mensagem de erro amigável no lugar indicado. */
@@ -382,15 +356,13 @@
   }
 
   window.Horarios = {
+    TIPOS: TIPOS,
+    ROTULOS: ROTULOS,
     carregar: carregar,
-    maiuscula: maiuscula,
     el: el,
-    textoEndereco: textoEndereco,
-    linkTelefone: linkTelefone,
-    elEndereco: elEndereco,
-    listaPorDia: listaPorDia,
+    contatoIgreja: contatoIgreja,
+    horariosIgreja: horariosIgreja,
     blocoIgreja: blocoIgreja,
-    tituloSecao: tituloSecao,
     mostrarErro: mostrarErro,
     // expostos para testes
     limparDados: limparDados,

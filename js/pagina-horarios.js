@@ -12,9 +12,9 @@
   var el = H.el;
 
   var TEXTOS = {
-    missas: { rotulo: 'Missas:', vazio: 'Ainda não há horários de missa cadastrados.' },
-    confissoes: { rotulo: 'Confissões:', vazio: 'Ainda não há horários de confissão cadastrados.' },
-    adoracoes: { rotulo: 'Adoração:', vazio: 'Ainda não há horários de adoração cadastrados.' }
+    missas: { vazio: 'Ainda não há horários de missa cadastrados.' },
+    confissoes: { vazio: 'Ainda não há horários de confissão cadastrados.' },
+    adoracoes: { vazio: 'Ainda não há horários de adoração cadastrados.' }
   };
   var tipo = document.body.getAttribute('data-tipo');
   if (!TEXTOS[tipo]) { tipo = 'missas'; }
@@ -39,7 +39,7 @@
     caixa.textContent = '';
     caixa.removeAttribute('aria-busy');
     igrejas.forEach(function (igreja) {
-      caixa.appendChild(H.blocoIgreja(igreja, tipo, TEXTOS[tipo].rotulo));
+      caixa.appendChild(H.blocoIgreja(igreja, tipo));
     });
   }).catch(function (erro) {
     console.error(erro);

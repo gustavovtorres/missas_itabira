@@ -1,6 +1,13 @@
 /*
  * pagina-igreja.js – página de uma igreja: igreja.html?id=<id da igreja>
- * Mostra endereço (link para o mapa), telefone e todos os horários.
+ * Mesmo estilo do bloco da igreja nas listas de Missas/Confissões/Adoração,
+ * num único bloco bege-claro:
+ *   « Voltar
+ *   Nome da igreja
+ *   Endereço: ... (link para o mapa)
+ *   Telefone: ...
+ *   Missas: / Confissões: / Adoração:  (só os que a igreja tiver)
+ *   linhas "Dias - Horários" (mesma função das listas)
  */
 (function () {
   'use strict';
@@ -9,14 +16,21 @@
 
   var titulo = document.getElementById('titulo');
   var caixa = document.getElementById('detalhe-igreja');
+  var voltar = document.getElementById('voltar');
   var id = new URLSearchParams(location.search).get('id');
 
-  function secao(idSecao, texto, horarios, vazio) {
-    var h2 = H.tituloSecao(texto, 2, 'sec-' + idSecao);
-    return el('section', { 'aria-labelledby': 'sec-' + idSecao }, [
-      h2,
-      H.listaPorDia(horarios) || el('p', {}, vazio)
-    ]);
+  /* "« Voltar": volta para a página anterior do próprio site. Se a pessoa
+     chegou direto (link compartilhado, favorito), o link leva para Missas. */
+  var veioDoSite = false;
+  try {
+    veioDoSite = document.referrer && new URL(document.referrer).origin === location.origin &&
+      history.length > 1;
+  } catch (e) { /* referrer inválido: fica o link para Missas */ }
+  if (veioDoSite) {
+    voltar.addEventListener('click', function (evento) {
+      evento.preventDefault();
+      history.back();
+    });
   }
 
   function naoEncontrada() {
@@ -38,18 +52,10 @@
     titulo.textContent = igreja.nome;
     document.title = igreja.nome + ' – Horários de Missa em Itabira';
 
-    var contato = el('section', { 'aria-labelledby': 'sec-endereco', classe: 'contato' }, [
-      H.tituloSecao('Endereço', 2, 'sec-endereco'),
-      // O texto do endereço é um link que abre o aplicativo de mapas.
-      el('p', {}, H.elEndereco(igreja))
-    ]);
-    var tel = H.linkTelefone(igreja.telefone);
-    if (tel) { contato.appendChild(el('p', {}, ['Telefone: ', tel])); }
-    caixa.appendChild(contato);
-
-    caixa.appendChild(secao('missas', 'Missas', igreja.missas, 'Nenhuma missa cadastrada.'));
-    caixa.appendChild(secao('confissoes', 'Confissões', igreja.confissoes, 'Nenhum horário de confissão cadastrado.'));
-    caixa.appendChild(secao('adoracao', 'Adoração', igreja.adoracoes, 'Nenhum horário de adoração cadastrado.'));
+    H.contatoIgreja(igreja).forEach(function (e) { caixa.appendChild(e); });
+    H.TIPOS.forEach(function (tipo) {
+      H.horariosIgreja(igreja, tipo).forEach(function (e) { caixa.appendChild(e); });
+    });
   }).catch(function (erro) {
     console.error(erro);
     H.mostrarErro(caixa);
