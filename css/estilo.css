@@ -755,6 +755,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
+.depois-envio-acoes { margin: 0; text-align: center; }
 .obrigado {
   margin: 1rem 0;
   font-family: var(--serifa);

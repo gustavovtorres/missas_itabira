@@ -351,15 +351,22 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     altura (área de toque mínima), não 44px. Faixa do topo e espaço até o
     formulário mais baixos, para o formulário inteiro caber na tela do
     computador logo abaixo da faixa. Depois de enviar: "Obrigado pelo envio!" no lugar do
-    formulário;
-  - as respostas vão para um Formulário Google (endereço `.../formResponse` e
-    códigos `entry.XXXX`). Isso e o e-mail do site ficam **num único lugar**:
-    o bloco CONFIGURAÇÃO no começo de `js/pagina-sugestoes.js` (marcado com
-    `COLE AQUI O LINK DO FORMULÁRIO`);
-  - e-mail do site: missasitabira@gmail.com. O site **não** tem WhatsApp;
-  - enquanto o formulário não estiver configurado, "Enviar" mostra "Formulário
-    em breve. Enquanto isso, envie sua sugestão para missasitabira@gmail.com."
-    (o e-mail é um link `mailto:`).
+    formulário, com o botão "Enviar outra sugestão", que mostra o formulário
+    de novo, vazio, sem recarregar a página. Sem limite de envios e **nada**
+    guardado no navegador (sem localStorage nem cookies);
+  - as respostas vão para o Formulário Google "Sugestões - Missas/Confissões
+    Itabira" (conta missasitabira@gmail.com), já configurado: endereço
+    `.../formResponse` e códigos `entry.XXXX` (Nome `entry.1682596860`,
+    E-mail ou telefone `entry.45847458`, Mensagem `entry.164029922`). Isso e o
+    e-mail do site ficam **num único lugar**: o bloco CONFIGURAÇÃO no começo de
+    `js/pagina-sugestoes.js` (marcado com `COLE AQUI O LINK DO FORMULÁRIO`).
+    Se o formulário do Google mudar, atualizar os códigos ali;
+  - "Nome" e "Mensagem" são obrigatórios no Google (enviados vazios, a resposta
+    é descartada sem aviso), então o site exige os dois antes de enviar, com
+    aviso em texto ("Preencha o campo Mensagem.") e o campo marcado com
+    `aria-invalid`;
+  - e-mail do site: missasitabira@gmail.com. O site **não** tem WhatsApp. O
+    e-mail aparece só na mensagem de erro, se o envio falhar (link `mailto:`).
 
 ## Forma de trabalho
 
@@ -373,8 +380,6 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   só horários semanais e mensais (campo `semanas`).
 
 - Caixas para marcar pecados no Exame de Consciência: só um `// TODO` no lugar.
-- Formulário Google de Sugestões: a preencher no bloco CONFIGURAÇÃO de
-  `js/pagina-sugestoes.js`.
 - Domínio próprio.
 - Fotos reais das igrejas de Itabira: o responsável vai enviar; até lá, as
   fotos atuais continuam.
