@@ -12,7 +12,8 @@
  * Os botões da faixa (Segunda-feira ... Domingo) levam direto ao dia
  * ("#segunda"); o oitavo botão, "Horários por igreja", leva à página por
  * igreja. O dia de hoje vem de js/data-real.js (data do servidor, não do
- * celular): ganha "(hoje)" no botão e no título, e a página abre nele.
+ * celular): ganha "(hoje)" no botão e no título. A página abre sempre no
+ * topo; só vai direto a um dia se o endereço já indicar um (ex.: #quarta).
  */
 (function () {
   'use strict';
@@ -132,8 +133,6 @@
 
   // Os botões aparecem logo, antes de os dados chegarem.
   montarBotoes(null);
-  var rolouAntes = false;
-  window.addEventListener('scroll', function () { rolouAntes = true; }, { once: true, passive: true });
 
   var obterHoje = window.DataReal ? window.DataReal.obter().catch(function () { return null; }) : Promise.resolve(null);
 
@@ -145,11 +144,11 @@
     caixaDias.removeAttribute('aria-busy');
     H.ORDEM.forEach(function (dia) { caixaDias.appendChild(blocoDia(dados, dia, diaHoje)); });
 
-    // Com "#dia" no endereço, vai a esse dia; senão abre no dia de hoje
-    // (a não ser que a pessoa já tenha começado a rolar a página).
+    // A página fica no topo. Só com "#dia" no endereço (ex.: #quarta) vai
+    // direto a esse dia (os blocos só existem agora, então o navegador não
+    // conseguiu ir sozinho).
     var alvo = decodeURIComponent(location.hash.slice(1));
-    if (H.ORDEM.indexOf(alvo) === -1) { alvo = rolouAntes ? null : diaHoje; }
-    var secao = alvo && document.getElementById(alvo);
+    var secao = H.ORDEM.indexOf(alvo) !== -1 && document.getElementById(alvo);
     if (secao) { secao.scrollIntoView({ block: 'start', behavior: 'instant' }); }
   }).catch(function (erro) {
     console.error(erro);

@@ -297,9 +297,11 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - Dia de hoje: vem de `js/data-real.js` (data do servidor, pelo cabeçalho
   `Date`, no fuso de Itabira; se falhar, usa a do aparelho), usado **só** para
   isso. O dia ganha "(hoje)" em texto no botão (em negrito, borda mais grossa)
-  e no título, e a página abre rolada no dia de hoje (a não ser que o
-  endereço tenha `#dia` ou a pessoa já tenha começado a rolar). **Sem** aviso
-  de "data do celular errada".
+  e no título. **Sem** aviso de "data do celular errada".
+- A página abre **sempre no topo** (cabeçalho e botões dos dias à vista), pelo
+  menu ou por qualquer link: **sem** pulo automático para o dia de hoje. Só
+  vai direto a um dia se o endereço já indicar um (ex.: `#quarta`); os
+  botões continuam levando ao dia escolhido.
 
 ## Dias de preceito (`dias-de-preceito.html`, `js/pagina-preceito.js`)
 
