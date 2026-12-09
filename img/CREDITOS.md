@@ -1,4 +1,4 @@
-# Créditos – fotos dos cartões e das faixas "Ajude a melhorar", "Contribua", Missas e Confissões
+# Créditos – fotos dos cartões e das faixas "Ajude a melhorar", "Contribua", Missas, Confissões e Adoração
 
 Fotos **de exemplo**, com licença livre (exceto as pendências no fim desta página), usadas até termos fotos das igrejas de
 Itabira tiradas pela equipe. As fotos do carrossel têm seus créditos em
@@ -15,7 +15,8 @@ Itabira tiradas pela equipe. As fotos do carrossel têm seus créditos em
 | `faixa-contribua.webp` | Faixa do topo da página Sugestões | Rosácea (vitral) da fachada oeste da Catedral de León, Espanha | Joselodos | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stained_glass_window,_rose_window,_west_facade,_Le%C3%B3n_Cathedral,_Spain.jpg) |
 | `faixa-missas.webp` | Faixa do topo da página Missas ("Locais e horários de missa") | Última Ceia | **A CONFIRMAR** | **A CONFIRMAR** antes de publicar o site | – |
 | `faixa-confissoes.webp` | Faixa do topo da página Confissões ("Locais e horários de confissão") | Jesus caminhando sobre as águas — pintura, provavelmente séc. XIX | **A CONFIRMAR** | **A CONFIRMAR** antes de publicar o site | – |
-| `exemplo-faixa.svg` | Faixa da página Adoração | Ilustração de igreja | Feita para este projeto | Livre (MIT, como o código) | – |
+| `faixa-adoracao.webp` | Faixa do topo da página Adoração ("Locais e horários de adoração") | Anjos em adoração ao Santíssimo — cópia com marca d'água de página do Facebook | **A CONFIRMAR** | **A CONFIRMAR** antes de publicar o site | – |
+| `exemplo-faixa.svg` | Nenhuma página (ilustração de reserva) | Ilustração de igreja | Feita para este projeto | Livre (MIT, como o código) | – |
 
 ## Como trocar as fotos
 
@@ -36,3 +37,9 @@ foto do cartão de Adoração como `img/cartoes/adoracao.webp`).
 - `faixa-confissoes.webp` (Jesus caminhando sobre as águas — pintura,
   provavelmente séc. XIX; autoria e licença A CONFIRMAR antes de publicar o
   site).
+- `faixa-adoracao.webp` (Anjos em adoração ao Santíssimo — cópia com marca
+  d'água de página do Facebook; trocar pela pintura original e confirmar
+  autoria e licença ANTES de publicar o site). No celular, a marca d'água
+  aparece no canto inferior direito da faixa. **Não está no repositório**
+  (fica no .gitignore, só no computador): no site publicado, a faixa de
+  Adoração aparece com o fundo escuro até a imagem definitiva ser adicionada.

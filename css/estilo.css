@@ -281,6 +281,18 @@ h3, .subtitulo {
   background-position: center 60%;
 }
 
+/* Página Adoração: "Anjos em adoração ao Santíssimo"
+   (img/faixa-adoracao.webp, créditos em img/CREDITOS.md). TROCAR FOTO: é uma
+   cópia com marca d'água; trocar pela pintura original. "center 40%" mostra
+   o ostensório no centro e os dois anjos. Película escura (0,75): texto
+   branco ≥ 7:1 (≥ 8:1 mesmo sobre o brilho do ostensório). */
+.faixa-adoracao {
+  background-image:
+    linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
+    url("../img/faixa-adoracao.webp");
+  background-position: center 40%;
+}
+
 /* Faixa fina cinza logo abaixo da faixa de foto: "Site atualizado em ..." */
 .faixa-site-atualizado {
   margin: 0;

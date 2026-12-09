@@ -130,8 +130,13 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     site, ver `img/CREDITOS.md`). Confissões: "Jesus caminhando sobre as
     águas", pintura, provavelmente séc. XIX (`img/faixa-confissoes.webp`,
     `center 60%`: barco à esquerda, Jesus com a luz à direita; autoria e
-    licença **a confirmar** antes de publicar o site). Adoração:
-    ilustração de exemplo (`img/exemplo-faixa.svg`);
+    licença **a confirmar** antes de publicar o site). Adoração: "Anjos em
+    adoração ao Santíssimo" (`img/faixa-adoracao.webp`, `center 40%`:
+    ostensório no centro e os dois anjos; cópia com marca d'água de página
+    do Facebook: trocar pela pintura original e confirmar autoria e licença
+    **antes** de publicar o site; por isso o arquivo está no `.gitignore` e
+    não vai para o GitHub: lá a faixa fica com o fundo escuro). `img/exemplo-faixa.svg` fica só como
+    fundo de reserva da classe `.faixa`;
   - título serifado em maiúsculas espaçadas, pequeno (~1,35rem):
     "LOCAIS E HORÁRIOS DE MISSA" / "…DE CONFISSÃO" / "…DE ADORAÇÃO";
   - abaixo, em letra pequena: "Encontre aqui locais e horários de missa."
