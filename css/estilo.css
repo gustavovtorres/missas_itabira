@@ -864,6 +864,125 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 }
 .rodape :focus-visible { outline-color: var(--foco-escuro); }
 
+/* ---------- Dias de preceito (dias-de-preceito.html) ---------- */
+/* Faixa do topo: a mesma foto do cartão do Início
+   (img/cartoes/dias-de-preceito.webp, créditos em img/CREDITOS.md).
+   Película escura (0,75), como nas outras faixas. */
+.faixa-preceito {
+  background-image:
+    linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
+    url("../img/cartoes/dias-de-preceito.webp");
+  background-position: center 30%;
+}
+.faixa-preceito .faixa-frase + .faixa-frase { margin-top: 0.4rem; }
+
+.conteudo-preceito { padding-top: 0.5rem; }
+@media (min-width: 56em) {
+  .conteudo-preceito { max-width: 58rem; } /* espaço para a coluna de tópicos */
+}
+
+/* Selo "dia de semana" / "dia de preceito": texto (nunca só cor) */
+.selo {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  background: var(--azul);        /* branco sobre azul-escuro: 12:1 */
+  color: #fff;
+  font-size: 0.65rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+/* Grade de cartões simples, um por dia de preceito */
+.grade-preceitos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cartao-preceito {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.75rem;
+  background: #f3ede1;            /* bege-claro, como os cartões do Início */
+  text-align: center;
+}
+.cartao-preceito p { margin: 0; }
+/* Os que NÃO caem no domingo: selo e um fio dourado no alto do cartão */
+.cartao-preceito.em-dia-de-semana { box-shadow: inset 0 3px 0 #b08d57; }
+.cartao-preceito-selo { margin-bottom: 0.4rem !important; }
+.preceito-data {
+  color: var(--azul);
+  font-family: var(--serifa);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+.preceito-dia { color: var(--cinza); font-size: 0.75rem; }
+.preceito-nome { margin-top: 0.35rem !important; font-weight: 700; line-height: 1.3; }
+.preceito-obs { margin-top: 0.25rem !important; color: var(--cinza); font-size: 0.75rem; font-style: italic; }
+.todos-domingos { margin: 1rem 0 0; font-weight: 700; text-align: center; }
+
+/* Calendário litúrgico: linhas "19 de março (sexta-feira) – São José…" */
+.cal-lista { margin: 0; padding: 0; list-style: none; }
+.cal-lista li { margin: 0 0 0.5rem; line-height: 1.4; }
+.cal-data { color: var(--azul); font-weight: 700; }
+.cal-tipo { color: var(--cinza); font-size: 0.75rem; font-style: italic; }
+.cal-mes-atual { font-family: var(--sem-serifa); font-size: 0.7rem; font-weight: 600; }
+.cal-dica { margin: 0; color: var(--cinza); font-style: italic; }
+.cal-titulo-topico { margin-top: 0; }
+
+/* Celular: itens retráteis (mesmo estilo do Exame de Consciência).
+   O tópico do mês atual leva "(mês atual)" e um fio à esquerda. */
+.cal-celular .retratil.atual summary { padding-left: 0.6rem; border-left: 3px solid var(--azul); }
+.cal-computador { display: none; }
+
+/* Computador: conteúdo à esquerda e coluna estreita de tópicos à direita,
+   fixa ao rolar a página. */
+@media (min-width: 56em) {
+  .cal-celular { display: none; }
+  .cal-computador {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .cal-topicos {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border-left: 1px solid var(--linha);
+  }
+  .cal-topicos ul { margin: 0; padding: 0; list-style: none; }
+  .cal-topico {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    border-left: 3px solid transparent;
+    background: none;
+    color: var(--azul);
+    font: inherit;
+    font-size: 0.8rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .cal-topico:hover { text-decoration: underline; }
+  .cal-topico.atual { font-weight: 700; }
+  .cal-topico[aria-expanded="true"] { border-left-color: var(--azul); background: #f3ede1; font-weight: 700; }
+}
+
+.link-mbc { margin: 3rem 0 0; font-size: 0.85rem; text-align: center; }
+
 /* ---------- Impressão ---------- */
 @media print {
   html { font-size: 12pt; }

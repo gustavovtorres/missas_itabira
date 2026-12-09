@@ -24,6 +24,9 @@ Inspirado no visual de missadiariabh.com.
   (mais preciso); sem elas, busca pelo nome e endereço.
 - Dados de exemplo (igrejas fictícias) devem ficar claramente marcados como exemplo.
 - Textos do Exame de Consciência ficam em `dados/exame.json`.
+- Dias de preceito e calendário litúrgico (Ano B, 29/11/2026 a 27/11/2027) ficam
+  em `dados/calendario-liturgico.json` (gerado a partir do artigo do MBC e do
+  gcatholic.org; divergências anotadas no README).
 
 ### Formato de `dados/horarios.json`
 
@@ -80,7 +83,7 @@ Inspirado no visual de missadiariabh.com.
 | Detalhe da igreja | `igreja.html?id=...` (ficha enxuta; ver "Página da igreja") |
 | Exame de Consciência | `exame.html` |
 | Sugestões | `sugestoes.html` |
-| Dias de preceito | `dias-de-preceito.html` (fora do menu; acesso pelo cartão do Início; texto a escrever com um sacerdote) |
+| Dias de preceito | `dias-de-preceito.html` (fora do menu; acesso pelo cartão do Início; ver "Dias de preceito") |
 | Página não encontrada | `404.html` (mensagem simples + botão para o Início) |
 
 ## Layout e visual
@@ -252,6 +255,34 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - Fotos: por enquanto, imagens de exemplo livres de direitos, marcadas no código
   com o comentário `TROCAR FOTO` para substituição futura por fotos de igrejas de
   Itabira tiradas pela equipe.
+
+## Dias de preceito (`dias-de-preceito.html`, `js/pagina-preceito.js`)
+
+- Fora do menu do topo (acesso pelo cartão do Início).
+- Faixa baixa no estilo das páginas de horários (foto do cartão,
+  `img/cartoes/dias-de-preceito.webp`, classe `.faixa-preceito`): título
+  "DIAS DE PRECEITO" e três frases curtas (domingos + solenidades; CNBB
+  transferiu algumas para o domingo; vale a Missa do dia ou a da véspera à
+  tarde), seguida da faixa fina "Site atualizado em".
+- "DIAS DE PRECEITO EM 2027": grade de cartões bege-claros (3 colunas no
+  computador, 1 no celular): data grande em Cormorant Garamond ("1º de
+  janeiro"), dia da semana pequeno, nome em Open Sans negrito, observação em
+  itálico pequeno. Os que **não** caem no domingo levam o selo "DIA DE
+  SEMANA" (texto) e um fio dourado no alto. Abaixo: "E todos os domingos do ano."
+- "CALENDÁRIO LITÚRGICO 2026/2027 – ANO B": tópicos Solenidades, Festas,
+  Memórias, Novembro/Dezembro 2026, Janeiro 2027 … Novembro 2027.
+  - Computador (≥ 56em): tópicos (botões com `aria-expanded`) numa coluna
+    estreita à direita, fixa ao rolar (`position: sticky`); o conteúdo do
+    tópico escolhido aparece à esquerda. Nenhum vem aberto; o do mês atual
+    (data do aparelho) fica em negrito com "(mês atual)".
+  - Celular: os mesmos tópicos em `<details>` fechados, no estilo dos
+    retráteis do Exame; o mês atual tem "(mês atual)" e um fio à esquerda.
+  - Linhas: "19 de março (sexta-feira) – São José… (solenidade)"; nos meses,
+    os três tipos juntos por data, com o selo "DIA DE PRECEITO".
+- No fim: link para o Calendário Litúrgico 2027 da Biblioteca Católica (MBC),
+  em nova aba, sem parâmetros de rastreamento.
+- **Revisão pendente**: os dias foram conferidos com o MBC e o gcatholic.org,
+  mas devem ser revisados por um sacerdote antes de publicar o site.
 
 ## Cabeçalho e rodapé compartilhados
 

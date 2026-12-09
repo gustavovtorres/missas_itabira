@@ -71,6 +71,51 @@ e abra http://localhost:8000 no navegador. Para parar, aperte Ctrl+C.
 O botão de endereço abre o aplicativo de mapas de verdade só no celular; no
 computador abre o Google Maps numa nova aba.
 
+## Dias de preceito e calendário litúrgico
+
+A página `dias-de-preceito.html` (fora do menu; acesso pelo cartão do Início)
+mostra os dias de preceito de 2027 e o calendário litúrgico do Brasil do
+Ano B (29/11/2026 a 27/11/2027). Tudo vem de
+[`dados/calendario-liturgico.json`](dados/calendario-liturgico.json):
+
+- `dias_de_preceito_2027`: os cartões da grade (data, dia, nome, `obs` opcional);
+- `celebracoes`: solenidades, festas e memórias obrigatórias (sem as
+  facultativas), cada uma com `data`, `dia`, `nome`, `tipo`
+  (`solenidade`, `festa` ou `memoria`), `preceito: true` nos dias de preceito
+  e `obs` opcional.
+
+> **Atenção:** estes dias foram conferidos com o artigo
+> [Calendário Litúrgico 2027 da Biblioteca Católica (MBC)](https://bibliotecacatolica.com.br/blog/formacao/calendario-liturgico-2027)
+> e com o calendário do Brasil do [gcatholic.org](https://gcatholic.org/calendar/2027/BR-pt)
+> (2026 e 2027), mas **devem ser revisados por um sacerdote antes de publicar o site**.
+
+### Divergências entre as fontes (conferência de dezembro de 2026)
+
+As datas e os tipos das duas fontes batem em quase tudo. As diferenças:
+
+1. **Novembro e dezembro de 2026**: o artigo do MBC cobre só 2027. Esses dias
+   vêm só do gcatholic, sem segunda fonte.
+2. **Memórias que só o gcatholic tem**: São Pio X (21/08), São Cornélio e
+   São Cipriano (16/09) e Santo André Kim Taegon e companheiros (20/09).
+   Foram incluídas.
+3. **Memória que só o MBC tem**: Santa Paulina (09/07). Foi incluída.
+4. **Páscoa e Oitava da Páscoa**: o gcatholic marca a Oitava como solenidade,
+   mas não dá tipo para o Domingo de Páscoa; o MBC chama a Páscoa de
+   solenidade e diz que os dias da Oitava têm "dignidade de solenidade".
+   Todos entraram como solenidade.
+5. **Sem tipo nas duas fontes**: Quarta-feira de Cinzas, Domingo de Ramos,
+   Tríduo Pascal e Fiéis Defuntos (02/11). Ficaram **fora** da lista.
+6. **São Carlo Acutis (13/10)**: o MBC diz que a CNBB pediu a data para o
+   Brasil, ainda à espera da aprovação da Santa Sé; o gcatholic não traz.
+   Ficou **fora**.
+7. **Anunciação**: as duas fontes a põem em 05/04/2027 (25/03 cai na Semana
+   Santa).
+8. **Dias de preceito**: nenhuma das duas páginas lista os dias de preceito
+   de 2027 (o MBC remete a outro artigo). A grade segue a lista do
+   responsável; as datas e os dias da semana batem com as duas fontes.
+9. Pequenas diferenças de nome ("Cátedra" × "Cadeira de São Pedro", "Santo
+   Tomás" × "São Tomás de Aquino"): ficou a forma mais usada no Brasil.
+
 ## Licença
 
 - O **código** do site (HTML, CSS, JavaScript e o workflow) está sob a
