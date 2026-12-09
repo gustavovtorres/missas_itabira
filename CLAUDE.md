@@ -368,6 +368,18 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - e-mail do site: missasitabira@gmail.com. O site **não** tem WhatsApp. O
     e-mail aparece só na mensagem de erro, se o envio falhar (link `mailto:`).
 
+## Testar no computador
+
+- Comando: `py servidor.py` (Windows) ou `python3 servidor.py` (Mac/Linux), na
+  pasta do projeto; abrir http://localhost:8000. **Não** usar
+  `py -m http.server` (o navegador mistura arquivos antigos do cache).
+- `servidor.py` (raiz): baseado em `http.server`, porta 8000 (outra porta:
+  `py servidor.py 8001`), envia `Cache-Control: no-store` em todas as
+  respostas, atende IPv4 e IPv6, mostra o endereço para abrir no celular e
+  avisa se a porta já estiver em uso (no Windows usa a porta com exclusividade,
+  para não dividi-la com um servidor antigo).
+- É só para testes: o workflow de publicação não o copia para o site.
+
 ## Forma de trabalho
 
 - **Não seguir** `referencias/guia-site-missas-itabira.md`: está desatualizado.

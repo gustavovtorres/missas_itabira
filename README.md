@@ -36,17 +36,28 @@ precisa.
 Na pasta do projeto, rode:
 
 ```
-py -m http.server 8000
+py servidor.py          (Windows)
+python3 servidor.py     (Mac/Linux)
 ```
 
-e abra http://localhost:8000 no navegador. (Abrir o `index.html` com dois
-cliques não funciona, porque o navegador bloqueia a leitura dos horários.)
+e abra http://localhost:8000 no navegador. Para parar, aperte Ctrl+C.
+
+- O `servidor.py` manda o navegador **não guardar cache** (`Cache-Control:
+  no-store`), então você sempre vê a versão mais nova dos arquivos depois de
+  uma mudança. Não use mais `py -m http.server`: ele deixa o navegador
+  misturar arquivos antigos com novos.
+- Se aparecer "A porta 8000 já está em uso", há outro servidor aberto (por
+  exemplo, um `py -m http.server` antigo): feche-o e rode o comando de novo.
+- Abrir o `index.html` com dois cliques não funciona, porque o navegador
+  bloqueia a leitura dos horários.
+- O `servidor.py` é só para testes: ele não vai para o site publicado.
 
 ### Ver no celular (mesma rede Wi-Fi)
 
-1. Com o comando acima rodando, descubra o IP do computador: no PowerShell,
-   `ipconfig`, e procure "Endereço IPv4" da placa Wi-Fi (ex.: `192.168.0.10`).
-2. No celular, ligado no mesmo Wi-Fi, abra `http://<IP do computador>:8000`.
+1. Com o `servidor.py` rodando, veja o endereço que ele mostra em "No celular
+   (mesmo Wi-Fi)" (ex.: `http://192.168.0.10:8000`). Outra forma de descobrir
+   o IP: no PowerShell, `ipconfig`, e procure "Endereço IPv4" da placa Wi-Fi.
+2. No celular, ligado no mesmo Wi-Fi, abra esse endereço.
 3. Se não abrir, o Firewall do Windows está bloqueando. No PowerShell **como
    administrador**, libere a porta 8000 só para a rede local:
 
