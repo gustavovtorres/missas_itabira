@@ -32,8 +32,9 @@ Inspirado no visual de missadiariabh.com.
     for o mesmo número do `telefone`, uma linha só: "Telefone e WhatsApp:";
   - `confissoes_info`: texto no lugar dos horários de confissão (ex.: "Por
     agendamento. Ligue para a paróquia."), mostrado em "Confissões:" como
-    uma linha; a igreja aparece em Confissões mesmo sem horários
-    (`Horarios.temHorarios`). O código aceita `<tipo>_info` para os 3 tipos;
+    uma linha (conta como horário: `Horarios.temHorarios`). Só existe para
+    confissões: **não** há `missas_info` (missas sem horário usam a frase
+    automática, ver abaixo);
   - `confissoes_aviso`: aviso em itálico (peso normal) logo abaixo das linhas
     de confissão (classe `aviso-horarios`).
 - Todas as igrejas são reais (as fictícias foram removidas); dados pendentes
@@ -211,7 +212,13 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     própria ("1ª sexta-feira do mês - 19h"). Linhas de segunda a domingo;
   - horários no formato "7h", "17h30" (sem zero à esquerda), sempre em
     `<time datetime="07:00">7h</time>`;
-  - igrejas sem horários daquele tipo **não** aparecem na página;
+  - **igrejas sem horário** (regra automática, `Horarios.apareceNaPagina`
+    e `horariosIgreja`): em Missas e Confissões aparecem **todas** as
+    igrejas; sem horário (e, nas confissões, sem `confissoes_info`), no
+    lugar das linhas vem, em itálico, "Horários ainda não informados. Ligue
+    para a paróquia." (classe `sem-horarios`). O mesmo em "Missas:" e
+    "Confissões:" na página da igreja. A frase some sozinha quando houver
+    horário. Adoração mostra só quem tem horário de adoração (sem a frase);
   - o link do endereço e o telefone não aumentam a altura da linha, mas a área
     de toque continua com ~48px (preenchimento / camada invisível);
   - espaço de ~12px entre os grupos ("Missas:", "Confissões:", "Adoração:").
@@ -322,7 +329,10 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   horários com `dia_do_mes`; o horário vira "Todo dia 28 - 19h" e as igrejas
   embaixo, com a `obs`) e, nas confissões, bloco "Por agendamento"
   (`id="agendamento"`: igrejas com `confissoes_info`, com o texto entre
-  parênteses). Mesmo estilo dos blocos dos dias.
+  parênteses) e, por último, bloco "Horários ainda não informados"
+  (`id="sem-horarios"`: igrejas sem nenhum horário daquele tipo, só com o
+  nome, link para a página da igreja, e "Telefone: …" se houver). Mesmo
+  estilo dos blocos dos dias; cada bloco só aparece se tiver igrejas.
 - Dia de hoje: vem de `js/data-real.js` (data do servidor, pelo cabeçalho
   `Date`, no fuso de Itabira; se falhar, usa a do aparelho), usado **só** para
   isso. O dia ganha "(hoje)" em texto no botão (em negrito, borda mais grossa)

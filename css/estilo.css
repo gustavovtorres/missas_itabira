@@ -404,6 +404,8 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .obs { font-style: italic; }
 /* Aviso abaixo dos horários ("confissoes_aviso"): itálico, peso normal */
 .aviso-horarios { margin: 0.1rem 0 0; font-style: italic; }
+/* "Horários ainda não informados. Ligue para a paróquia." (frase automática) */
+.sem-horarios { font-style: italic; }
 
 /* Endereço: o texto inteiro é o link para o aplicativo de mapas
    (js/link-mapa.js), com sublinhado discreto. O preenchimento em cima e

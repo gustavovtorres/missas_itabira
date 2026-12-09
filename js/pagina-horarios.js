@@ -4,8 +4,9 @@
  *
  * A página mostra só a lista de igrejas, em ordem alfabética, cada uma num
  * bloco com endereço (link para o mapa), telefone e as linhas de horários
- * ("Terça a sexta-feira - 7h"). Igrejas sem horários deste tipo não aparecem
- * (a não ser que tenham um texto como "Por agendamento": "confissoes_info").
+ * ("Terça a sexta-feira - 7h"). Em Missas e Confissões aparecem todas as
+ * igrejas (sem horários: "Horários ainda não informados. Ligue para a
+ * paróquia."); em Adoração, só as que têm horário.
  */
 (function () {
   'use strict';
@@ -32,9 +33,9 @@
   }
 
   H.carregar().then(function (dados) {
-    // Entram também as igrejas sem horário fixo, mas com texto como
-    // "Por agendamento" (campo "confissoes_info").
-    var igrejas = dados.igrejas.filter(function (igreja) { return H.temHorarios(igreja, tipo); });
+    // Missas e Confissões: todas as igrejas (sem horários, aparece "Horários
+    // ainda não informados…"). Adoração: só as que têm horário.
+    var igrejas = dados.igrejas.filter(function (igreja) { return H.apareceNaPagina(igreja, tipo); });
     if (!igrejas.length) {
       mensagem().appendChild(el('p', {}, TEXTOS[tipo].vazio));
       return;

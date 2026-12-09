@@ -26,7 +26,11 @@ aplicativo de mapas do celular), telefone e os horários agrupados assim:
 - horários num dia fixo do mês (campo `dia_do_mes`, no lugar de `dia`):
   "Todo dia 28 - 19h (em honra a São Judas Tadeu)".
 
-Igrejas sem horário daquele tipo não aparecem na página.
+Nas páginas Missas e Confissões aparecem **todas** as igrejas. A que não
+tiver horário cadastrado mostra, em itálico, "Horários ainda não informados.
+Ligue para a paróquia." (a frase some sozinha quando os horários forem
+cadastrados; o mesmo vale na página de cada igreja). A página Adoração mostra
+só as igrejas com horário de adoração.
 
 Campos opcionais de cada igreja (vazios, simplesmente não aparecem):
 
@@ -65,24 +69,24 @@ hoje aparece com "(hoje)". Esse "hoje" usa a data do servidor
 mensais aparecem só com o aviso "(só na 1ª sexta-feira do mês)" / "(só na
 última terça-feira do mês)". Depois de domingo vêm, se houver, o bloco
 "Datas fixas do mês" (horários com `dia_do_mes`) e, nas confissões, o bloco
-"Por agendamento" (igrejas com `confissoes_info`).
+"Por agendamento" (igrejas com `confissoes_info`). Por último, o bloco
+"Horários ainda não informados", com o nome e o telefone das igrejas sem
+nenhum horário daquele tipo.
 
 ### Igrejas cadastradas e dados A CONFIRMAR
 
 Todas as igrejas do arquivo são reais (as 3 fictícias de teste foram
 removidas). Estes dados ainda precisam ser confirmados:
 
-- **Igreja do Rosário** (atendida pela Catedral): A CONFIRMAR o endereço
-  (por ora, só `busca_mapa`).
-- **Santuário São Geraldo Majela**: A CONFIRMAR rua, número e telefone (por
-  ora, só o bairro Major Lage de Baixo e `busca_mapa`).
 - **Matriz Nossa Senhora da Penha**: A CONFIRMAR os horários de missa (nenhum
   cadastrado por enquanto).
-- **Igreja Matriz de Nossa Senhora da Saúde**: a rua não foi informada (só
-  Centro e CEP; o mapa usa `busca_mapa`). Telefone/WhatsApp é o da
-  secretaria paroquial.
-- **Paróquia Santo Antônio**: A CONFIRMAR o telefone.
 - **Paróquia Nossa Senhora da Piedade**: A CONFIRMAR o CEP (35900-073).
+
+Notas: o endereço da Igreja Matriz de Nossa Senhora da Saúde é só "Centro,
+CEP 35900-011" (definitivo; o mapa usa `busca_mapa`), e o telefone/WhatsApp
+dela é o da secretaria paroquial. A Igreja do Rosário (atendida pela
+Catedral) não tem telefone próprio cadastrado. A Paróquia Sagrado Coração de
+Jesus ainda não tem horários: aparece com "Horários ainda não informados".
 
 ## Ver o site no computador
 

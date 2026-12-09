@@ -175,8 +175,9 @@
         info: {},    // "confissoes_info": texto no lugar dos horários (ex.: por agendamento)
         aviso: {}    // "confissoes_aviso": aviso em itálico abaixo dos horários
       };
+      // Só as confissões têm "_info" (missas sem horário: frase automática).
+      if (texto(bruta.confissoes_info)) { igreja.info.confissoes = texto(bruta.confissoes_info); }
       TIPOS.forEach(function (tipo) {
-        if (texto(bruta[tipo + '_info'])) { igreja.info[tipo] = texto(bruta[tipo + '_info']); }
         if (texto(bruta[tipo + '_aviso'])) { igreja.aviso[tipo] = texto(bruta[tipo + '_aviso']); }
         igreja[tipo] = (Array.isArray(bruta[tipo]) ? bruta[tipo] : [])
           .map(function (h) { return limparHorario(h, igreja.nome, tipo); })
@@ -411,7 +412,15 @@
        Terça a sexta-feira - 7h
      Devolve uma lista de elementos (vazia se não houver horários). */
   function horariosIgreja(igreja, tipo) {
-    if (!temHorarios(igreja, tipo)) { return []; }
+    if (!temHorarios(igreja, tipo)) {
+      // Missas e confissões: a igreja aparece mesmo sem horários, com a frase
+      // automática (some sozinha quando os horários forem cadastrados).
+      if (!SEMPRE_APARECE[tipo]) { return []; }
+      return [
+        el('p', { classe: 'tipo-horarios' }, ROTULOS[tipo]),
+        el('p', { classe: 'sem-horarios' }, SEM_HORARIOS)
+      ];
+    }
     var linhas = linhasDeHorarios(igreja[tipo]).map(elLinha);
     // Sem horário fixo (ex.: confissão por agendamento): o texto no lugar das linhas.
     if (igreja.info[tipo]) { linhas.push(el('li', {}, igreja.info[tipo])); }
@@ -423,9 +432,19 @@
     return partes;
   }
 
-  /* A igreja aparece na página deste tipo? (horários ou texto "por agendamento") */
+  /* A igreja tem horários deste tipo? (ou texto como "por agendamento") */
   function temHorarios(igreja, tipo) {
     return igreja[tipo].length > 0 || Boolean(igreja.info[tipo]);
+  }
+
+  /* Páginas em que todas as igrejas aparecem, mesmo sem horários. */
+  var SEMPRE_APARECE = { missas: true, confissoes: true };
+  var SEM_HORARIOS = 'Horários ainda não informados. Ligue para a paróquia.';
+
+  /* A igreja aparece na página deste tipo? Missas e Confissões: todas;
+     Adoração: só quem tem horário. */
+  function apareceNaPagina(igreja, tipo) {
+    return SEMPRE_APARECE[tipo] || temHorarios(igreja, tipo);
   }
 
   /* Bloco de uma igreja nas páginas Missas, Confissões e Adoração (faixa de
@@ -465,6 +484,8 @@
     contatoIgreja: contatoIgreja,
     horariosIgreja: horariosIgreja,
     temHorarios: temHorarios,
+    apareceNaPagina: apareceNaPagina,
+    linkTelefone: linkTelefone,
     blocoIgreja: blocoIgreja,
     mostrarErro: mostrarErro,
     // expostos para testes

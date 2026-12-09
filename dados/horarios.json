@@ -34,11 +34,10 @@
     {
       "id": "igreja-do-rosario",
       "nome": "Igreja do Rosário",
-      "endereco": "",
-      "bairro": "",
-      "cep": "",
+      "endereco": "Praça do Rosário, 48",
+      "bairro": "Penha",
+      "cep": "35900-066",
       "telefone": "",
-      "busca_mapa": "Igreja do Rosário, Itabira - MG",
       "missas": [
         { "dia": "domingo", "hora": "17:00", "obs": "" }
       ],
@@ -48,11 +47,10 @@
     {
       "id": "santuario-sao-geraldo-majela",
       "nome": "Santuário São Geraldo Majela",
-      "endereco": "",
+      "endereco": "Av. Mauro Ribeiro, 405",
       "bairro": "Major Lage de Baixo",
-      "cep": "",
-      "telefone": "",
-      "busca_mapa": "Santuário São Geraldo Majela, Major Lage de Baixo, Itabira - MG",
+      "cep": "35900-560",
+      "telefone": "(31) 3831-8146",
       "missas": [
         { "dia": "segunda", "hora": "07:00", "obs": "" },
         { "dia": "segunda", "hora": "19:00", "obs": "" },
@@ -100,12 +98,23 @@
       "adoracoes": []
     },
     {
+      "id": "paroquia-sagrado-coracao-de-jesus",
+      "nome": "Paróquia Sagrado Coração de Jesus (Igreja Matriz)",
+      "endereco": "Rua Mato Grosso, 719",
+      "bairro": "Amazonas",
+      "cep": "35900-372",
+      "telefone": "(31) 3835-2728",
+      "missas": [],
+      "confissoes": [],
+      "adoracoes": []
+    },
+    {
       "id": "paroquia-santo-antonio",
       "nome": "Paróquia Santo Antônio",
       "endereco": "Rua dos Engraxates, 25",
       "bairro": "Gabiroba",
       "cep": "35900-425",
-      "telefone": "",
+      "telefone": "(31) 3834-2939",
       "missas": [],
       "confissoes": [
         { "dia": "quarta", "hora": "09:00", "ate": "11:30", "obs": "" },

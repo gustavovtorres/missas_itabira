@@ -17,7 +17,9 @@
  *
  * Depois de domingo, se houver: o bloco "Datas fixas do mês" (horários com
  * "dia_do_mes", ex.: "Todo dia 28 - 19h") e, nas confissões, o bloco "Por
- * agendamento" (igrejas com "confissoes_info", sem horário fixo).
+ * agendamento" (igrejas com "confissoes_info", sem horário fixo) e, por
+ * último, "Horários ainda não informados" (nome e telefone das igrejas sem
+ * nenhum horário deste tipo).
  */
 (function () {
   'use strict';
@@ -157,6 +159,27 @@
       ]));
   }
 
+  /* "Horários ainda não informados": igrejas sem nenhum horário deste tipo,
+     só com o nome (link) e o telefone. Some quando todas tiverem horários. */
+  function blocoSemHorarios(dados) {
+    var igrejas = dados.igrejas.filter(function (igreja) { return !H.temHorarios(igreja, tipo); });
+    if (!igrejas.length) { return null; }
+    var lista = el('ul', { classe: 'igrejas-hora igrejas-agendamento' }, igrejas.map(function (igreja) {
+      var li = el('li', {}, H.linkIgreja(igreja));
+      var tel = H.linkTelefone(igreja.telefone);
+      if (tel) {
+        li.appendChild(document.createTextNode(' - '));
+        li.appendChild(el('span', { classe: 'linha-telefone' }, ['Telefone: ', tel]));
+      }
+      return li;
+    }));
+    return el('section', { classe: 'bloco-igreja bloco-dia', id: 'sem-horarios', 'aria-labelledby': 'titulo-sem-horarios' },
+      el('div', { classe: 'bloco-dentro' }, [
+        el('h2', { classe: 'titulo-dia', id: 'titulo-sem-horarios' }, 'Horários ainda não informados'),
+        lista
+      ]));
+  }
+
   function mensagem() {
     caixaDias.textContent = '';
     caixaDias.removeAttribute('aria-busy');
@@ -177,7 +200,7 @@
     caixaDias.textContent = '';
     caixaDias.removeAttribute('aria-busy');
     H.ORDEM.forEach(function (dia) { caixaDias.appendChild(blocoDia(dados, dia, diaHoje)); });
-    [blocoDatasFixas(dados), blocoAgendamento(dados)].forEach(function (b) {
+    [blocoDatasFixas(dados), blocoAgendamento(dados), blocoSemHorarios(dados)].forEach(function (b) {
       if (b) { caixaDias.appendChild(b); }
     });
 
