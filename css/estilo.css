@@ -961,8 +961,19 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .faixa-preceito .faixa-frase + .faixa-frase { margin-top: 0.4rem; }
 
 .conteudo-preceito { padding-top: 0.5rem; }
+.preceito-principal { min-width: 0; }
+/* Computador: duas colunas logo abaixo do cabeçalho: conteúdo à esquerda e
+   a coluna de tópicos do calendário à direita, fixa ao rolar. */
 @media (min-width: 56em) {
-  .conteudo-preceito { max-width: 58rem; } /* espaço para a coluna de tópicos */
+  .conteudo-preceito {
+    max-width: 60rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 0 2.5rem;
+    align-items: start;
+  }
+  .conteudo-preceito > noscript { grid-column: 1 / -1; }
+  .preceito-principal { grid-column: 1; grid-row: 1; }
 }
 
 /* Selo "dia de semana" / "dia de preceito": texto (nunca só cor) */
@@ -1020,49 +1031,80 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .cal-data { color: var(--azul); font-weight: 700; }
 .cal-tipo { color: var(--cinza); font-size: 0.75rem; font-style: italic; }
 .cal-mes-atual { font-family: var(--sem-serifa); font-size: 0.7rem; font-weight: 600; }
-.cal-dica { margin: 0; color: var(--cinza); font-style: italic; }
-.cal-titulo-topico { margin-top: 0; }
+.cal-titulo-topico { margin-top: 0; scroll-margin-top: 1rem; }
 
-/* Celular: itens retráteis (mesmo estilo do Exame de Consciência).
-   O tópico do mês atual leva "(mês atual)" e um fio à esquerda. */
-.cal-celular .retratil.atual summary { padding-left: 0.6rem; border-left: 3px solid var(--azul); }
-.cal-computador { display: none; }
+/* Tópicos do calendário (botões). Celular: caixa discreta logo abaixo do
+   cabeçalho, com botões pequenos que quebram linha. */
+.cal-topicos {
+  margin: 1.25rem 0 1.75rem;
+  padding: 0.6rem 0.75rem 0.75rem;
+  border: 1px solid var(--linha);
+  background: #f6f1e7;
+}
+.cal-topicos-titulo { margin: 0 0 0.4rem; color: var(--azul); font-size: 0.8rem; font-weight: 700; }
+.cal-topicos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cal-topico {
+  min-height: 48px;               /* área de toque mínima */
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--linha-forte);
+  background: #fff;
+  color: var(--azul);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.cal-topico:hover { text-decoration: underline; }
+.cal-topico.atual { font-weight: 700; }
+.cal-topico[aria-expanded="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+.so-computador { display: none; }
 
-/* Computador: conteúdo à esquerda e coluna estreita de tópicos à direita,
-   fixa ao rolar a página. */
+/* Computador: coluna estreita à direita, sempre visível (sticky); se for
+   mais alta que a tela, rola por dentro. */
 @media (min-width: 56em) {
-  .cal-celular { display: none; }
-  .cal-computador {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 13rem;
-    gap: 2.5rem;
-    align-items: start;
-  }
+  .so-computador { display: inline; }
+  .so-celular { display: none; }
   .cal-topicos {
+    grid-column: 2;
+    grid-row: 1;
     position: sticky;
     top: 1rem;
     max-height: calc(100vh - 2rem);
     overflow-y: auto;
+    margin: 0.4rem 0 0;            /* alinhada com o título "PRÓXIMOS DIAS…" */
+    padding: 0;
+    border: 0;
     border-left: 1px solid var(--linha);
+    background: none;
   }
-  .cal-topicos ul { margin: 0; padding: 0; list-style: none; }
+  .cal-topicos-titulo {
+    margin: 0 0 0.3rem;
+    padding: 0 0.75rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .cal-topicos ul { display: block; }
   .cal-topico {
     display: block;
     width: 100%;
-    min-height: 48px;
     padding: 0.25rem 0.75rem;
     border: 0;
     border-left: 3px solid transparent;
     background: none;
-    color: var(--azul);
-    font: inherit;
     font-size: 0.8rem;
     text-align: left;
-    cursor: pointer;
   }
-  .cal-topico:hover { text-decoration: underline; }
-  .cal-topico.atual { font-weight: 700; }
-  .cal-topico[aria-expanded="true"] { border-left-color: var(--azul); background: #f3ede1; font-weight: 700; }
+  .cal-topico[aria-expanded="true"] { border-left-color: var(--azul); background: #f3ede1; color: var(--azul); font-weight: 700; }
+  /* Cartões dos dias de preceito: 2 por linha, para caber ao lado da coluna */
+  .grade-preceitos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .link-mbc { margin: 3rem 0 0; font-size: 0.85rem; text-align: center; }

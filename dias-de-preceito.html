@@ -10,6 +10,7 @@
   <link rel="preload" href="fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/layout.js" defer></script>
+  <script src="js/data-real.js" defer></script>
   <script src="js/pagina-preceito.js" defer></script>
 </head>
 <!-- Esta página NÃO aparece no menu do topo: o acesso é pelo cartão
@@ -36,19 +37,29 @@
     <div class="conteudo conteudo-preceito">
       <noscript><p class="mensagem-erro">Para ver os dias de preceito, ative o JavaScript do navegador.</p></noscript>
 
-      <section aria-labelledby="titulo-preceitos">
-        <h2 id="titulo-preceitos" class="titulo-secao">Dias de preceito em 2027</h2>
-        <div id="grade-preceitos" aria-busy="true"><p>Carregando…</p></div>
-        <p class="todos-domingos">E todos os domingos do ano.</p>
-      </section>
+      <!-- Tópicos do calendário litúrgico (js/pagina-preceito.js).
+           Computador: coluna fixa à direita (position: sticky).
+           Celular: caixa discreta logo abaixo do cabeçalho, com botões pequenos. -->
+      <nav class="cal-topicos" aria-labelledby="titulo-topicos" hidden>
+        <p id="titulo-topicos" class="cal-topicos-titulo">Calendário litúrgico<span class="so-computador"> – Ano B</span><span class="so-celular">:</span></p>
+        <ul id="lista-topicos"></ul>
+      </nav>
 
-      <section class="calendario" aria-labelledby="titulo-calendario">
-        <h2 id="titulo-calendario" class="titulo-secao">Calendário litúrgico 2026/2027 – Ano B</h2>
-        <div id="calendario" aria-busy="true"><p>Carregando…</p></div>
-      </section>
+      <div class="preceito-principal">
+        <section aria-labelledby="titulo-preceitos">
+          <h2 id="titulo-preceitos" class="titulo-secao">Próximos dias de preceito</h2>
+          <div id="grade-preceitos" aria-busy="true"><p>Carregando…</p></div>
+          <p class="todos-domingos">E todos os domingos do ano.</p>
+        </section>
 
-      <p class="link-mbc">Para mais informações sobre o calendário litúrgico, acesse o
-        <a href="https://bibliotecacatolica.com.br/blog/formacao/calendario-liturgico-2027" target="_blank" rel="noopener">Calendário Litúrgico 2027 da Biblioteca Católica (MBC)<span class="sr"> (abre em outra aba)</span></a>.</p>
+        <section class="calendario" aria-labelledby="titulo-calendario">
+          <h2 id="titulo-calendario" class="titulo-secao">Calendário litúrgico 2026/2027 – Ano B</h2>
+          <div id="calendario" aria-busy="true"><p>Carregando…</p></div>
+        </section>
+
+        <p class="link-mbc">Para mais informações sobre o calendário litúrgico, acesse o
+          <a href="https://bibliotecacatolica.com.br/blog/formacao/calendario-liturgico-2027" target="_blank" rel="noopener">Calendário Litúrgico 2027 da Biblioteca Católica (MBC)<span class="sr"> (abre em outra aba)</span></a>.</p>
+      </div>
     </div>
   </main>
 

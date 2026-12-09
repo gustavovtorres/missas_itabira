@@ -311,21 +311,38 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   "DIAS DE PRECEITO" e três frases curtas (domingos + solenidades; CNBB
   transferiu algumas para o domingo; vale a Missa do dia ou a da véspera à
   tarde), seguida da faixa fina "Site atualizado em".
-- "DIAS DE PRECEITO EM 2027": grade de cartões bege-claros (3 colunas no
-  computador, 1 no celular): data grande em Cormorant Garamond ("1º de
-  janeiro"), dia da semana pequeno, nome em Open Sans negrito, observação em
-  itálico pequeno. Os que **não** caem no domingo levam o selo "DIA DE
-  SEMANA" (texto) e um fio dourado no alto. Abaixo: "E todos os domingos do ano."
+- **Computador (≥ 56em)**: logo abaixo do cabeçalho, duas colunas: à
+  esquerda o conteúdo (cartões e, mais abaixo, o calendário); à **direita**
+  a coluna de tópicos, com o título pequeno "CALENDÁRIO LITÚRGICO – ANO B",
+  visível já ao lado dos cartões e fixa ao rolar (`position: sticky`); se for
+  mais alta que a tela, rola por dentro.
+- **Celular**: logo abaixo do cabeçalho, uma caixa discreta "Calendário
+  litúrgico:" com os mesmos tópicos como botões pequenos (48px de altura) que
+  quebram linha.
+- "PRÓXIMOS DIAS DE PRECEITO": cartões bege-claros (**2 por linha** no
+  computador, 1 no celular), de 25/12/2026 (Natal) a 25/12/2027: data grande
+  em Cormorant Garamond ("1º de janeiro"), dia da semana e ano pequenos
+  ("sexta-feira, 2026"), nome em Open Sans negrito, observação em itálico
+  pequeno. Os que **não** caem no domingo levam o selo "DIA DE SEMANA"
+  (texto) e um fio dourado no alto. Os cartões de datas que **já passaram
+  somem sozinhos** (data do servidor, `js/data-real.js`; sem ela, a do
+  aparelho). Abaixo: "E todos os domingos do ano."
 - "CALENDÁRIO LITÚRGICO 2026/2027 – ANO B": tópicos Solenidades, Festas,
-  Memórias, Novembro/Dezembro 2026, Janeiro 2027 … Novembro 2027.
-  - Computador (≥ 56em): tópicos (botões com `aria-expanded`) numa coluna
-    estreita à direita, fixa ao rolar (`position: sticky`); o conteúdo do
-    tópico escolhido aparece à esquerda. Nenhum vem aberto; o do mês atual
-    (data do aparelho) fica em negrito com "(mês atual)".
-  - Celular: os mesmos tópicos em `<details>` fechados, no estilo dos
-    retráteis do Exame; o mês atual tem "(mês atual)" e um fio à esquerda.
+  Memórias, Novembro/Dezembro 2026, Janeiro 2027 … Novembro 2027 (botões
+  com `aria-expanded`).
+  - Ao abrir a página, o tópico do **mês atual** já vem aberto (sem rolar),
+    em negrito com "(mês atual)".
+  - Ao tocar num tópico: o conteúdo abre na área do calendário (abaixo dos
+    cartões), a página rola suavemente até lá (sem animação com "reduzir
+    movimento"), o tópico fica destacado (fio + fundo bege no computador,
+    fundo azul no celular) e o foco vai para o título do conteúdo aberto.
   - Linhas: "19 de março (sexta-feira) – São José… (solenidade)"; nos meses,
-    os três tipos juntos por data, com o selo "DIA DE PRECEITO".
+    todos os tipos juntos por data, com o selo "DIA DE PRECEITO".
+  - Tipo `dia_especial` (Cinzas, Ramos, Quinta-feira Santa, Sexta-feira da
+    Paixão, Sábado Santo, Finados): só nos meses, "(dia especial – dia de
+    jejum e abstinência)" quando houver `obs`.
+  - Períodos (`ate`): a Oitava da Páscoa é uma linha só, "29 de março a 3 de
+    abril – Oitava da Páscoa", em Solenidades e nos meses de março e abril.
 - No fim: link para o Calendário Litúrgico 2027 da Biblioteca Católica (MBC),
   em nova aba, sem parâmetros de rastreamento.
 - **Revisão pendente**: os dias foram conferidos com o MBC e o gcatholic.org,
