@@ -50,7 +50,9 @@
   /* { href, novaAba } do link para o aplicativo de mapas. */
   function destino(igreja, endereco) {
     var c = coordenadas(igreja);
-    var busca = [igreja.nome, endereco].filter(Boolean).join(', ');
+    // "busca_mapa" no horarios.json (ex.: um Plus Code "58GR9QGC+MX Itabira")
+    // vale no lugar do nome e do endereço.
+    var busca = igreja.buscaMapa || [igreja.nome, endereco].filter(Boolean).join(', ');
     if (!/itabira/i.test(busca)) { busca += ', Itabira - MG'; }
     var q = encodeURIComponent(busca);
     var tipo = tipoDeAparelho();
@@ -76,7 +78,8 @@
     };
   }
 
-  /* <a> com o texto do endereço inteiro (área de toque grande). */
+  /* <a> com o texto do endereço inteiro (área de toque grande).
+     Sem endereço (só "busca_mapa"), o texto do link é "ver no mapa". */
   function criar(igreja, endereco) {
     var d = destino(igreja, endereco);
     var a = document.createElement('a');
@@ -84,15 +87,16 @@
     a.href = d.href;
     // O nome acessível começa pela ação e inclui o texto visível do endereço
     // (WCAG 2.5.3: quem usa comando de voz fala o que vê).
-    var nome = 'Abrir o endereço ' + de(igreja.nome) + igreja.nome +
-      ' no aplicativo de mapas: ' + endereco;
+    var nome = endereco ?
+      'Abrir o endereço ' + de(igreja.nome) + igreja.nome + ' no aplicativo de mapas: ' + endereco :
+      'Ver no mapa a localização ' + de(igreja.nome) + igreja.nome;
     if (d.novaAba) {
       a.target = '_blank';
       a.rel = 'noopener';
       nome += ' (abre em outra aba)';
     }
     a.setAttribute('aria-label', nome);
-    a.textContent = endereco;
+    a.textContent = endereco || 'ver no mapa';
     return a;
   }
 

@@ -1,5 +1,5 @@
 {
-  "_aviso": "A Catedral é real. As 3 igrejas marcadas com (FICTÍCIA)/(FICTÍCIO) são EXEMPLOS, só para testar o site: apague-as antes de divulgar. latitude e longitude são opcionais.",
+  "_aviso": "Igrejas reais de Itabira. Dados marcados como A CONFIRMAR estão listados no README. Campos opcionais: cep, telefone, whatsapp, latitude, longitude, busca_mapa, semanas, dia_do_mes, confissoes_info, confissoes_aviso.",
   "igrejas": [
     {
       "id": "catedral-nossa-senhora-do-rosario",
@@ -9,96 +9,134 @@
       "cep": "35900-021",
       "telefone": "(31) 3831-4327",
       "missas": [
+        { "dia": "segunda", "hora": "15:00", "obs": "" },
+        { "dia": "terca", "hora": "07:00", "obs": "" },
         { "dia": "quarta", "hora": "07:00", "obs": "" },
-        { "dia": "quarta", "hora": "19:15", "obs": "" },
         { "dia": "quinta", "hora": "07:00", "obs": "" },
         { "dia": "sexta", "hora": "07:00", "obs": "" },
         { "dia": "sabado", "hora": "07:00", "obs": "" },
         { "dia": "sabado", "hora": "19:00", "obs": "" },
         { "dia": "domingo", "hora": "08:00", "obs": "" },
         { "dia": "domingo", "hora": "10:00", "obs": "" },
-        { "dia": "domingo", "hora": "19:00", "obs": "" }
-      ],
-      "confissoes": [
-        { "dia": "quinta", "hora": "14:00", "ate": "16:30", "obs": "" }
-      ],
-      "adoracoes": [
-        { "dia": "quarta", "hora": "18:15", "obs": "Adoração e Bênção do Santíssimo Sacramento" }
-      ]
-    },
-    {
-      "id": "exemplo-sao-exemplo",
-      "nome": "Igreja de São Exemplo (FICTÍCIA)",
-      "endereco": "Rua Fictícia, 100",
-      "bairro": "Centro",
-      "cep": "35900-000",
-      "telefone": "(31) 0000-0001",
-      "latitude": -19.6195,
-      "longitude": -43.2265,
-      "missas": [
-        { "dia": "domingo", "hora": "07:00", "obs": "" },
-        { "dia": "domingo", "hora": "10:00", "obs": "" },
         { "dia": "domingo", "hora": "19:00", "obs": "" },
+        { "dia_do_mes": 28, "hora": "19:00", "obs": "em honra a São Judas Tadeu" }
+      ],
+      "confissoes": [
+        { "dia": "terca", "hora": "14:00", "ate": "16:30", "obs": "" },
+        { "dia": "quinta", "hora": "14:00", "ate": "16:30", "obs": "" },
+        { "dia": "sabado", "hora": "17:00", "ate": "18:30", "semanas": [1], "obs": "" }
+      ],
+      "confissoes_aviso": "Confissão e direção espiritual. No dia, ligue para confirmar: (31) 3831-4327.",
+      "adoracoes": [
+        { "dia": "quarta", "hora": "18:15", "obs": "Adoração Eucarística e bênção do Santíssimo" }
+      ]
+    },
+    {
+      "id": "igreja-do-rosario",
+      "nome": "Igreja do Rosário",
+      "endereco": "",
+      "bairro": "",
+      "cep": "",
+      "telefone": "",
+      "busca_mapa": "Igreja do Rosário, Itabira - MG",
+      "missas": [
+        { "dia": "domingo", "hora": "17:00", "obs": "" }
+      ],
+      "confissoes": [],
+      "adoracoes": []
+    },
+    {
+      "id": "santuario-sao-geraldo-majela",
+      "nome": "Santuário São Geraldo Majela",
+      "endereco": "",
+      "bairro": "Major Lage de Baixo",
+      "cep": "",
+      "telefone": "",
+      "busca_mapa": "Santuário São Geraldo Majela, Major Lage de Baixo, Itabira - MG",
+      "missas": [
+        { "dia": "segunda", "hora": "07:00", "obs": "" },
+        { "dia": "segunda", "hora": "19:00", "obs": "" },
         { "dia": "terca", "hora": "07:00", "obs": "" },
-        { "dia": "terca", "hora": "19:00", "obs": "" },
-        { "dia": "quarta", "hora": "19:00", "obs": "" },
-        { "dia": "quinta", "hora": "07:00", "obs": "" },
-        { "dia": "sexta", "hora": "19:00", "semanas": [1], "obs": "Missa do Sagrado Coração de Jesus" },
-        { "dia": "sabado", "hora": "17:00", "obs": "" }
-      ],
-      "confissoes": [
-        { "dia": "terca", "hora": "15:00", "ate": "17:00", "obs": "" },
-        { "dia": "sabado", "hora": "09:00", "ate": "11:00", "obs": "" }
-      ],
-      "adoracoes": [
-        { "dia": "quinta", "hora": "15:00", "ate": "18:00", "obs": "" }
-      ]
-    },
-    {
-      "id": "exemplo-capela-teste",
-      "nome": "Capela Nossa Senhora do Teste (FICTÍCIA)",
-      "endereco": "Avenida Modelo, 250",
-      "bairro": "Bairro Exemplo",
-      "cep": "35900-000",
-      "telefone": "(31) 0000-0002",
-      "latitude": -19.6240,
-      "longitude": -43.2320,
-      "missas": [
-        { "dia": "domingo", "hora": "08:30", "obs": "" },
-        { "dia": "segunda", "hora": "19:30", "obs": "" },
-        { "dia": "terca", "hora": "12:00", "obs": "" },
-        { "dia": "quinta", "hora": "19:30", "obs": "" },
-        { "dia": "sabado", "hora": "08:00", "semanas": [1, 3], "obs": "" }
-      ],
-      "confissoes": [
-        { "dia": "quinta", "hora": "18:30", "ate": "19:15", "obs": "Antes da missa" }
-      ],
-      "adoracoes": [
-        { "dia": "terca", "hora": "08:00", "ate": "12:00", "obs": "" },
-        { "dia": "sexta", "hora": "20:00", "ate": "22:00", "semanas": [1], "obs": "Adoração com música" }
-      ]
-    },
-    {
-      "id": "exemplo-santuario-modelo",
-      "nome": "Santuário Modelo (FICTÍCIO)",
-      "endereco": "Praça do Teste, s/n",
-      "bairro": "Vila Exemplo",
-      "cep": "35900-000",
-      "telefone": "(31) 0000-0003",
-      "latitude": -19.6150,
-      "longitude": -43.2215,
-      "missas": [
-        { "dia": "domingo", "hora": "09:00", "obs": "" },
-        { "dia": "domingo", "hora": "18:00", "obs": "" },
-        { "dia": "terca", "hora": "19:30", "obs": "" },
         { "dia": "quarta", "hora": "07:00", "obs": "" },
+        { "dia": "quinta", "hora": "07:00", "obs": "" },
         { "dia": "sexta", "hora": "07:00", "obs": "" },
-        { "dia": "sabado", "hora": "19:00", "obs": "Missa com bênção dos enfermos" }
+        { "dia": "sabado", "hora": "07:00", "obs": "" },
+        { "dia": "domingo", "hora": "07:00", "obs": "" },
+        { "dia": "sabado", "hora": "16:00", "semanas": [1], "obs": "Cenáculo com Nossa Senhora" },
+        { "dia": "terca", "hora": "19:00", "semanas": ["ultima"], "obs": "Cenáculo das Santas Chagas" }
       ],
       "confissoes": [
-        { "dia": "quarta", "hora": "08:00", "ate": "10:00", "obs": "" },
-        { "dia": "sexta", "hora": "15:00", "ate": "17:00", "semanas": [1], "obs": "" }
+        { "dia": "quinta", "hora": "14:00", "ate": "17:00", "obs": "por ordem de chegada" }
       ],
+      "adoracoes": []
+    },
+    {
+      "id": "matriz-nossa-senhora-da-penha",
+      "nome": "Matriz Nossa Senhora da Penha",
+      "endereco": "Rua José Hilário, s/n",
+      "bairro": "Vila Piedade",
+      "cep": "35900-202",
+      "telefone": "(31) 3831-3844",
+      "missas": [],
+      "confissoes": [
+        { "dia": "sexta", "hora": "14:00", "ate": "17:00", "obs": "por ordem de chegada" }
+      ],
+      "adoracoes": []
+    },
+    {
+      "id": "matriz-nossa-senhora-da-saude",
+      "nome": "Igreja Matriz de Nossa Senhora da Saúde",
+      "endereco": "",
+      "bairro": "Centro",
+      "cep": "35900-011",
+      "telefone": "(31) 3831-3142",
+      "whatsapp": "(31) 3831-3142",
+      "busca_mapa": "Igreja Matriz de Nossa Senhora da Saúde, Itabira - MG",
+      "missas": [],
+      "confissoes": [
+        { "dia": "quinta", "hora": "08:00", "ate": "11:30", "obs": "" },
+        { "dia": "quinta", "hora": "14:00", "ate": "17:00", "obs": "" }
+      ],
+      "adoracoes": []
+    },
+    {
+      "id": "paroquia-santo-antonio",
+      "nome": "Paróquia Santo Antônio",
+      "endereco": "Rua dos Engraxates, 25",
+      "bairro": "Gabiroba",
+      "cep": "35900-425",
+      "telefone": "",
+      "missas": [],
+      "confissoes": [
+        { "dia": "quarta", "hora": "09:00", "ate": "11:30", "obs": "" },
+        { "dia": "quinta", "hora": "14:00", "ate": "17:30", "obs": "" },
+        { "dia": "sexta", "hora": "15:00", "ate": "17:00", "obs": "" }
+      ],
+      "adoracoes": []
+    },
+    {
+      "id": "paroquia-nossa-senhora-da-piedade",
+      "nome": "Paróquia Nossa Senhora da Piedade",
+      "endereco": "Rua Nossa Senhora da Piedade, 30",
+      "bairro": "Campestre I",
+      "cep": "35900-073",
+      "telefone": "(31) 3831-6687",
+      "missas": [],
+      "confissoes": [],
+      "confissoes_info": "Por agendamento. Ligue para a paróquia.",
+      "adoracoes": []
+    },
+    {
+      "id": "paroquia-sao-joao-batista",
+      "nome": "Paróquia São João Batista",
+      "endereco": "Rua Humberto Campos, 462",
+      "bairro": "João XXIII",
+      "cep": "35901-029",
+      "telefone": "(31) 3840-2808",
+      "whatsapp": "(31) 97530-0353",
+      "missas": [],
+      "confissoes": [],
+      "confissoes_info": "Por agendamento. Ligue para a paróquia.",
       "adoracoes": []
     }
   ]

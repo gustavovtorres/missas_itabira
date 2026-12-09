@@ -14,6 +14,10 @@
  * igreja. O dia de hoje vem de js/data-real.js (data do servidor, não do
  * celular): ganha "(hoje)" no botão e no título. A página abre sempre no
  * topo; só vai direto a um dia se o endereço já indicar um (ex.: #quarta).
+ *
+ * Depois de domingo, se houver: o bloco "Datas fixas do mês" (horários com
+ * "dia_do_mes", ex.: "Todo dia 28 - 19h") e, nas confissões, o bloco "Por
+ * agendamento" (igrejas com "confissoes_info", sem horário fixo).
  */
 (function () {
   'use strict';
@@ -81,23 +85,25 @@
     return li;
   }
 
-  /* Horários do dia agrupados por horário (hora + "até"). */
-  function gruposDoDia(dados, dia) {
+  /* Horários que passam no teste, agrupados por horário (hora + "até");
+     os de dia fixo do mês também pelo dia (28 antes de 30). */
+  function agrupar(dados, teste) {
     var itens = [];
     dados.igrejas.forEach(function (igreja) {
       igreja[tipo].forEach(function (h) {
-        if (h.dia === dia) { itens.push({ igreja: igreja, horario: h }); }
+        if (teste(h)) { itens.push({ igreja: igreja, horario: h }); }
       });
     });
     itens.sort(function (a, b) {
-      return H.minutos(a.horario.hora) - H.minutos(b.horario.hora) ||
+      return (a.horario.diaDoMes || 0) - (b.horario.diaDoMes || 0) ||
+        H.minutos(a.horario.hora) - H.minutos(b.horario.hora) ||
         (a.horario.ate || '').localeCompare(b.horario.ate || '') ||
         a.igreja.nome.localeCompare(b.igreja.nome, 'pt-BR');
     });
     var grupos = [];
     var porChave = {};
     itens.forEach(function (i) {
-      var chave = i.horario.hora + '-' + (i.horario.ate || '');
+      var chave = (i.horario.diaDoMes || '') + '-' + i.horario.hora + '-' + (i.horario.ate || '');
       if (!porChave[chave]) {
         porChave[chave] = { horario: i.horario, itens: [] };
         grupos.push(porChave[chave]);
@@ -107,20 +113,48 @@
     return grupos;
   }
 
-  function blocoDia(dados, dia, diaHoje) {
-    var grupos = gruposDoDia(dados, dia);
-    var dentro = el('div', { classe: 'bloco-dentro' }, el('h2', { classe: 'titulo-dia', id: 'titulo-' + dia },
-      [nomeDia(dia), dia === diaHoje ? marcaHoje() : null]));
+  /* Bloco de largura total com título (h2) e os grupos de horários. */
+  function bloco(id, titulo, grupos) {
+    var dentro = el('div', { classe: 'bloco-dentro' }, el('h2', { classe: 'titulo-dia', id: 'titulo-' + id }, titulo));
     if (!grupos.length) {
       dentro.appendChild(el('p', { classe: 'dia-vazio' }, config.vazio));
     }
     grupos.forEach(function (g) {
-      dentro.appendChild(el('h3', { classe: 'hora-dia' }, H.elIntervalo(g.horario)));
+      var hora = el('h3', { classe: 'hora-dia' });
+      if (g.horario.diaDoMes) { hora.appendChild(document.createTextNode('Todo dia ' + g.horario.diaDoMes + ' - ')); }
+      hora.appendChild(H.elIntervalo(g.horario));
+      dentro.appendChild(hora);
       dentro.appendChild(el('ul', { classe: 'igrejas-hora' }, g.itens.map(function (i) {
         return linhaIgreja(i.igreja, i.horario);
       })));
     });
-    return el('section', { classe: 'bloco-igreja bloco-dia', id: dia, 'aria-labelledby': 'titulo-' + dia }, dentro);
+    return el('section', { classe: 'bloco-igreja bloco-dia', id: id, 'aria-labelledby': 'titulo-' + id }, dentro);
+  }
+
+  function blocoDia(dados, dia, diaHoje) {
+    return bloco(dia, [nomeDia(dia), dia === diaHoje ? marcaHoje() : null],
+      agrupar(dados, function (h) { return h.dia === dia; }));
+  }
+
+  /* "Datas fixas do mês": horários com "dia_do_mes" (ex.: todo dia 28). */
+  function blocoDatasFixas(dados) {
+    var grupos = agrupar(dados, function (h) { return Boolean(h.diaDoMes); });
+    return grupos.length ? bloco('datas-fixas', 'Datas fixas do mês', grupos) : null;
+  }
+
+  /* "Por agendamento": igrejas sem horário fixo, com texto como
+     "Por agendamento. Ligue para a paróquia." ("confissoes_info"). */
+  function blocoAgendamento(dados) {
+    var igrejas = dados.igrejas.filter(function (igreja) { return igreja.info[tipo]; });
+    if (!igrejas.length) { return null; }
+    var lista = el('ul', { classe: 'igrejas-hora igrejas-agendamento' }, igrejas.map(function (igreja) {
+      return linhaIgreja(igreja, { obs: igreja.info[tipo] });
+    }));
+    return el('section', { classe: 'bloco-igreja bloco-dia', id: 'agendamento', 'aria-labelledby': 'titulo-agendamento' },
+      el('div', { classe: 'bloco-dentro' }, [
+        el('h2', { classe: 'titulo-dia', id: 'titulo-agendamento' }, 'Por agendamento'),
+        lista
+      ]));
   }
 
   function mensagem() {
@@ -143,6 +177,9 @@
     caixaDias.textContent = '';
     caixaDias.removeAttribute('aria-busy');
     H.ORDEM.forEach(function (dia) { caixaDias.appendChild(blocoDia(dados, dia, diaHoje)); });
+    [blocoDatasFixas(dados), blocoAgendamento(dados)].forEach(function (b) {
+      if (b) { caixaDias.appendChild(b); }
+    });
 
     // A página fica no topo. Só com "#dia" no endereço (ex.: #quarta) vai
     // direto a esse dia (os blocos só existem agora, então o navegador não

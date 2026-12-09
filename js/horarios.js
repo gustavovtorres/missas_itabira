@@ -93,31 +93,67 @@
 
   /* ---------- Semanas do mês ---------- */
 
-  /* [1] → "1ª"; [1, 3] → "1ª e 3ª" (ou "1º e 3º" para sábado e domingo) */
+  /* [1] → "1ª"; [1, 3] → "1ª e 3ª" (ou "1º e 3º" para sábado e domingo);
+     ["ultima"] → "última" ("último" para sábado e domingo). */
   function ordinais(dia, semanas) {
-    var ord = DIA_MASCULINO[dia] ? 'º' : 'ª';
-    return juntarComE(semanas.map(function (n) { return n + ord; }));
+    var masc = DIA_MASCULINO[dia];
+    return juntarComE(semanas.map(function (n) {
+      if (n === 'ultima') { return masc ? 'último' : 'última'; }
+      return n + (masc ? 'º' : 'ª');
+    }));
+  }
+
+  /* Lista "semanas" dos dados → [1, 3] ou [1, "ultima"]; null = todas as semanas. */
+  function limparSemanas(bruta) {
+    if (!Array.isArray(bruta)) { return null; }
+    var numeros = [];
+    var ultima = false;
+    bruta.forEach(function (n) {
+      if (semAcento(n) === 'ultima') { ultima = true; return; }
+      n = Number(n);
+      if (n >= 1 && n <= 5 && numeros.indexOf(n) === -1) { numeros.push(n); }
+    });
+    numeros.sort();
+    if (!ultima && (!numeros.length || numeros.length === 5)) { return null; }
+    return ultima ? numeros.concat('ultima') : numeros;
   }
 
   /* ---------- Leitura e limpeza dos dados ---------- */
 
+  /* Um horário dos dados → { dia, hora, ate?, obs, semanas? }, ou
+     { diaDoMes, hora, ate?, obs } para os de dia fixo do mês ("dia_do_mes": 28).
+     Devolve null (com aviso no console) se não entender. */
   function limparHorario(bruto, igreja, tipo) {
-    var dia = semAcento(bruto && bruto.dia);
     var hora = normalizarHora(bruto && bruto.hora);
-    if (DIAS.indexOf(dia) === -1 || !hora) {
+    var diaDoMes = bruto && bruto.dia_do_mes !== undefined && bruto.dia_do_mes !== '' ?
+      Number(bruto.dia_do_mes) : null;
+    var dia = semAcento(bruto && bruto.dia);
+    var valido = diaDoMes !== null ?
+      (diaDoMes >= 1 && diaDoMes <= 31 && Math.floor(diaDoMes) === diaDoMes) :
+      DIAS.indexOf(dia) !== -1;
+    if (!valido || !hora) {
       console.warn('Horário ignorado em "' + igreja + '" (' + tipo + '):', bruto);
       return null;
     }
-    var h = { dia: dia, hora: hora, obs: String(bruto.obs || '').trim() };
+    var h = diaDoMes !== null ? { diaDoMes: diaDoMes } : { dia: dia };
+    h.hora = hora;
+    h.obs = String(bruto.obs || '').trim();
     var ate = normalizarHora(bruto.ate);
     if (ate) { h.ate = ate; }
-    if (Array.isArray(bruto.semanas)) {
-      var s = bruto.semanas.map(Number).filter(function (n) { return n >= 1 && n <= 5; });
-      s = s.filter(function (n, i) { return s.indexOf(n) === i; }).sort();
-      if (s.length && s.length < 5) { h.semanas = s; }
+    if (diaDoMes === null) {
+      var semanas = limparSemanas(bruto.semanas);
+      if (semanas) { h.semanas = semanas; }
     }
     return h;
   }
+
+  /* Posição de um horário na ordem da tela: segunda a domingo e, no fim,
+     os de dia fixo do mês (dia 1 ... 31). */
+  function posicao(h) {
+    return h.diaDoMes ? 10 + h.diaDoMes : ORDEM.indexOf(h.dia);
+  }
+
+  function texto(v) { return String(v || '').trim(); }
 
   function limparDados(json) {
     var lista = (json && Array.isArray(json.igrejas)) ? json.igrejas : [];
@@ -132,15 +168,21 @@
         bairro: String(bruta.bairro || '').trim(),
         cep: String(bruta.cep || '').trim(),
         telefone: String(bruta.telefone || '').trim(),
+        whatsapp: texto(bruta.whatsapp),       // opcional
+        buscaMapa: texto(bruta.busca_mapa),    // opcional: busca do link do mapa
         latitude: bruta.latitude,     // opcional (usado só pelo link do mapa)
-        longitude: bruta.longitude
+        longitude: bruta.longitude,
+        info: {},    // "confissoes_info": texto no lugar dos horários (ex.: por agendamento)
+        aviso: {}    // "confissoes_aviso": aviso em itálico abaixo dos horários
       };
       TIPOS.forEach(function (tipo) {
+        if (texto(bruta[tipo + '_info'])) { igreja.info[tipo] = texto(bruta[tipo + '_info']); }
+        if (texto(bruta[tipo + '_aviso'])) { igreja.aviso[tipo] = texto(bruta[tipo + '_aviso']); }
         igreja[tipo] = (Array.isArray(bruta[tipo]) ? bruta[tipo] : [])
           .map(function (h) { return limparHorario(h, igreja.nome, tipo); })
           .filter(Boolean)
           .sort(function (a, b) {
-            return ORDEM.indexOf(a.dia) - ORDEM.indexOf(b.dia) || minutos(a.hora) - minutos(b.hora);
+            return posicao(a) - posicao(b) || minutos(a.hora) - minutos(b.hora);
           });
       });
       igrejas.push(igreja);
@@ -215,7 +257,8 @@
     return maiuscula(juntarComE(textos));
   }
 
-  /* "1ª sexta-feira do mês", "1º e 3º sábado do mês" */
+  /* "1ª sexta-feira do mês", "1º e 3º sábado do mês", "última terça-feira do mês"
+     (começa em minúscula: quem usa no começo da linha põe a maiúscula). */
   function textoMensal(dia, semanas) {
     return ordinais(dia, semanas) + ' ' + NOME_DIA[dia] + ' do mês';
   }
@@ -231,8 +274,16 @@
     var porDia = {};
     var mensais = {};
     var ordemMensais = [];
+    var datasFixas = {};
+    var ordemDatas = [];
     horarios.forEach(function (h) {
-      if (h.semanas) {
+      if (h.diaDoMes) {
+        if (!datasFixas[h.diaDoMes]) {
+          datasFixas[h.diaDoMes] = { diaDoMes: h.diaDoMes, horarios: [] };
+          ordemDatas.push(datasFixas[h.diaDoMes]);
+        }
+        datasFixas[h.diaDoMes].horarios.push(h);
+      } else if (h.semanas) {
         var chave = h.dia + '|' + h.semanas.join(',');
         if (!mensais[chave]) {
           mensais[chave] = { dia: h.dia, semanas: h.semanas, horarios: [] };
@@ -262,7 +313,9 @@
     var linhas = ordemGrupos.map(function (g) {
       return { ordem: ORDEM.indexOf(g.dias[0]), mensal: 0, dias: textoDias(g.dias), horarios: g.horarios };
     }).concat(ordemMensais.map(function (m) {
-      return { ordem: ORDEM.indexOf(m.dia), mensal: 1, dias: textoMensal(m.dia, m.semanas), horarios: m.horarios };
+      return { ordem: ORDEM.indexOf(m.dia), mensal: 1, dias: maiuscula(textoMensal(m.dia, m.semanas)), horarios: m.horarios };
+    }), ordemDatas.map(function (d) {
+      return { ordem: 10 + d.diaDoMes, mensal: 2, dias: 'Todo dia ' + d.diaDoMes, horarios: d.horarios };
     }));
     return linhas.sort(function (a, b) { return a.ordem - b.ordem || a.mensal - b.mensal; });
   }
@@ -290,21 +343,41 @@
     return [rua, 'Itabira - MG', igreja.cep].filter(Boolean).join(', ');
   }
 
-  /* "(31) 3333-4444" → link "tel:+553133334444"; null se não houver número. */
-  function linkTelefone(telefone) {
+  /* "(31) 3333-4444" → "553133334444" (com o código do Brasil); null se não houver número. */
+  function numeroCompleto(telefone) {
     var numeros = String(telefone || '').replace(/\D/g, '');
     if (numeros.length < 8) { return null; }
     if (numeros.indexOf('55') !== 0 || numeros.length <= 11) { numeros = '55' + numeros; }
+    return numeros;
+  }
+
+  /* "(31) 3333-4444" → link "tel:+553133334444"; null se não houver número. */
+  function linkTelefone(telefone) {
+    var numeros = numeroCompleto(telefone);
+    if (!numeros) { return null; }
     return el('a', { classe: 'telefone', href: 'tel:+' + numeros }, [
       el('span', { classe: 'sr' }, 'Ligar para '), telefone
     ]);
   }
 
+  /* "(31) 97530-0353" → link que abre a conversa no WhatsApp; null se não houver número. */
+  function linkWhatsapp(telefone) {
+    var numeros = numeroCompleto(telefone);
+    if (!numeros) { return null; }
+    return el('a', { classe: 'telefone', href: 'https://wa.me/' + numeros }, [
+      el('span', { classe: 'sr' }, 'Abrir conversa no WhatsApp com '), telefone
+    ]);
+  }
+
   /* Texto do endereço como link para o aplicativo de mapas (js/link-mapa.js).
-     Sem o link-mapa.js, fica só o texto. */
+     Sem o link-mapa.js, fica só o texto. Igreja sem endereço nenhum, mas com
+     "busca_mapa": o link "ver no mapa". Sem nada: null (a linha não aparece). */
   function elEndereco(igreja) {
-    var texto = textoEndereco(igreja);
-    return window.LinkMapa ? window.LinkMapa.criar(igreja, texto) : document.createTextNode(texto);
+    var temEndereco = igreja.endereco || igreja.bairro || igreja.cep;
+    if (!temEndereco && !igreja.buscaMapa) { return null; }
+    var texto = temEndereco ? textoEndereco(igreja) : '';
+    if (!window.LinkMapa) { return document.createTextNode(texto || 'Itabira - MG'); }
+    return window.LinkMapa.criar(igreja, texto);
   }
 
   /* Rótulos dos tipos de horário, na ordem em que aparecem na página da igreja. */
@@ -315,11 +388,21 @@
        Telefone: (31) ...                                  (só se houver)
      Devolve uma lista de elementos. */
   function contatoIgreja(igreja) {
-    var partes = [el('p', { classe: 'linha-endereco' }, [
-      el('span', { classe: 'rotulo-endereco' }, 'Endereço'), ': ', elEndereco(igreja)
-    ])];
+    var partes = [];
+    var endereco = elEndereco(igreja);
+    if (endereco) {
+      partes.push(el('p', { classe: 'linha-endereco' }, [
+        el('span', { classe: 'rotulo-endereco' }, 'Endereço'), ': ', endereco
+      ]));
+    }
     var tel = linkTelefone(igreja.telefone);
-    if (tel) { partes.push(el('p', { classe: 'linha-telefone' }, ['Telefone: ', tel])); }
+    var mesmoNumero = tel && numeroCompleto(igreja.whatsapp) === numeroCompleto(igreja.telefone);
+    if (tel) {
+      partes.push(el('p', { classe: 'linha-telefone' },
+        [mesmoNumero ? 'Telefone e WhatsApp: ' : 'Telefone: ', tel]));
+    }
+    var zap = !mesmoNumero && linkWhatsapp(igreja.whatsapp);
+    if (zap) { partes.push(el('p', { classe: 'linha-telefone' }, ['WhatsApp: ', zap])); }
     return partes;
   }
 
@@ -328,11 +411,21 @@
        Terça a sexta-feira - 7h
      Devolve uma lista de elementos (vazia se não houver horários). */
   function horariosIgreja(igreja, tipo) {
-    if (!igreja[tipo].length) { return []; }
-    return [
+    if (!temHorarios(igreja, tipo)) { return []; }
+    var linhas = linhasDeHorarios(igreja[tipo]).map(elLinha);
+    // Sem horário fixo (ex.: confissão por agendamento): o texto no lugar das linhas.
+    if (igreja.info[tipo]) { linhas.push(el('li', {}, igreja.info[tipo])); }
+    var partes = [
       el('p', { classe: 'tipo-horarios' }, ROTULOS[tipo]),
-      el('ul', { classe: 'linhas-horario' }, linhasDeHorarios(igreja[tipo]).map(elLinha))
+      el('ul', { classe: 'linhas-horario' }, linhas)
     ];
+    if (igreja.aviso[tipo]) { partes.push(el('p', { classe: 'aviso-horarios' }, igreja.aviso[tipo])); }
+    return partes;
+  }
+
+  /* A igreja aparece na página deste tipo? (horários ou texto "por agendamento") */
+  function temHorarios(igreja, tipo) {
+    return igreja[tipo].length > 0 || Boolean(igreja.info[tipo]);
   }
 
   /* Bloco de uma igreja nas páginas Missas, Confissões e Adoração (faixa de
@@ -371,6 +464,7 @@
     textoMensal: textoMensal,
     contatoIgreja: contatoIgreja,
     horariosIgreja: horariosIgreja,
+    temHorarios: temHorarios,
     blocoIgreja: blocoIgreja,
     mostrarErro: mostrarErro,
     // expostos para testes

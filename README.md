@@ -21,12 +21,34 @@ aplicativo de mapas do celular), telefone e os horários agrupados assim:
 - dias não seguidos viram lista: "Segunda, quarta e sexta-feira - 7h";
 - vários horários no mesmo dia: "Sábado e domingo - 7h, 9h e 19h";
 - horários só em algumas semanas do mês (campo `semanas`):
-  "1ª sexta-feira do mês - 19h".
+  "1ª sexta-feira do mês - 19h"; `["ultima"]` vale para a última semana:
+  "Última terça-feira do mês - 19h";
+- horários num dia fixo do mês (campo `dia_do_mes`, no lugar de `dia`):
+  "Todo dia 28 - 19h (em honra a São Judas Tadeu)".
 
-Igrejas sem horário daquele tipo não aparecem na página. O CEP (campo `cep`)
-é opcional. `latitude` e `longitude` também são opcionais: sem elas, o mapa
-procura pelo nome e pelo endereço da igreja; com elas, a localização é mais
-precisa.
+Igrejas sem horário daquele tipo não aparecem na página.
+
+Campos opcionais de cada igreja (vazios, simplesmente não aparecem):
+
+- `endereco`, `bairro`, `cep`, `telefone`;
+- `whatsapp`: aparece como "WhatsApp: (31) …" (o link abre a conversa no
+  WhatsApp). Se for o mesmo número do telefone, fica "Telefone e WhatsApp";
+- `busca_mapa`: texto que o link do mapa procura no lugar do nome e do
+  endereço (ex.: um Plus Code do Google, "58GR9QGC+MX Itabira"). Igreja sem
+  endereço nenhum, mas com `busca_mapa`, mostra "Endereço: ver no mapa";
+- `latitude` e `longitude`: localização exata (vale mais que `busca_mapa`);
+- `confissoes_info`: texto no lugar dos horários de confissão, para igrejas
+  sem horário fixo ("Por agendamento. Ligue para a paróquia."). A igreja
+  aparece na página Confissões mesmo sem horários;
+- `confissoes_aviso`: aviso em itálico logo abaixo dos horários de confissão.
+
+Exemplo de horários:
+
+```json
+{ "dia": "sabado", "hora": "16:00", "semanas": [1], "obs": "Cenáculo com Nossa Senhora" },
+{ "dia": "terca", "hora": "19:00", "semanas": ["ultima"], "obs": "" },
+{ "dia_do_mes": 28, "hora": "19:00", "obs": "em honra a São Judas Tadeu" }
+```
 
 As listas são enxutas, como no missadiariabh: o nome da igreja em destaque e
 o resto em letra de 17px. Quem precisar de letra maior pode usar o zoom do
@@ -37,13 +59,30 @@ navegador (ou "aumentar" com dois dedos no celular).
 Missas e confissões também têm uma versão por dia da semana
 (`missas-por-dia.html` e `confissoes-por-dia.html`): botões de segunda a
 domingo, a semana inteira na página, um bloco por dia, com os horários em
-ordem e as igrejas de cada horário. O dia de hoje aparece com "(hoje)" e a
-página já abre nele. Esse "hoje" usa a data do servidor (`js/data-real.js`),
-não a do celular, que muitas vezes está errada. Missas mensais aparecem só
-com o aviso "(só na 1ª sexta-feira do mês)".
+ordem e as igrejas de cada horário. A página abre sempre no topo; o dia de
+hoje aparece com "(hoje)". Esse "hoje" usa a data do servidor
+(`js/data-real.js`), não a do celular, que muitas vezes está errada. Missas
+mensais aparecem só com o aviso "(só na 1ª sexta-feira do mês)" / "(só na
+última terça-feira do mês)". Depois de domingo vêm, se houver, o bloco
+"Datas fixas do mês" (horários com `dia_do_mes`) e, nas confissões, o bloco
+"Por agendamento" (igrejas com `confissoes_info`).
 
-> A Catedral Nossa Senhora do Rosário é real. As outras 3 igrejas do arquivo,
-> marcadas com "(FICTÍCIA)"/"(FICTÍCIO)", são só para teste.
+### Igrejas cadastradas e dados A CONFIRMAR
+
+Todas as igrejas do arquivo são reais (as 3 fictícias de teste foram
+removidas). Estes dados ainda precisam ser confirmados:
+
+- **Igreja do Rosário** (atendida pela Catedral): A CONFIRMAR o endereço
+  (por ora, só `busca_mapa`).
+- **Santuário São Geraldo Majela**: A CONFIRMAR rua, número e telefone (por
+  ora, só o bairro Major Lage de Baixo e `busca_mapa`).
+- **Matriz Nossa Senhora da Penha**: A CONFIRMAR os horários de missa (nenhum
+  cadastrado por enquanto).
+- **Igreja Matriz de Nossa Senhora da Saúde**: a rua não foi informada (só
+  Centro e CEP; o mapa usa `busca_mapa`). Telefone/WhatsApp é o da
+  secretaria paroquial.
+- **Paróquia Santo Antônio**: A CONFIRMAR o telefone.
+- **Paróquia Nossa Senhora da Piedade**: A CONFIRMAR o CEP (35900-073).
 
 ## Ver o site no computador
 

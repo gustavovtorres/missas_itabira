@@ -18,11 +18,26 @@ Inspirado no visual de missadiariabh.com.
 - Todos os horários ficam num único arquivo: `dados/horarios.json`.
   Ele é editado por não programadores pelo site do GitHub: estrutura simples,
   nomes de campos em português, sem aninhamento desnecessário.
-- Cada igreja tem: `id`, `nome`, `endereco`, `bairro`, `cep` (opcional),
-  `telefone`, `missas`, `confissoes` e `adoracoes`. `latitude` e `longitude`
-  são **opcionais**: se preenchidas, o link do endereço usa as coordenadas
-  (mais preciso); sem elas, busca pelo nome e endereço.
-- Dados de exemplo (igrejas fictícias) devem ficar claramente marcados como exemplo.
+- Cada igreja tem: `id`, `nome`, `endereco`, `bairro`, `cep`, `telefone`,
+  `missas`, `confissoes` e `adoracoes`. Campos vazios (endereço, bairro, CEP,
+  telefone) simplesmente não aparecem. Opcionais:
+  - `latitude` e `longitude`: o link do endereço usa as coordenadas (mais
+    preciso);
+  - `busca_mapa`: texto que o link do mapa procura no lugar de "nome,
+    endereço" (ex.: Plus Code "58GR9QGC+MX Itabira"); coordenadas valem mais.
+    Sem endereço, bairro e CEP, mas com `busca_mapa`: "Endereço: ver no mapa"
+    (nome acessível "Ver no mapa a localização da …"). Sem nada disso, a
+    linha "Endereço" não aparece;
+  - `whatsapp`: linha "WhatsApp: (31) …" com link `https://wa.me/55…`; se
+    for o mesmo número do `telefone`, uma linha só: "Telefone e WhatsApp:";
+  - `confissoes_info`: texto no lugar dos horários de confissão (ex.: "Por
+    agendamento. Ligue para a paróquia."), mostrado em "Confissões:" como
+    uma linha; a igreja aparece em Confissões mesmo sem horários
+    (`Horarios.temHorarios`). O código aceita `<tipo>_info` para os 3 tipos;
+  - `confissoes_aviso`: aviso em itálico (peso normal) logo abaixo das linhas
+    de confissão (classe `aviso-horarios`).
+- Todas as igrejas são reais (as fictícias foram removidas); dados pendentes
+  ficam listados no README em "Dados A CONFIRMAR". **Nunca inventar horários.**
 - Textos do Exame de Consciência ficam em `dados/exame.json`.
 - Dias de preceito e calendário litúrgico (Ano B, 29/11/2026 a 27/11/2027) ficam
   em `dados/calendario-liturgico.json` (gerado a partir do artigo do MBC e do
@@ -43,7 +58,9 @@ Inspirado no visual de missadiariabh.com.
       "missas": [
         { "dia": "domingo", "hora": "07:00", "obs": "" },
         { "dia": "domingo", "hora": "19:00", "obs": "" },
-        { "dia": "sexta", "hora": "19:00", "semanas": [1], "obs": "1ª sexta-feira do mês" }
+        { "dia": "sexta", "hora": "19:00", "semanas": [1], "obs": "1ª sexta-feira do mês" },
+        { "dia": "terca", "hora": "19:00", "semanas": ["ultima"], "obs": "" },
+        { "dia_do_mes": 28, "hora": "19:00", "obs": "em honra a São Judas Tadeu" }
       ],
       "confissoes": [
         { "dia": "sabado", "hora": "09:00", "ate": "11:00", "obs": "" }
@@ -67,10 +84,16 @@ Inspirado no visual de missadiariabh.com.
     semana 1 = dias 1 a 7, semana 2 = dias 8 a 14, semana 3 = dias 15 a 21,
     semana 4 = dias 22 a 28, semana 5 = dias 29 a 31.
     Ex.: "1ª sexta-feira do mês" = sexta entre os dias 1 e 7.
+  - `"ultima"` = última vez no mês (`["ultima"]` = última terça-feira do
+    mês); pode vir junto com números (`[1, "ultima"]` → "1ª e última …").
   - Sem o campo, o horário vale para **todas** as semanas.
+- `dia_do_mes`: **opcional**, no lugar de `dia`, para horários num dia fixo do
+  mês (1 a 31). Nas listas: "Todo dia 28 - 19h (obs)", depois das linhas de
+  segunda a domingo.
   - Nas listas de igrejas e na página da igreja, o horário mensal ganha uma
     linha própria, com as semanas escritas por extenso ("1ª sexta-feira do mês
-    - 19h", "1º e 3º sábado do mês - 8h"). Sempre em texto (não só por cor).
+    - 19h", "1º e 3º sábado do mês - 8h", "Última terça-feira do mês - 19h").
+    Sempre em texto (não só por cor).
 
 ## Páginas
 
@@ -293,7 +316,13 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   itálico entre parênteses e a `obs`). Dia sem horários: "Não há missas
   cadastradas neste dia." Mesmo tamanho de letra enxuto das listas (17px).
 - Horários mensais (`semanas`) aparecem no dia com o aviso em texto:
-  "(só na 1ª sexta-feira do mês)", "(só no 1º e 3º sábado do mês)".
+  "(só na 1ª sexta-feira do mês)", "(só no 1º e 3º sábado do mês)", "(só na
+  última terça-feira do mês)".
+- Depois de domingo, só se houver: bloco "Datas fixas do mês" (`id="datas-fixas"`,
+  horários com `dia_do_mes`; o horário vira "Todo dia 28 - 19h" e as igrejas
+  embaixo, com a `obs`) e, nas confissões, bloco "Por agendamento"
+  (`id="agendamento"`: igrejas com `confissoes_info`, com o texto entre
+  parênteses). Mesmo estilo dos blocos dos dias.
 - Dia de hoje: vem de `js/data-real.js` (data do servidor, pelo cabeçalho
   `Date`, no fuso de Itabira; se falhar, usa a do aparelho), usado **só** para
   isso. O dia ganha "(hoje)" em texto no botão (em negrito, borda mais grossa)

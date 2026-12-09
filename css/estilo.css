@@ -402,6 +402,8 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .linhas-horario li { margin: 0; }
 .linhas-horario .obs { font-weight: 400; color: var(--texto); }
 .obs { font-style: italic; }
+/* Aviso abaixo dos horários ("confissoes_aviso"): itálico, peso normal */
+.aviso-horarios { margin: 0.1rem 0 0; font-style: italic; }
 
 /* Endereço: o texto inteiro é o link para o aplicativo de mapas
    (js/link-mapa.js), com sublinhado discreto. O preenchimento em cima e
@@ -500,6 +502,8 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   text-decoration-color: rgba(31, 48, 73, 0.6);
 }
 .dia-vazio { font-style: italic; }
+/* "Por agendamento": as igrejas logo abaixo do título, sem recuo */
+.igrejas-agendamento { padding-left: 0; }
 
 /* ---------- Página da igreja (igreja.html) ----------
    Mesmo estilo do bloco das listas, num único bloco bege-claro, numa coluna
