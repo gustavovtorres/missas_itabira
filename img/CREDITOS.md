@@ -1,6 +1,6 @@
-# Créditos – fotos dos cartões e das faixas "Ajude a melhorar", "Contribua" e Missas
+# Créditos – fotos dos cartões e das faixas "Ajude a melhorar", "Contribua", Missas e Confissões
 
-Fotos **de exemplo**, com licença livre (exceto a pendência no fim desta página), usadas até termos fotos das igrejas de
+Fotos **de exemplo**, com licença livre (exceto as pendências no fim desta página), usadas até termos fotos das igrejas de
 Itabira tiradas pela equipe. As fotos do carrossel têm seus créditos em
 [`carrossel/CREDITOS.md`](carrossel/CREDITOS.md).
 
@@ -14,7 +14,8 @@ Itabira tiradas pela equipe. As fotos do carrossel têm seus créditos em
 | `faixa-ajude.webp` | Faixa "Ajude a melhorar nosso site" | Igreja de São Francisco de Assis e casario, Ouro Preto-MG | Pedro Vilela / Ministério do Turismo (MTur Destinos) | Domínio público | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PedroVilela_Igreja_de_S.Francisco_de_Assis_Ouro_Preto_MG_(25993838767).jpg) |
 | `faixa-contribua.webp` | Faixa do topo da página Sugestões | Rosácea (vitral) da fachada oeste da Catedral de León, Espanha | Joselodos | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stained_glass_window,_rose_window,_west_facade,_Le%C3%B3n_Cathedral,_Spain.jpg) |
 | `faixa-missas.webp` | Faixa do topo da página Missas ("Locais e horários de missa") | Última Ceia | **A CONFIRMAR** | **A CONFIRMAR** antes de publicar o site | – |
-| `exemplo-faixa.svg` | Faixa das páginas Confissões e Adoração | Ilustração de igreja | Feita para este projeto | Livre (MIT, como o código) | – |
+| `faixa-confissoes.webp` | Faixa do topo da página Confissões ("Locais e horários de confissão") | Confissão com Jesus Misericordioso (480x322) | **A CONFIRMAR** | **A CONFIRMAR** antes de publicar o site | – |
+| `exemplo-faixa.svg` | Faixa da página Adoração | Ilustração de igreja | Feita para este projeto | Livre (MIT, como o código) | – |
 
 ## Como trocar as fotos
 
@@ -32,3 +33,6 @@ foto do cartão de Adoração como `img/cartoes/adoracao.webp`).
 - `faixa-missas.webp` (Última Ceia — autoria e licença A CONFIRMAR antes de
   publicar o site). Se não for possível confirmar uma licença livre, trocar
   por outra imagem com licença conhecida.
+- `faixa-confissoes.webp` (Confissão com Jesus Misericordioso — autoria e
+  licença A CONFIRMAR antes de publicar o site; trocar por versão de maior
+  resolução).
