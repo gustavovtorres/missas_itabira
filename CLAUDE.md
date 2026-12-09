@@ -136,7 +136,20 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - exceção: as linhas de horários das listas de igrejas ("Terça a
     sexta-feira - 7h") ficam em Open Sans negrito azul; o nome da igreja fica
     em Cormorant Garamond espaçada, sem maiúsculas forçadas.
-- **Cabeçalho** branco em todas as páginas:
+- **Cabeçalho** branco em todas as páginas (`js/layout.js`), com fio fino
+  embaixo:
+  - **fixo no topo e some ao descer** (computador e celular): `position:
+    sticky`; ao rolar para baixo, desliza para cima e some (classe
+    `.escondido`, `transform`); ao rolar um pouco para cima, em qualquer
+    ponto, volta na hora. Nos primeiros ~100px da página fica sempre
+    visível. **Não** some com o menu do celular aberto nem com o foco do
+    teclado num item do cabeçalho. Animação de 0,25s; com "reduzir
+    movimento", sem animação;
+  - o JS grava a altura em `--altura-cabecalho` (usada no
+    `scroll-margin-top` de todo `[id]`, para os destinos #quarta, #advento,
+    #conteudo etc. não ficarem atrás do cabeçalho) e em
+    `--cabecalho-visivel` (0 quando escondido; a coluna fixa dos Dias de
+    preceito desce para não ficar embaixo dele);
   - à esquerda, logo na fonte serifada: "HORÁRIOS DE" pequeno em cima e
     "MISSA" grande com "EM ITABIRA" pequeno ao lado, como no print;
   - à direita, o menu, nesta ordem: Início · Missas · Missas por dia de
@@ -146,10 +159,25 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     1366px; se não couber (telas menores ou zoom), quebra em duas linhas
     centralizadas (nunca esconder itens);
   - a aba da página atual fica sublinhada e com `aria-current="page"`.
+  - Em 320px, `.titulo-pagina` (ex.: "EXAME DE CONSCIÊNCIA") fica um pouco
+    menor e menos espaçado, para não partir a palavra.
 - **Sem botões A+ / A−**: o tamanho da letra é controlado pelo zoom do navegador.
-- No celular, o menu **nunca** fica escondido num ícone de três tracinhos: as abas
-  aparecem como botões visíveis, em duas colunas (4 linhas de 2), logo abaixo
-  do logo.
+- **No celular (< 56em), menu de três barrinhas** (decisão do responsável,
+  no lugar da antiga grade de botões): cabeçalho baixo, logo à esquerda (um
+  pouco menor em 320px, para caber na mesma linha) e, à direita, um
+  `<button class="menu-botao">` só com o ícone ☰ (SVG, 52x52px),
+  `aria-label` "Abrir menu"/"Fechar menu", `aria-expanded` e
+  `aria-controls="menu-principal"`.
+  - Ao tocar, abre um painel de largura total logo abaixo do cabeçalho, com os
+    8 itens um embaixo do outro, letra de 20px, 56px de altura cada, fios
+    finos entre eles; a página atual em negrito, sublinhada e com fundo
+    azul-claro. Se não couber na tela, o painel rola por dentro.
+  - Aberto, o ícone vira ✕. Fecha ao tocar num item, no ✕, fora do painel
+    ou com Esc. Ao abrir, o foco vai para o primeiro item; ao fechar (✕, Esc,
+    toque fora), volta para o botão; aberto, o Tab circula entre o ✕ e os
+    itens. Contorno de foco por dentro dos itens.
+  - No computador (≥ 56em), o menu continua com todos os itens visíveis no
+    topo (o botão some).
 - **Objetivo principal: simplicidade.** As páginas Missas, Confissões e
   Adoração são iguais às "Locais e horários de confissão" do missadiariabh.com:
   **sem** organização por dia da semana (sem botões dos dias nem seções por
