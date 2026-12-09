@@ -18,8 +18,8 @@ Inspirado no visual de missadiariabh.com.
 - Todos os horários ficam num único arquivo: `dados/horarios.json`.
   Ele é editado por não programadores pelo site do GitHub: estrutura simples,
   nomes de campos em português, sem aninhamento desnecessário.
-- Cada igreja tem: `id`, `nome`, `endereco`, `bairro`, `telefone`, `latitude`,
-  `longitude`, `missas`, `confissoes` e `adoracoes`.
+- Cada igreja tem: `id`, `nome`, `endereco`, `bairro`, `cep` (opcional),
+  `telefone`, `latitude`, `longitude`, `missas`, `confissoes` e `adoracoes`.
 - Dados de exemplo (igrejas fictícias) devem ficar claramente marcados como exemplo.
 - Textos do Exame de Consciência ficam em `dados/exame.json`.
 
@@ -33,6 +33,7 @@ Inspirado no visual de missadiariabh.com.
       "nome": "Igreja de São José (EXEMPLO – FICTÍCIA)",
       "endereco": "Rua Exemplo, 100",
       "bairro": "Centro",
+      "cep": "35900-000",
       "telefone": "(31) 0000-0000",
       "latitude": -19.6190,
       "longitude": -43.2270,
@@ -64,11 +65,10 @@ Inspirado no visual de missadiariabh.com.
     semana 4 = dias 22 a 28, semana 5 = dias 29 a 31.
     Ex.: "1ª sexta-feira do mês" = sexta entre os dias 1 e 7.
   - Sem o campo, o horário vale para **todas** as semanas.
-  - "Missas de hoje" e as listas de cada dia **devem respeitar** esse campo: um
-    horário mensal só aparece em "hoje" quando a data real cai na semana certa.
-    Na "Lista completa", no dia da semana e na página da igreja, o horário aparece
-    sempre, com a indicação das semanas (ex.: "só na 1ª sexta do mês") e o `obs`,
-    em texto (não só por cor).
+  - Nas listas de igrejas, o horário mensal ganha uma linha própria, com as
+    semanas escritas por extenso ("1ª sexta-feira do mês - 19h",
+    "1º e 3º sábado do mês - 8h"); na página da igreja, aparece no dia com a
+    indicação "(só na 1ª sexta-feira do mês)". Sempre em texto (não só por cor).
 
 ## Páginas
 
@@ -97,7 +97,7 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - títulos de seção (`h2`): Cormorant Garamond, MAIÚSCULAS espaçadas, com o
     traço curto embaixo (classe `titulo-secao`);
   - subtítulos (`h3`, ex.: "O preceito da Páscoa", nomes dos Mandamentos,
-    "Missas"/"Confissões" do HOJE, nome da igreja nos blocos): Cormorant
+    títulos de seção da página da igreja): Cormorant
     Garamond semibold, **sem** maiúsculas, um pouco maior que o texto;
   - todo texto corrido, perguntas do exame, orações e o texto dos itens
     retráteis: Open Sans normal, mesmo tamanho e mesma cor em todo o site.
@@ -106,7 +106,9 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - rótulos dos itens retráteis: mesmo estilo dos `h3`, sem sublinhado, com a
     seta ▼/▲ à direita;
   - referências como "(cân. 920)" e "(CIC 1385)": Open Sans menor e cinza;
-  - exceção: os horários das listas ("07h") ficam em Open Sans negrito.
+  - exceção: as linhas de horários das listas de igrejas ("Terça a
+    sexta-feira - 7h") ficam em Open Sans negrito azul; o nome da igreja fica
+    em Cormorant Garamond espaçada, sem maiúsculas forçadas.
 - **Cabeçalho** branco em todas as páginas:
   - à esquerda, logo na fonte serifada: "HORÁRIOS DE" pequeno em cima e
     "MISSA" grande com "EM ITABIRA" pequeno ao lado, como no print;
@@ -117,31 +119,49 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - **Sem botões A+ / A−**: o tamanho da letra é controlado pelo zoom do navegador.
 - No celular, o menu **nunca** fica escondido num ícone de três tracinhos: as abas
   aparecem como botões visíveis, em duas colunas, logo abaixo do logo.
-- **Faixa de destaque** (Missas e Confissões; Sugestões tem uma faixa igual,
-  só com título e frase, sem botões):
-  - foto de fundo escurecida;
-  - título serifado em maiúsculas espaçadas (ex.: "SANTA MISSA TODO DIA");
-  - uma frase curta, em letra normal;
-  - botões **retangulares** (sem cantos arredondados), azul-escuros, texto pequeno
-    e espaçado com a seta "›": Segunda-feira … Domingo + "Lista completa", em
-    grade de 4 por linha no computador e 2 por linha no celular;
-  - o dia de hoje é marcado de forma sutil (sublinhado no nome + "(hoje)" para
-    leitor de tela), sem mudar o tamanho do botão;
-  - em Missas e Confissões, "Por igreja" é um link discreto logo abaixo dos botões;
-  - "Atualizado em" fica numa faixa fina e semitransparente na parte de baixo.
-- **Listas de horários** (estilo do segundo print):
-  - título do dia só com o nome do dia, serifado, em maiúsculas espaçadas, com um
-    traço curto embaixo ("SEGUNDA-FEIRA", nunca "Missas de segunda-feira");
-  - cada horário em negrito no formato "07h", "06h30" (com zero à esquerda);
-  - embaixo, uma linha por igreja: nome (link para a página da igreja) + bairro em
-    itálico entre parênteses + observação, se houver + link "Como chegar? ▼";
-  - várias igrejas no mesmo horário ficam agrupadas sob o mesmo horário;
-  - lista **compacta**: horário em negrito com a(s) igreja(s) logo abaixo e só um
-    pequeno espaço até o próximo horário (um dia comum cabe em meia tela no
-    computador). Vale para "HOJE", Missas e Confissões. O "Como chegar?" da
-    linha é baixo, mas a área de toque continua com 48px (camada invisível);
-  - o endereço **não** aparece na linha: só no painel "Como chegar?" e na página
-    da igreja.
+- **Objetivo principal: simplicidade.** As páginas Missas, Confissões e
+  Adoração são iguais às "Locais e horários de confissão" do missadiariabh.com:
+  **sem** organização por dia da semana (sem botões dos dias, "Lista completa",
+  "Por igreja", seções "SEGUNDA-FEIRA" nem marcação "(hoje)"). Cada página é só
+  a lista de igrejas, em ordem alfabética. Mesmo código para as três:
+  `js/pagina-horarios.js` (tipo em `<body data-tipo="missas|confissoes|adoracoes">`).
+- **Faixa do topo** (Missas, Confissões, Adoração):
+  - foto de fundo escurecida, **baixa** (~300px no computador);
+  - título serifado em maiúsculas espaçadas, pequeno (~1,35rem):
+    "LOCAIS E HORÁRIOS DE MISSA" / "…DE CONFISSÃO" / "…DE ADORAÇÃO";
+  - abaixo, em letra pequena: "Encontre aqui locais e horários de missa."
+    ("…que atendem confissões." / "…de Adoração Eucarística.") e, na linha de
+    baixo, "**ATENÇÃO:** sugerimos ligar na secretaria paroquial da respectiva
+    paróquia para confirmar a informação.";
+  - logo abaixo da faixa, uma faixa fina cinza com o texto centralizado em
+    vermelho-escuro "Site atualizado em DD/MM/AAAA".
+  - Sugestões tem uma faixa no mesmo estilo, só com título e frase, com o
+    "Atualizado em" numa faixa fina semitransparente na parte de baixo.
+- **Lista de igrejas** (Missas, Confissões, Adoração):
+  - cada igreja é um bloco de **largura total**, com fundo alternado entre dois
+    tons de bege (um mais escuro, um mais claro); conteúdo numa coluna
+    centralizada (~42rem); espaçamento enxuto;
+  - dentro do bloco: nome da igreja (Cormorant Garamond, letras espaçadas, sem
+    maiúsculas forçadas, azul-escuro, link discreto para a página da igreja);
+    "<u>Endereço</u>: Rua …, nº - Bairro, Itabira - MG, CEP" + link pequeno
+    "Como chegar? ▼" (o painel não repete o endereço); "Telefone: (31) …" como
+    link `tel:` (só se houver telefone); título "Missas:" / "Confissões:" /
+    "Adoração:" em Open Sans negrito azul; uma linha por grupo de horários,
+    em Open Sans negrito azul, no formato "Dias - Horários", com a `obs` em
+    itálico normal entre parênteses ao lado do horário;
+  - regras das linhas (em `js/horarios.js`, `linhasDeHorarios` e `textoDias`):
+    junta os dias com exatamente os mesmos horários (e observações); 3 ou mais
+    dias seguidos viram intervalo ("Terça a sexta-feira"); os demais viram
+    lista ("Segunda, quarta e sexta-feira", "Sábado e domingo"); os 7 dias
+    viram "Todos os dias"; o "-feira" vai só no último dia de semana citado;
+    vários horários separados por vírgula e "e" ("7h, 9h e 19h"); intervalos
+    com "às" ("9h30 às 11h30 e 15h às 17h"); horários com `semanas` têm linha
+    própria ("1ª sexta-feira do mês - 19h"). Linhas de segunda a domingo;
+  - horários no formato "7h", "17h30" (sem zero à esquerda), sempre em
+    `<time datetime="07:00">7h</time>`;
+  - igrejas sem horários daquele tipo **não** aparecem na página;
+  - o "Como chegar?" e o telefone são baixos na linha, mas a área de toque
+    continua com 48px (camada invisível).
 - **Página Início** (como a do missadiariabh.com, adaptada), nesta ordem:
   1. Faixa grande de fotos (largura total; ~70% da altura da tela no computador e
      60% no celular) com fotos que passam sozinhas a cada 6 s, com esmaecimento
@@ -160,31 +180,20 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
      sem espaço de parágrafo), em 18px; link "aqui" para Sugestões; as notas
      com * e ** em letra bem pequena (~14px), itálico, alinhadas à esquerda do
      bloco, como no modelo; depois "Atualizado em".
-  3. "HOJE": embaixo do título, uma linha pequena e discreta só com a data
-     ("Terça-feira, 8 de dezembro"); abaixo, duas colunas lado a lado no
-     computador (uma embaixo da outra no celular): "Missas" e "Confissões"
-     (subtítulos `h3`), em lista compacta com "Como chegar?". Confissões mostram
-     o intervalo ("09h às 11h"). Mostra **só o que ainda vai acontecer hoje**
-     (não há parte "já aconteceram"). Mesma regra nas duas colunas: o horário
-     some quando o seu fim (`ate`, ou a própria `hora` se não houver `ate`) já
-     passou. Se tudo do dia já passou: "Não há mais missas hoje." / "Não há
-     mais confissões hoje.", com botão para ver as de amanhã. Sem nada no dia:
-     "Não há missas cadastradas para hoje." / "Não há confissões cadastradas
-     para hoje.", com link para a página correspondente.
   - **Início enxuto**: espaços verticais pequenos entre as seções (faixa de
-    fotos → boas-vindas → HOJE → cartões, e entre os cartões). Meta: no
-    computador (1920x1080), logo depois da faixa de fotos aparecem juntos as
-    boas-vindas e o começo de "HOJE".
-  4. Três cartões **compactos** (lado a lado no computador, empilhados no
+    fotos → boas-vindas → cartões, e entre os cartões). **Não** há seção
+    "HOJE" (removida para simplificar).
+  3. Três cartões **compactos** (lado a lado no computador, empilhados no
      celular): foto baixa no topo, fundo bege-claro, título serifado espaçado,
-     traço curto dourado, frase em letra um pouco menor e links em maiúsculas
-     pequenas ("SAIBA MAIS »", "POR DIA »", "POR PARÓQUIA »"): Adorações,
-     Missas por dias de semana, Confissões. Os três cabem inteiros na tela do
-     computador, com um pedaço da seção seguinte.
-  5. Dois cartões no mesmo estilo compacto, **lado a lado** (metade da largura
+     traço curto dourado, frase em letra um pouco menor e um único link em
+     maiúsculas pequenas "SAIBA MAIS »":
+     "INFORMAÇÕES SOBRE ADORAÇÕES", "HORÁRIOS DE MISSAS" ("Veja os locais e
+     horários de missa em Itabira.") e "INFORMAÇÕES SOBRE CONFISSÕES". Os três
+     cabem inteiros na tela do computador, com um pedaço da seção seguinte.
+  4. Dois cartões no mesmo estilo compacto, **lado a lado** (metade da largura
      cada; um embaixo do outro no celular): Exame de Consciência e Dias de
      preceito.
-  6. Faixa baixa com foto escurecida "AJUDE A MELHORAR NOSSO SITE." e botão
+  5. Faixa baixa com foto escurecida "AJUDE A MELHORAR NOSSO SITE." e botão
      "QUERO CONTRIBUIR" (Sugestões).
   - Fotos dos cartões em `img/cartoes/` (a de Confissões em
     `img/cartao-confissoes.webp`: pintura "A Confissão", de Giuseppe Molteni)
@@ -216,10 +225,12 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 
 ## "Atualizado em" (todas as páginas)
 
-- Nas páginas com faixa de destaque: faixa fina e semitransparente na parte de
-  baixo da faixa, com texto vermelho-escuro ("Atualizado em DD/MM/AAAA"), como o
-  "Site atualizado em" do print. Nas páginas sem faixa: linha pequena abaixo do
-  título.
+- Missas, Confissões e Adoração: faixa fina cinza logo **abaixo** da faixa de
+  foto, com o texto centralizado em vermelho-escuro "Site atualizado em
+  DD/MM/AAAA" (`<p id="atualizado" data-texto="Site atualizado em">`).
+- Sugestões: faixa fina e semitransparente na parte de baixo da faixa de foto
+  ("Atualizado em DD/MM/AAAA"). Início: linha pequena no fim das boas-vindas.
+  Páginas sem faixa: linha pequena abaixo do título.
 - Essa data **não** é a data de hoje: é a data da última alteração na pasta `dados/`.
 - O workflow de publicação roda o equivalente a `git log -1 --format=%cs -- dados/`
   e grava o resultado em `dados/atualizado.json` (`{"data": "AAAA-MM-DD"}`) no
@@ -232,25 +243,14 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - `dados/atualizado.json` não é versionado (é gerado na publicação).
 - Se o arquivo não existir (ex.: testando no computador), a linha não aparece.
 
-## Data real (não confiar no relógio do celular)
-
-- Lógica isolada em `js/data-real.js`, com comentários explicando.
-- Ao abrir a página: `fetch(location.href, {method: 'HEAD', cache: 'no-store'})` e
-  ler o cabeçalho HTTP `Date` da resposta.
-- Converter para `America/Sao_Paulo` com `Intl.DateTimeFormat` e usar **essa** data
-  e hora para "Hoje" e "Próximas missas".
-- Se a requisição falhar, usar a data do aparelho como último recurso.
-- Na página Início, embaixo de "HOJE", em letra pequena: "<Dia da semana>, <dia> de <mês>".
-- Se o relógio do aparelho diferir do servidor em mais de 1 hora, mostrar um aviso
-  discreto: "A data do seu celular parece estar errada".
-
 ## Endereços e mapas ("Como chegar?")
 
 - Componente isolado em `js/como-chegar.js`, reutilizado em todas as páginas.
 - Nas listas, "Como chegar? ▼" é um link pequeno (um `<button>` com cara de link)
-  no fim da linha de cada igreja, com área de toque mínima de 48px.
+  no fim da linha do endereço de cada igreja, com área de toque mínima de 48px.
 - Ao tocar, abre logo abaixo um painel com:
-  0. o endereço completo (exceto na página da igreja, onde o endereço já aparece);
+  0. o endereço completo, só quando ele ainda não aparece na tela (nas listas de
+     igrejas e na página da igreja ele já aparece, então o painel não o repete);
   1. Mapa pequeno (~250px de altura, largura total), que pode ser movido e
      aproximado ali mesmo.
      - Google Maps Embed API, com chave restrita ao domínio do site. O lugar da
@@ -283,7 +283,7 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - Contraste mínimo de **7:1** no texto.
 - Nunca usar só a cor para transmitir informação.
 - Botões com nomes completos (ex.: `aria-label="Como chegar à Igreja de São José"`).
-- Horários sempre em `<time datetime="07:00">07h</time>`.
+- Horários sempre em `<time datetime="07:00">7h</time>`.
 - Acordeões com `<details>/<summary>` ou com `aria-expanded`.
 - Toda imagem de conteúdo com `alt` descritivo; fotos de fundo puramente
   decorativas ficam no CSS.

@@ -8,8 +8,23 @@ Este site **não é oficial** da Diocese de Itabira-Coronel Fabriciano nem das p
 ## Onde ficam os horários
 
 Todos os horários estão em [`dados/horarios.json`](dados/horarios.json).
-A data "Atualizado em" que aparece no site é gerada sozinha na publicação, a
-partir da última alteração na pasta `dados/`.
+A data "Site atualizado em" que aparece no site é gerada sozinha na publicação,
+a partir da última alteração na pasta `dados/`.
+
+## Como as páginas mostram os horários
+
+As páginas Missas, Confissões e Adoração são simples: só a lista de igrejas,
+em ordem alfabética. Cada igreja aparece com endereço, "Como chegar?",
+telefone e os horários agrupados assim:
+
+- dias com os mesmos horários ficam juntos: "Terça a sexta-feira - 7h";
+- dias não seguidos viram lista: "Segunda, quarta e sexta-feira - 7h";
+- vários horários no mesmo dia: "Sábado e domingo - 7h, 9h e 19h";
+- horários só em algumas semanas do mês (campo `semanas`):
+  "1ª sexta-feira do mês - 19h".
+
+Igrejas sem horário daquele tipo não aparecem na página. O CEP (campo `cep`)
+é opcional.
 
 > As igrejas que estão hoje no arquivo são **fictícias**, só para teste.
 

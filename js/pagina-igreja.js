@@ -11,16 +11,6 @@
   var caixa = document.getElementById('detalhe-igreja');
   var id = new URLSearchParams(location.search).get('id');
 
-  /* "(31) 3333-4444" → "tel:+553133334444" */
-  function linkTelefone(telefone) {
-    var numeros = telefone.replace(/\D/g, '');
-    if (numeros.length < 8) { return null; }
-    if (numeros.indexOf('55') !== 0 || numeros.length <= 11) { numeros = '55' + numeros; }
-    return el('a', { classe: 'telefone', href: 'tel:+' + numeros }, [
-      el('span', { classe: 'sr' }, 'Ligar para '), telefone
-    ]);
-  }
-
   function secao(idSecao, texto, horarios, vazio) {
     var h2 = H.tituloSecao(texto, 2, 'sec-' + idSecao);
     return el('section', { 'aria-labelledby': 'sec-' + idSecao }, [
@@ -33,7 +23,7 @@
     titulo.textContent = 'Igreja não encontrada';
     document.title = 'Igreja não encontrada – Horários de Missa em Itabira';
     caixa.appendChild(el('p', {}, 'Não encontramos esta igreja. Veja a lista de todas as igrejas:'));
-    caixa.appendChild(el('p', {}, el('a', { classe: 'botao', href: 'missas.html#por-igreja' }, [
+    caixa.appendChild(el('p', {}, el('a', { classe: 'botao', href: 'missas.html' }, [
       el('span', {}, 'Ver todas as igrejas'),
       el('span', { classe: 'seta-dir', 'aria-hidden': 'true' }, '›')
     ])));
@@ -52,7 +42,7 @@
       H.tituloSecao('Endereço', 2, 'sec-endereco'),
       el('p', {}, H.textoEndereco(igreja))
     ]);
-    var tel = igreja.telefone && linkTelefone(igreja.telefone);
+    var tel = H.linkTelefone(igreja.telefone);
     if (tel) { contato.appendChild(el('p', {}, ['Telefone: ', tel])); }
     // Aqui o endereço já está na página: o painel mostra só o mapa e o botão.
     var cc = H.comoChegar(igreja, false);

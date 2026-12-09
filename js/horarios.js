@@ -1,6 +1,6 @@
 /*
  * horarios.js – lê dados/horarios.json e monta as listas de horários.
- * Usado por todas as páginas que mostram horários.
+ * Usado pelas páginas Missas, Confissões, Adoração e pela página da igreja.
  *
  * Os dados são editados por pessoas pelo site do GitHub, então este arquivo é
  * tolerante: aceita "terça" ou "terca", "7:00" ou "07:00", e ignora (com um
@@ -18,6 +18,11 @@
     domingo: 'domingo', segunda: 'segunda-feira', terca: 'terça-feira',
     quarta: 'quarta-feira', quinta: 'quinta-feira', sexta: 'sexta-feira', sabado: 'sábado'
   };
+  // Nome curto, sem "-feira" (para "Terça a sexta-feira").
+  var NOME_CURTO = {
+    domingo: 'domingo', segunda: 'segunda', terca: 'terça', quarta: 'quarta',
+    quinta: 'quinta', sexta: 'sexta', sabado: 'sábado'
+  };
   var DIA_MASCULINO = { domingo: true, sabado: true };
   var TIPOS = ['missas', 'confissoes', 'adoracoes'];
 
@@ -29,6 +34,12 @@
     return String(t).toLowerCase().trim()
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/-feira$/, '');
+  }
+
+  /* ["a", "b", "c"] → "a, b e c" */
+  function juntarComE(partes) {
+    if (partes.length <= 1) { return partes[0] || ''; }
+    return partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1];
   }
 
   /* "7:00" ou "07:00" → "07:00"; inválido → null */
@@ -44,10 +55,10 @@
     return Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3, 5));
   }
 
-  /* "07:00" → "07h"; "06:30" → "06h30" */
+  /* "07:00" → "7h"; "17:30" → "17h30" */
   function textoHora(hora) {
     var mm = hora.slice(3, 5);
-    return hora.slice(0, 2) + 'h' + (mm === '00' ? '' : mm);
+    return Number(hora.slice(0, 2)) + 'h' + (mm === '00' ? '' : mm);
   }
 
   /* Cria um elemento. filhos: texto, elemento ou lista deles. */
@@ -81,25 +92,21 @@
 
   /* ---------- Semanas do mês ---------- */
 
-  /* Semana do mês em que cai um dia: 1 a 7 → 1; 8 a 14 → 2; ... 29 a 31 → 5. */
-  function semanaDoMes(diaDoMes) { return Math.ceil(diaDoMes / 7); }
+  /* [1] → "1ª"; [1, 3] → "1ª e 3ª" (ou "1º e 3º" para sábado e domingo) */
+  function ordinais(dia, semanas) {
+    var ord = DIA_MASCULINO[dia] ? 'º' : 'ª';
+    return juntarComE(semanas.map(function (n) { return n + ord; }));
+  }
 
-  /* [1] em "sexta" → "só na 1ª sexta-feira do mês"; [1,3] em "sabado" → "só no 1º e no 3º sábado do mês" */
+  /* Para a página da igreja: [1] em "sexta" → "só na 1ª sexta-feira do mês";
+     [1,3] em "sabado" → "só no 1º e no 3º sábado do mês" */
   function textoSemanas(h) {
     if (!h.semanas) { return ''; }
     var masc = DIA_MASCULINO[h.dia];
     var ord = masc ? 'º' : 'ª';
     var art = masc ? 'no ' : 'na ';
     var partes = h.semanas.map(function (n) { return art + n + ord; });
-    var lista = partes.length === 1 ? partes[0] :
-      partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1];
-    return 'só ' + lista + ' ' + NOME_DIA[h.dia] + ' do mês';
-  }
-
-  /* O horário acontece nesta data? (data = objeto do DataReal) */
-  function aconteceEm(h, data) {
-    if (DIAS[data.diaSemana] !== h.dia) { return false; }
-    return !h.semanas || h.semanas.indexOf(semanaDoMes(data.dia)) !== -1;
+    return 'só ' + juntarComE(partes) + ' ' + NOME_DIA[h.dia] + ' do mês';
   }
 
   /* ---------- Leitura e limpeza dos dados ---------- */
@@ -131,9 +138,10 @@
       var igreja = {
         id: String(bruta.id),
         nome: String(bruta.nome),
-        endereco: String(bruta.endereco || ''),
-        bairro: String(bruta.bairro || ''),
-        telefone: String(bruta.telefone || ''),
+        endereco: String(bruta.endereco || '').trim(),
+        bairro: String(bruta.bairro || '').trim(),
+        cep: String(bruta.cep || '').trim(),
+        telefone: String(bruta.telefone || '').trim(),
         latitude: bruta.latitude,
         longitude: bruta.longitude
       };
@@ -148,6 +156,7 @@
       igrejas.push(igreja);
       porId[igreja.id] = igreja;
     });
+    // Ordem alfabética do nome da igreja.
     igrejas.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
     return { igrejas: igrejas, porId: porId };
   }
@@ -165,23 +174,118 @@
     return promessa;
   }
 
-  /* Todos os horários de um tipo que satisfazem o filtro, em ordem de hora.
-     Cada item: { igreja, horario }. */
-  function selecionar(dados, tipo, filtro) {
-    var itens = [];
-    dados.igrejas.forEach(function (igreja) {
-      igreja[tipo].forEach(function (h) {
-        if (filtro(h)) { itens.push({ igreja: igreja, horario: h }); }
+  /* ---------- Linhas "Dias - Horários" ---------- */
+
+  /* Lista de dias → texto, seguindo o missadiariabh:
+       ['terca','quarta','quinta','sexta'] → "Terça a sexta-feira"
+       ['segunda','quarta','sexta']        → "Segunda, quarta e sexta-feira"
+       ['sabado','domingo']                → "Sábado e domingo"
+       os 7 dias                           → "Todos os dias"
+     Regras: 3 ou mais dias seguidos viram intervalo ("X a Y"); os outros viram
+     lista ("X, Y e Z"). O "-feira" vai só no último dia de semana citado
+     (vale para os anteriores), a não ser que ele abra um intervalo
+     ("Quinta a sábado"). */
+  function textoDias(dias) {
+    if (dias.length === 7) { return 'Todos os dias'; }
+    var indices = dias.map(function (d) { return ORDEM.indexOf(d); })
+      .sort(function (a, b) { return a - b; });
+
+    // Junta os dias seguidos em trechos.
+    var trechos = [];
+    indices.forEach(function (i) {
+      var ultimo = trechos[trechos.length - 1];
+      if (ultimo && i === ultimo.fim + 1) { ultimo.fim = i; } else { trechos.push({ ini: i, fim: i }); }
+    });
+
+    // Cada parte: um dia só, ou um intervalo "X a Y".
+    var partes = [];
+    trechos.forEach(function (t) {
+      if (t.fim - t.ini >= 2) {
+        partes.push({ dias: [ORDEM[t.ini], ORDEM[t.fim]] });
+      } else {
+        for (var k = t.ini; k <= t.fim; k++) { partes.push({ dias: [ORDEM[k]] }); }
+      }
+    });
+
+    // Onde vai o "-feira": no último dia de semana (segunda a sexta) citado.
+    var feira = null;
+    partes.forEach(function (p, ip) {
+      p.dias.forEach(function (d, id) {
+        if (!DIA_MASCULINO[d]) { feira = { parte: ip, dia: id }; }
       });
     });
-    return itens.sort(function (a, b) {
-      return minutos(a.horario.hora) - minutos(b.horario.hora) ||
-        a.igreja.nome.localeCompare(b.igreja.nome, 'pt-BR');
+    if (feira && partes[feira.parte].dias.length === 2 && feira.dia === 0) { feira = null; }
+
+    var textos = partes.map(function (p, ip) {
+      return p.dias.map(function (d, id) {
+        var completo = feira && feira.parte === ip && feira.dia === id;
+        return completo ? NOME_DIA[d] : NOME_CURTO[d];
+      }).join(' a ');
     });
+    return maiuscula(juntarComE(textos));
   }
 
-  function doDia(dados, tipo, dia) {
-    return selecionar(dados, tipo, function (h) { return h.dia === dia; });
+  /* "1ª sexta-feira do mês", "1º e 3º sábado do mês" */
+  function textoMensal(dia, semanas) {
+    return ordinais(dia, semanas) + ' ' + NOME_DIA[dia] + ' do mês';
+  }
+
+  /* Monta as linhas de uma igreja a partir dos horários de um tipo.
+     - Horários sem "semanas": junta os dias que têm exatamente os mesmos
+       horários (e as mesmas observações).
+     - Horários com "semanas": uma linha por dia e semanas
+       ("1ª sexta-feira do mês - 19h").
+     Devolve [{ dias: "Terça a sexta-feira", horarios: [...] }, ...] na ordem
+     de segunda a domingo. */
+  function linhasDeHorarios(horarios) {
+    var porDia = {};
+    var mensais = {};
+    var ordemMensais = [];
+    horarios.forEach(function (h) {
+      if (h.semanas) {
+        var chave = h.dia + '|' + h.semanas.join(',');
+        if (!mensais[chave]) {
+          mensais[chave] = { dia: h.dia, semanas: h.semanas, horarios: [] };
+          ordemMensais.push(mensais[chave]);
+        }
+        mensais[chave].horarios.push(h);
+      } else {
+        (porDia[h.dia] = porDia[h.dia] || []).push(h);
+      }
+    });
+
+    var grupos = {};
+    var ordemGrupos = [];
+    ORDEM.forEach(function (dia) {
+      var doDia = porDia[dia];
+      if (!doDia) { return; }
+      var assinatura = doDia.map(function (h) {
+        return h.hora + '-' + (h.ate || '') + '-' + h.obs;
+      }).join('|');
+      if (!grupos[assinatura]) {
+        grupos[assinatura] = { dias: [], horarios: doDia };
+        ordemGrupos.push(grupos[assinatura]);
+      }
+      grupos[assinatura].dias.push(dia);
+    });
+
+    var linhas = ordemGrupos.map(function (g) {
+      return { ordem: ORDEM.indexOf(g.dias[0]), mensal: 0, dias: textoDias(g.dias), horarios: g.horarios };
+    }).concat(ordemMensais.map(function (m) {
+      return { ordem: ORDEM.indexOf(m.dia), mensal: 1, dias: textoMensal(m.dia, m.semanas), horarios: m.horarios };
+    }));
+    return linhas.sort(function (a, b) { return a.ordem - b.ordem || a.mensal - b.mensal; });
+  }
+
+  /* <li>Terça a sexta-feira - 7h <i>(obs)</i> e 19h</li> */
+  function elLinha(linha) {
+    var li = el('li', {}, linha.dias + ' - ');
+    linha.horarios.forEach(function (h, i, todos) {
+      if (i > 0) { li.appendChild(document.createTextNode(i === todos.length - 1 ? ' e ' : ', ')); }
+      li.appendChild(elIntervalo(h));
+      if (h.obs) { li.appendChild(el('span', { classe: 'obs' }, ' (' + h.obs + ')')); }
+    });
+    return li;
   }
 
   /* ---------- Peças de tela ---------- */
@@ -190,24 +294,25 @@
     return el('a', { href: 'igreja.html?id=' + encodeURIComponent(igreja.id) }, igreja.nome);
   }
 
+  /* "Rua Exemplo, 100 - Centro, Itabira - MG, 35900-000" */
   function textoEndereco(igreja) {
-    var partes = [igreja.endereco, igreja.bairro].filter(Boolean);
-    return partes.join(' – ') + ', Itabira-MG';
+    var rua = [igreja.endereco, igreja.bairro].filter(Boolean).join(' - ');
+    return [rua, 'Itabira - MG', igreja.cep].filter(Boolean).join(', ');
   }
 
-  /* " (Centro)" com o bairro em itálico */
-  function elBairro(igreja) {
-    if (!igreja.bairro) { return null; }
-    return el('span', { classe: 'bairro' }, ['(', el('i', {}, igreja.bairro), ')']);
+  /* "(31) 3333-4444" → link "tel:+553133334444"; null se não houver número. */
+  function linkTelefone(telefone) {
+    var numeros = String(telefone || '').replace(/\D/g, '');
+    if (numeros.length < 8) { return null; }
+    if (numeros.indexOf('55') !== 0 || numeros.length <= 11) { numeros = '55' + numeros; }
+    return el('a', { classe: 'telefone', href: 'tel:+' + numeros }, [
+      el('span', { classe: 'sr' }, 'Ligar para '), telefone
+    ]);
   }
 
-  /* Texto extra de um horário: semanas do mês e observação. */
-  function textoExtra(h) {
-    return [textoSemanas(h), h.obs].filter(Boolean).join('; ');
-  }
-
-  /* Botão "Como chegar?" (vai no fim da linha) + painel (vai logo abaixo).
-     Devolve { botao, painel } ou null se a igreja não tiver coordenadas. */
+  /* Botão "Como chegar?" + painel (vai logo abaixo).
+     Devolve { botao, painel } ou null se a igreja não tiver coordenadas.
+     mostrarEndereco = false quando o endereço já aparece na tela. */
   function comoChegar(igreja, mostrarEndereco) {
     if (!window.ComoChegar) { return null; }
     return window.ComoChegar.criar(igreja, {
@@ -215,50 +320,8 @@
     });
   }
 
-  /* Uma linha da lista: "Nome da igreja (Bairro) (obs)  Como chegar? ▼" */
-  function linhaIgreja(igreja, h) {
-    var li = el('li', { classe: 'linha-igreja' }, [linkIgreja(igreja), ' ', elBairro(igreja)]);
-    var extra = textoExtra(h);
-    if (extra) { li.appendChild(el('span', { classe: 'obs' }, ' (' + extra + ')')); }
-    var cc = comoChegar(igreja);
-    if (cc) {
-      li.appendChild(document.createTextNode(' '));
-      li.appendChild(cc.botao);
-      li.appendChild(cc.painel);
-    }
-    return li;
-  }
-
-  /* Agrupa os itens pelo horário: cada horário (h3, em negrito) com a lista
-     de igrejas embaixo.
-     opcoes.nivel: nível do título do horário (padrão 3; 4 no "HOJE" do Início). */
-  function gruposPorHorario(itens, opcoes) {
-    var nivel = (opcoes && opcoes.nivel) || 3;
-    var frag = document.createDocumentFragment();
-    var grupos = [];
-    var porChave = {};
-    itens.forEach(function (i) {
-      var chave = i.horario.hora + '-' + (i.horario.ate || '');
-      if (!porChave[chave]) {
-        porChave[chave] = { horario: i.horario, itens: [] };
-        grupos.push(porChave[chave]);
-      }
-      porChave[chave].itens.push(i);
-    });
-    grupos.forEach(function (g) {
-      var titulo = el('h' + nivel, { classe: 'hora' }, elIntervalo(g.horario));
-      frag.appendChild(el('div', { classe: 'grupo-hora' }, [
-        titulo,
-        el('ul', { classe: 'igrejas-hora' }, g.itens.map(function (i) {
-          return linhaIgreja(i.igreja, i.horario);
-        }))
-      ]));
-    });
-    return frag;
-  }
-
-  /* Lista de horários de uma igreja, agrupada por dia:
-     "Segunda-feira: 07h, 19h" ... Devolve null se não houver horários. */
+  /* Lista de horários de uma igreja, um dia por linha (página da igreja):
+     "Segunda-feira: 7h, 19h" ... Devolve null se não houver horários. */
   function listaPorDia(horarios) {
     if (!horarios.length) { return null; }
     var ul = el('ul', { classe: 'lista-dias' });
@@ -269,7 +332,7 @@
       doDiaAtual.forEach(function (h, i) {
         if (i > 0) { li.appendChild(document.createTextNode(', ')); }
         li.appendChild(elIntervalo(h));
-        var extra = textoExtra(h);
+        var extra = [textoSemanas(h), h.obs].filter(Boolean).join('; ');
         if (extra) { li.appendChild(el('span', { classe: 'obs' }, ' (' + extra + ')')); }
       });
       ul.appendChild(li);
@@ -277,60 +340,46 @@
     return ul;
   }
 
-  /* Bloco de uma igreja (para "Por igreja" e Adoração): nome, bairro,
-     horários por dia e "Como chegar?". */
-  function blocoIgreja(igreja, tipo, nivelTitulo, textoVazio) {
-    var bloco = el('div', { classe: 'bloco-igreja' }, [
-      el('h' + nivelTitulo, { classe: 'nome-igreja' }, [linkIgreja(igreja), ' ', elBairro(igreja)]),
-      listaPorDia(igreja[tipo]) || el('p', {}, textoVazio)
+  /* Bloco de uma igreja nas páginas Missas, Confissões e Adoração (faixa de
+     largura total, fundo bege alternado):
+       Nome da igreja
+       Endereço: Rua ..., nº - Bairro, Itabira - MG, CEP   Como chegar? ▼
+       Telefone: (31) ...
+       Missas:
+       Terça a sexta-feira - 7h
+     tipo: "missas", "confissoes" ou "adoracoes"; rotulo: "Missas:" etc. */
+  function blocoIgreja(igreja, tipo, rotulo) {
+    var dentro = el('div', { classe: 'bloco-dentro' }, [
+      el('h2', { classe: 'nome-igreja' }, linkIgreja(igreja))
     ]);
-    var cc = comoChegar(igreja);
+
+    var endereco = el('p', { classe: 'linha-endereco' }, [
+      el('span', { classe: 'rotulo-endereco' }, 'Endereço'), ': ', textoEndereco(igreja)
+    ]);
+    // O endereço já está na linha: o painel mostra só o mapa e o botão.
+    var cc = comoChegar(igreja, false);
     if (cc) {
-      bloco.appendChild(el('p', { classe: 'linha-como-chegar' }, cc.botao));
-      bloco.appendChild(cc.painel);
+      endereco.appendChild(document.createTextNode(' '));
+      endereco.appendChild(cc.botao);
     }
-    return bloco;
+    dentro.appendChild(endereco);
+    if (cc) { dentro.appendChild(cc.painel); }
+
+    var tel = linkTelefone(igreja.telefone);
+    if (tel) { dentro.appendChild(el('p', { classe: 'linha-telefone' }, ['Telefone: ', tel])); }
+
+    dentro.appendChild(el('p', { classe: 'tipo-horarios' }, rotulo));
+    dentro.appendChild(el('ul', { classe: 'linhas-horario' },
+      linhasDeHorarios(igreja[tipo]).map(elLinha)));
+
+    return el('div', { classe: 'bloco-igreja' }, dentro);
   }
 
-  /* Título de seção no estilo solene: "SEGUNDA-FEIRA" com traço curto embaixo. */
+  /* Título de seção no estilo solene: "MISSAS" com traço curto embaixo. */
   function tituloSecao(texto, nivel, id) {
     var atributos = { classe: 'titulo-secao', tabindex: '-1' };
     if (id) { atributos.id = id; }
     return el('h' + (nivel || 2), atributos, texto);
-  }
-
-  /* Botões da faixa de destaque: Segunda-feira ... Domingo + "Lista completa".
-     Liga para pagina + "#dia".
-     opcoes.hoje: índice do dia de hoje (0 = domingo), marcado com sublinhado.
-     opcoes.atual: visão aberta agora ("segunda", "lista-completa"...).
-     opcoes.porIgreja: acrescenta o link discreto "Por igreja" embaixo. */
-  function botoesDias(caixa, pagina, opcoes) {
-    opcoes = opcoes || {};
-    var alvos = ORDEM.map(function (dia) {
-      return { id: dia, texto: maiuscula(NOME_DIA[dia]), hoje: DIAS[opcoes.hoje] === dia };
-    });
-    alvos.push({ id: 'lista-completa', texto: 'Lista completa' });
-
-    caixa.textContent = '';
-    var ul = el('ul', { classe: 'botoes-dias' });
-    alvos.forEach(function (a) {
-      var atributos = { classe: 'botao-dia' + (a.hoje ? ' hoje' : ''), href: pagina + '#' + a.id };
-      if (opcoes.atual === a.id) { atributos['aria-current'] = 'true'; }
-      ul.appendChild(el('li', {}, el('a', atributos, [
-        el('span', { classe: 'botao-texto' }, a.texto),
-        a.hoje ? el('span', { classe: 'sr' }, ' (hoje)') : null,
-        el('span', { classe: 'seta-dir', 'aria-hidden': 'true' }, '›')
-      ])));
-    });
-    caixa.appendChild(ul);
-
-    if (opcoes.porIgreja) {
-      var link = el('a', { classe: 'link-por-igreja', href: pagina + '#por-igreja' }, [
-        'Por igreja', el('span', { 'aria-hidden': 'true' }, ' ›')
-      ]);
-      if (opcoes.atual === 'por-igreja') { link.setAttribute('aria-current', 'true'); }
-      caixa.appendChild(el('p', { classe: 'por-igreja' }, link));
-    }
   }
 
   /* Mostra uma mensagem de erro amigável no lugar indicado. */
@@ -344,27 +393,19 @@
   }
 
   window.Horarios = {
-    DIAS: DIAS,
-    ORDEM: ORDEM,
-    NOME_DIA: NOME_DIA,
     carregar: carregar,
-    selecionar: selecionar,
-    doDia: doDia,
-    aconteceEm: aconteceEm,
-    minutos: minutos,
-    textoHora: textoHora,
-    textoSemanas: textoSemanas,
-    semanaDoMes: semanaDoMes,
     maiuscula: maiuscula,
     el: el,
     textoEndereco: textoEndereco,
+    linkTelefone: linkTelefone,
     comoChegar: comoChegar,
-    gruposPorHorario: gruposPorHorario,
     listaPorDia: listaPorDia,
     blocoIgreja: blocoIgreja,
     tituloSecao: tituloSecao,
-    botoesDias: botoesDias,
     mostrarErro: mostrarErro,
-    limparDados: limparDados // exposto para testes
+    // expostos para testes
+    limparDados: limparDados,
+    textoDias: textoDias,
+    linhasDeHorarios: linhasDeHorarios
   };
 })();

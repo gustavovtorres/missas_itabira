@@ -1,7 +1,7 @@
 /*
  * layout.js – partes iguais em todas as páginas:
  * link "Pular para o conteúdo", cabeçalho com logo e menu, linha
- * "Atualizado em", aviso de relógio errado e rodapé.
+ * "Atualizado em" e rodapé.
  *
  * Para mudar o menu de TODAS as páginas, altere só a lista MENU abaixo.
  *
@@ -9,7 +9,9 @@
  *   <body data-pagina="missas">   (o id da aba atual, igual ao da lista MENU)
  *   <header id="cabecalho"></header>
  *   <p id="atualizado" hidden></p>
- *       – nas páginas com faixa de destaque: dentro da faixa, no fim dela;
+ *       – Missas, Confissões e Adoração: logo abaixo da faixa, com
+ *         data-texto="Site atualizado em";
+ *       – Sugestões: dentro da faixa, no fim dela;
  *       – nas outras: logo abaixo do título.
  *   <footer id="rodape"></footer>
  */
@@ -68,32 +70,15 @@
       .then(function (json) {
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(json && json.data);
         if (!m) { return; }
-        linha.innerHTML = 'Atualizado em <time datetime="' + m[0] + '">' +
-          m[3] + '/' + m[2] + '/' + m[1] + '</time>';
+        // Texto antes da data: data-texto="Site atualizado em" (Missas,
+        // Confissões, Adoração) ou o padrão "Atualizado em".
+        var texto = linha.getAttribute('data-texto') || 'Atualizado em';
+        linha.textContent = texto + ' ';
+        linha.insertAdjacentHTML('beforeend', '<time datetime="' + m[0] + '">' +
+          m[3] + '/' + m[2] + '/' + m[1] + '</time>');
         linha.hidden = false;
       })
       .catch(function () { /* sem arquivo: não mostra a linha */ });
-  }
-
-  /* ---------- Aviso de relógio do celular errado ---------- */
-  /* Aparece no começo do conteúdo, logo depois da faixa (ou do título). */
-
-  function avisarRelogio() {
-    if (!window.DataReal) { return; }
-    window.DataReal.obter().then(function (hoje) {
-      if (!hoje.relogioErrado) { return; }
-      var aviso = document.createElement('p');
-      aviso.className = 'aviso-relogio';
-      aviso.textContent = 'A data do seu celular parece estar errada. ' +
-        'Os horários deste site usam a data certa.';
-      var lugar = document.querySelector('.faixa') || document.getElementById('atualizado');
-      if (lugar && lugar.classList.contains('faixa')) {
-        var conteudo = lugar.parentNode.querySelector('.conteudo');
-        if (conteudo) { conteudo.insertBefore(aviso, conteudo.firstChild); }
-      } else if (lugar) {
-        lugar.parentNode.insertBefore(aviso, lugar.nextSibling);
-      }
-    });
   }
 
   /* ---------- Rodapé ---------- */
@@ -113,7 +98,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     montarCabecalho();
     mostrarAtualizado();
-    avisarRelogio();
     montarRodape();
   });
 })();

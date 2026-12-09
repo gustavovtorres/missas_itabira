@@ -10,11 +10,7 @@
   <link rel="preload" href="fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/layout.js" defer></script>
-  <script src="js/data-real.js" defer></script>
   <script src="js/carrossel.js" defer></script>
-  <script src="js/como-chegar.js" defer></script>
-  <script src="js/horarios.js" defer></script>
-  <script src="js/pagina-inicio.js" defer></script>
 </head>
 <body data-pagina="inicio">
   <header id="cabecalho"></header>
@@ -44,24 +40,7 @@
       <p id="atualizado" class="atualizado-linha" hidden></p>
     </section>
 
-    <!-- 3. Hoje: missas e confissões (lado a lado no computador) -->
-    <section class="conteudo secao-hoje" aria-labelledby="titulo-hoje">
-      <h2 id="titulo-hoje" class="titulo-secao">Hoje</h2>
-      <p id="hoje" class="hoje-data"></p>
-      <noscript><p class="mensagem-erro">Para ver os horários, ative o JavaScript do navegador.</p></noscript>
-      <div class="hoje-colunas">
-        <section class="hoje-coluna" aria-labelledby="titulo-hoje-missas">
-          <h3 id="titulo-hoje-missas" class="subtitulo">Missas</h3>
-          <div id="missas-hoje" aria-busy="true"><p>Carregando os horários…</p></div>
-        </section>
-        <section class="hoje-coluna" aria-labelledby="titulo-hoje-confissoes">
-          <h3 id="titulo-hoje-confissoes" class="subtitulo">Confissões</h3>
-          <div id="confissoes-hoje" aria-busy="true"><p>Carregando os horários…</p></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- 4. Três cartões (fotos em img/cartoes/ e img/cartao-confissoes.webp, créditos em img/CREDITOS.md) -->
+    <!-- 3. Três cartões (fotos em img/cartoes/ e img/cartao-confissoes.webp, créditos em img/CREDITOS.md) -->
     <div class="cartoes">
       <article class="cartao">
         <img src="img/cartoes/adoracao.webp" alt="" loading="lazy" width="800" height="267">
@@ -74,8 +53,8 @@
       <article class="cartao">
         <img src="img/cartoes/missas.webp" alt="" loading="lazy" width="800" height="267">
         <div class="cartao-corpo">
-          <h2 class="cartao-titulo">Missas por dias de semana</h2>
-          <p>Veja os horários de missa por dias de semana em Itabira.</p>
+          <h2 class="cartao-titulo">Horários de missas</h2>
+          <p>Veja os locais e horários de missa em Itabira.</p>
           <p class="cartao-links"><a class="cartao-link" href="missas.html">Saiba mais<span class="sr"> sobre as missas</span> <span aria-hidden="true">»</span></a></p>
         </div>
       </article>
@@ -84,15 +63,12 @@
         <div class="cartao-corpo">
           <h2 class="cartao-titulo">Informações sobre confissões</h2>
           <p>Veja os dias, horários e locais que reunimos que atendem confissão.</p>
-          <p class="cartao-links">
-            <a class="cartao-link" href="confissoes.html">Por dia<span class="sr"> (confissões)</span> <span aria-hidden="true">»</span></a>
-            <a class="cartao-link" href="confissoes.html#por-igreja">Por paróquia<span class="sr"> (confissões)</span> <span aria-hidden="true">»</span></a>
-          </p>
+          <p class="cartao-links"><a class="cartao-link" href="confissoes.html">Saiba mais<span class="sr"> sobre confissões</span> <span aria-hidden="true">»</span></a></p>
         </div>
       </article>
     </div>
 
-    <!-- 5. Dois cartões lado a lado (metade da largura cada) -->
+    <!-- 4. Dois cartões lado a lado (metade da largura cada) -->
     <div class="cartoes-largos">
       <article class="cartao">
         <img src="img/cartoes/exame.webp" alt="" loading="lazy" width="800" height="267">
@@ -112,7 +88,7 @@
       </article>
     </div>
 
-    <!-- 6. Faixa "Ajude a melhorar" (foto em img/faixa-ajude.webp) -->
+    <!-- 5. Faixa "Ajude a melhorar" (foto em img/faixa-ajude.webp) -->
     <section class="faixa-ajude" aria-labelledby="titulo-ajude">
       <div class="faixa-ajude-dentro">
         <h2 id="titulo-ajude" class="titulo-ajude">Ajude a melhorar nosso site.</h2>

@@ -234,81 +234,42 @@ h3, .subtitulo {
   text-transform: uppercase;
   letter-spacing: 0.16em;
 }
-.faixa-hoje {
-  margin: 0 0 0.75rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  min-height: 1.5em;
-}
 .faixa-frase {
   max-width: 40rem;
   margin: 0 auto 2rem;
   font-size: 0.9rem;
 }
-
-/* Botões dos dias: 2 por linha no celular, 4 por linha no computador */
-.botoes-dias {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  max-width: 58rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-@media (min-width: 40em) {
-  .botoes-dias { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 1.5rem; }
-}
-/* Com zoom muito grande, um botão por linha */
-@media (max-width: 15em) {
-  .botoes-dias { grid-template-columns: 1fr; }
-}
-.botao-dia {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  height: 100%;
-  min-height: 48px;
-  padding: 0.4rem 0.25rem;
-  background: var(--azul);
-  color: #fff;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  line-height: 1.25;
-}
-@media (min-width: 40em) {
-  .botao-dia { letter-spacing: 0.1em; }
-}
-.botao-dia:hover { background: var(--azul-hover); }
-/* Dia de hoje: só um sublinhado no nome, sem mudar o tamanho do botão */
-.botao-dia.hoje .botao-texto {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-}
-/* Dia aberto agora (páginas Missas e Confissões) */
-.botao-dia[aria-current="true"] {
-  background: #fff;
-  color: var(--azul);
-}
 .seta-dir { font-size: 1.35em; line-height: 1; }
 
-.por-igreja { margin: 1.25rem 0 0; }
-.link-por-igreja {
-  display: inline-flex;
+/* Faixa das páginas Missas, Confissões e Adoração: baixa (~300px no
+   computador), título menor e duas linhas de texto pequeno. */
+.faixa-horarios {
+  display: flex;
   align-items: center;
-  gap: 0.3rem;
-  min-height: 48px;
-  padding: 0 0.5rem;
-  color: #fff;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
+  min-height: 10rem;
 }
-.link-por-igreja[aria-current="true"] { font-weight: 700; text-decoration-thickness: 2px; }
+@media (min-width: 48em) {
+  .faixa-horarios { min-height: 15rem; } /* ~300px */
+}
+.faixa-horarios .faixa-dentro { width: 100%; padding: 1.5rem 1rem; }
+.faixa-horarios .faixa-titulo {
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;   /* ~60% do título das outras faixas */
+  letter-spacing: 0.2em;
+}
+.faixa-horarios .faixa-frase { margin: 0 auto; font-size: 0.8rem; }
 
-/* Faixa fina e semitransparente na parte de baixo, como no modelo */
+/* Faixa fina cinza logo abaixo da faixa de foto: "Site atualizado em ..." */
+.faixa-site-atualizado {
+  margin: 0;
+  padding: 0.35rem 1rem;
+  background: #e6e6e6;          /* vermelho-escuro sobre este cinza: 9:1 */
+  color: var(--vermelho);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Faixa fina e semitransparente na parte de baixo (página Sugestões) */
 .faixa-atualizado {
   margin: 0;
   padding: 0.8rem 1rem;
@@ -355,26 +316,7 @@ h3, .subtitulo {
   background: var(--linha-forte);
 }
 .conteudo > .titulo-secao:first-child,
-#visao > :first-child .titulo-secao,
-#visao > .titulo-secao:first-child,
 section:first-child > .titulo-secao:first-child { margin-top: 0; }
-.marca-hoje {
-  font-family: var(--sem-serifa);
-  font-size: 0.7rem;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: var(--cinza);
-}
-
-.aviso-relogio {
-  margin: 0 0 2rem;
-  padding: 0.25rem 0 0.25rem 0.75rem;
-  font-size: 0.85rem;
-  border-left: 3px solid var(--vermelho);
-}
-.aviso-relogio::before { content: "⚠ "; }
 
 .mensagem-erro {
   padding: 0.5rem 0 0.5rem 1rem;
@@ -382,29 +324,55 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 }
 .mensagem-erro p { margin: 0.25rem 0; }
 
-/* ---------- Listas por horário (estilo do segundo print) ---------- */
-.grupo-hora { margin: 0 0 0.75rem; }
-.hora {
-  margin: 0;
-  font-family: var(--sem-serifa);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--texto);
+/* ---------- Lista de igrejas (Missas, Confissões, Adoração) ----------
+   Cada igreja é um bloco de largura total, com fundo bege alternado (um tom
+   mais escuro e um mais claro), e o conteúdo numa coluna centralizada.
+   Contraste: azul-escuro sobre os dois beges ≥ 10:1; texto ≥ 12:1. */
+.bloco-igreja { background: #f6f1e7; }              /* bege mais claro */
+.bloco-igreja:nth-child(odd) { background: #ebe2d0; } /* bege mais escuro */
+.bloco-dentro {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 1.1rem;
+  font-size: 0.9rem;
 }
-.igrejas-hora { list-style: none; margin: 0; padding: 0; }
-.linha-igreja { margin: 0; }
-.linha-igreja + .linha-igreja { margin-top: 0.4rem; }
-/* Nas listas, o "Como chegar?" não aumenta a altura da linha: a parte visível
-   é baixa, mas a área de toque continua com 48px de altura (camada invisível
-   ::before), como pede o CLAUDE.md. */
-.linha-igreja > .como-chegar {
+.bloco-dentro p { margin: 0; }
+.nome-igreja {
+  margin: 0 0 0.3rem;
+  font-family: var(--serifa);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.nome-igreja a { text-decoration: none; }
+.nome-igreja a:hover { text-decoration: underline; }
+.rotulo-endereco { text-decoration: underline; text-underline-offset: 0.18em; }
+.tipo-horarios { margin-top: 0.5rem !important; font-weight: 700; color: var(--azul); }
+.linhas-horario {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+  color: var(--azul);
+}
+.linhas-horario li { margin: 0.1rem 0; }
+.linhas-horario .obs { font-weight: 400; color: var(--texto); }
+.obs { font-style: italic; }
+
+/* O "Como chegar?" (no fim da linha do endereço) e o telefone não aumentam a
+   altura da linha: a parte visível é baixa, mas a área de toque continua com
+   48px de altura (camada invisível ::before), como pede o CLAUDE.md. */
+.linha-endereco > .como-chegar,
+.linha-telefone > .telefone {
   position: relative;
+  display: inline;
   min-height: 0;
   padding-top: 0;
   padding-bottom: 0;
   vertical-align: baseline;
 }
-.linha-igreja > .como-chegar::before {
+.linha-endereco > .como-chegar::before,
+.linha-telefone > .telefone::before {
   content: "";
   position: absolute;
   left: 0;
@@ -413,21 +381,8 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   height: 48px;
   transform: translateY(-50%);
 }
-.bairro, .obs { font-style: italic; }
+.bloco-dentro .como-chegar-painel { margin: 0.4rem 0 0.75rem; }
 
-/* Blocos por igreja ("Por igreja", Adoração) */
-.bloco-igreja {
-  padding: 1.25rem 0 0.5rem;
-  border-top: 1px solid var(--linha);
-}
-.bloco-igreja:last-child { border-bottom: 1px solid var(--linha); }
-.nome-igreja {
-  margin: 0 0 0.4rem;
-  font-family: var(--serifa);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-.nome-igreja .bairro { font-weight: 400; color: var(--texto); }
 .lista-dias { list-style: none; margin: 0 0 0.25rem; padding: 0; }
 .lista-dias li { margin: 0.2rem 0; }
 .linha-como-chegar { margin: 0; }
@@ -591,29 +546,11 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .notas { margin: 0.75rem 0 0; font-size: 0.7rem; font-style: italic; text-align: left; }
 .bem-vindo .atualizado-linha { margin: 0.5rem 0 0; text-align: left; font-size: 0.7rem; }
 
-/* 3. Hoje: Missas e Confissões lado a lado no computador */
-.secao-hoje { max-width: 64rem; padding-top: 1.25rem; padding-bottom: 0.75rem; }
-.secao-hoje > .titulo-secao { margin: 0 0 0.75rem; }
-.hoje-data { margin: -0.25rem 0 0.5rem; font-size: 0.85rem; color: var(--cinza); }
-.hoje-colunas { display: grid; gap: 0 3rem; }
-@media (min-width: 48em) {
-  .hoje-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.hoje-coluna > .subtitulo { margin: 0.75rem 0 0.4rem; }
-.hoje-vazio { margin: 0; }
-.link-pagina {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 48px;
-  font-size: 0.85rem;
-}
-
-/* 4 e 5. Cartões compactos com foto e fundo bege */
+/* 3 e 4. Cartões compactos com foto e fundo bege */
 .cartoes, .cartoes-largos {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 0.5rem 1rem 0;
+  padding: 1.25rem 1rem 0;
   display: grid;
   gap: 0.75rem;
 }
@@ -671,7 +608,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   text-transform: uppercase;
 }
 
-/* 6. Faixa "Ajude a melhorar nosso site" */
+/* 5. Faixa "Ajude a melhorar nosso site" */
 .faixa-ajude {
   color: #fff;
   text-align: center;
@@ -868,9 +805,10 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 @media print {
   html { font-size: 12pt; }
   body { background: #fff; }
-  .pular, .cabecalho, .rodape, .hero, .cartoes, .cartoes-largos, .faixa-ajude, .botoes-dias, .por-igreja, .como-chegar,
+  .pular, .cabecalho, .rodape, .hero, .cartoes, .cartoes-largos, .faixa-ajude, .faixa-site-atualizado, .como-chegar,
   .como-chegar-painel, .botao, button, .acoes-exame { display: none !important; }
-  .faixa { background: none; color: #000; text-align: left; }
+  .faixa { background: none; color: #000; text-align: left; min-height: 0; }
+  .bloco-igreja { background: none !important; }
   .faixa-titulo { color: #000; }
   .retrateis { display: none !important; }
   .conteudo { max-width: none; padding: 0; }

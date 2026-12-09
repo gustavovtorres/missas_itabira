@@ -1,92 +1,48 @@
 /*
- * pagina-horarios.js – páginas Missas e Confissões (mesma estrutura).
- * O tipo vem de <body data-tipo="missas"> ou <body data-tipo="confissoes">.
+ * pagina-horarios.js – páginas Missas, Confissões e Adoração (mesma estrutura).
+ * O tipo vem de <body data-tipo="missas">, "confissoes" ou "adoracoes".
  *
- * Os botões da faixa levam a "#segunda", "#lista-completa", "#por-igreja" etc.
- * Tudo aparece nesta mesma página; o botão "Voltar" do celular também funciona.
- * Sem nada depois do "#", mostra o dia de hoje.
+ * A página mostra só a lista de igrejas, em ordem alfabética, cada uma num
+ * bloco com endereço, "Como chegar?", telefone e as linhas de horários
+ * ("Terça a sexta-feira - 7h"). Igrejas sem horários deste tipo não aparecem.
  */
 (function () {
   'use strict';
   var H = window.Horarios;
   var el = H.el;
 
-  var tipo = document.body.getAttribute('data-tipo') === 'confissoes' ? 'confissoes' : 'missas';
-  var pagina = tipo + '.html';
   var TEXTOS = {
-    missas: {
-      vazioDia: 'Não há missas cadastradas neste dia.',
-      vazioIgreja: 'Nenhuma missa cadastrada.'
-    },
-    confissoes: {
-      vazioDia: 'Não há confissões cadastradas neste dia.',
-      vazioIgreja: 'Nenhum horário de confissão cadastrado.'
-    }
-  }[tipo];
+    missas: { rotulo: 'Missas:', vazio: 'Ainda não há horários de missa cadastrados.' },
+    confissoes: { rotulo: 'Confissões:', vazio: 'Ainda não há horários de confissão cadastrados.' },
+    adoracoes: { rotulo: 'Adoração:', vazio: 'Ainda não há horários de adoração cadastrados.' }
+  };
+  var tipo = document.body.getAttribute('data-tipo');
+  if (!TEXTOS[tipo]) { tipo = 'missas'; }
 
-  var caixaBotoes = document.getElementById('botoes-dias');
-  var caixaVisao = document.getElementById('visao');
-  var dados = null;
-  var hoje = null;
+  var caixa = document.getElementById('lista-igrejas');
 
-  function visaoAtual() {
-    var alvo = decodeURIComponent(location.hash.slice(1));
-    if (H.DIAS.indexOf(alvo) !== -1 || alvo === 'lista-completa' || alvo === 'por-igreja') {
-      return alvo;
-    }
-    return hoje ? H.DIAS[hoje.diaSemana] : 'segunda';
+  /* Mensagem dentro da coluna central (carregando, vazio, erro). */
+  function mensagem() {
+    caixa.textContent = '';
+    caixa.removeAttribute('aria-busy');
+    var coluna = el('div', { classe: 'conteudo' });
+    caixa.appendChild(coluna);
+    return coluna;
   }
 
-  /* Título "SEGUNDA-FEIRA" (+ "hoje" pequeno) e os horários do dia. */
-  function secaoDoDia(dia) {
-    var titulo = H.tituloSecao(H.maiuscula(H.NOME_DIA[dia]), 2);
-    if (hoje && H.DIAS[hoje.diaSemana] === dia) {
-      titulo.appendChild(el('span', { classe: 'marca-hoje' }, ' (hoje)'));
+  H.carregar().then(function (dados) {
+    var igrejas = dados.igrejas.filter(function (igreja) { return igreja[tipo].length; });
+    if (!igrejas.length) {
+      mensagem().appendChild(el('p', {}, TEXTOS[tipo].vazio));
+      return;
     }
-    var itens = H.doDia(dados, tipo, dia);
-    var secao = el('section', { classe: 'secao-dia' }, titulo);
-    secao.appendChild(itens.length ? H.gruposPorHorario(itens) : el('p', {}, TEXTOS.vazioDia));
-    return secao;
-  }
-
-  function desenhar(moverFoco) {
-    var visao = visaoAtual();
-    H.botoesDias(caixaBotoes, pagina, {
-      porIgreja: true, atual: visao, hoje: hoje ? hoje.diaSemana : undefined
+    caixa.textContent = '';
+    caixa.removeAttribute('aria-busy');
+    igrejas.forEach(function (igreja) {
+      caixa.appendChild(H.blocoIgreja(igreja, tipo, TEXTOS[tipo].rotulo));
     });
-
-    caixaVisao.textContent = '';
-    caixaVisao.removeAttribute('aria-busy');
-
-    if (visao === 'lista-completa') {
-      H.ORDEM.forEach(function (dia) { caixaVisao.appendChild(secaoDoDia(dia)); });
-    } else if (visao === 'por-igreja') {
-      caixaVisao.appendChild(H.tituloSecao('Por igreja', 2));
-      dados.igrejas.forEach(function (igreja) {
-        caixaVisao.appendChild(H.blocoIgreja(igreja, tipo, 3, TEXTOS.vazioIgreja));
-      });
-    } else {
-      caixaVisao.appendChild(secaoDoDia(visao));
-    }
-
-    if (moverFoco) {
-      // Leva a pessoa (e o leitor de tela) direto para os horários escolhidos.
-      var primeiro = caixaVisao.querySelector('h2');
-      primeiro.focus({ preventScroll: true });
-      primeiro.scrollIntoView({ block: 'start' });
-    }
-  }
-
-  // Botões aparecem logo, mesmo antes de os dados chegarem.
-  H.botoesDias(caixaBotoes, pagina, { porIgreja: true });
-
-  Promise.all([H.carregar(), window.DataReal.obter()]).then(function (r) {
-    dados = r[0];
-    hoje = r[1];
-    desenhar(location.hash.length > 1);
-    window.addEventListener('hashchange', function () { desenhar(true); });
   }).catch(function (erro) {
     console.error(erro);
-    H.mostrarErro(caixaVisao);
+    H.mostrarErro(mensagem());
   });
 })();
