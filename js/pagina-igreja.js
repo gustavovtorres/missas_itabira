@@ -1,6 +1,6 @@
 /*
  * pagina-igreja.js – página de uma igreja: igreja.html?id=<id da igreja>
- * Mostra endereço, telefone, "Como chegar?" e todos os horários.
+ * Mostra endereço (link para o mapa), telefone e todos os horários.
  */
 (function () {
   'use strict';
@@ -40,16 +40,11 @@
 
     var contato = el('section', { 'aria-labelledby': 'sec-endereco', classe: 'contato' }, [
       H.tituloSecao('Endereço', 2, 'sec-endereco'),
-      el('p', {}, H.textoEndereco(igreja))
+      // O texto do endereço é um link que abre o aplicativo de mapas.
+      el('p', {}, H.elEndereco(igreja))
     ]);
     var tel = H.linkTelefone(igreja.telefone);
     if (tel) { contato.appendChild(el('p', {}, ['Telefone: ', tel])); }
-    // Aqui o endereço já está na página: o painel mostra só o mapa e o botão.
-    var cc = H.comoChegar(igreja, false);
-    if (cc) {
-      contato.appendChild(el('p', { classe: 'linha-como-chegar' }, cc.botao));
-      contato.appendChild(cc.painel);
-    }
     caixa.appendChild(contato);
 
     caixa.appendChild(secao('missas', 'Missas', igreja.missas, 'Nenhuma missa cadastrada.'));

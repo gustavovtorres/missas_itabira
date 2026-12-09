@@ -142,7 +142,7 @@
         bairro: String(bruta.bairro || '').trim(),
         cep: String(bruta.cep || '').trim(),
         telefone: String(bruta.telefone || '').trim(),
-        latitude: bruta.latitude,
+        latitude: bruta.latitude,     // opcional (usado só pelo link do mapa)
         longitude: bruta.longitude
       };
       TIPOS.forEach(function (tipo) {
@@ -310,14 +310,11 @@
     ]);
   }
 
-  /* Botão "Como chegar?" + painel (vai logo abaixo).
-     Devolve { botao, painel } ou null se a igreja não tiver coordenadas.
-     mostrarEndereco = false quando o endereço já aparece na tela. */
-  function comoChegar(igreja, mostrarEndereco) {
-    if (!window.ComoChegar) { return null; }
-    return window.ComoChegar.criar(igreja, {
-      endereco: mostrarEndereco === false ? '' : textoEndereco(igreja)
-    });
+  /* Texto do endereço como link para o aplicativo de mapas (js/link-mapa.js).
+     Sem o link-mapa.js, fica só o texto. */
+  function elEndereco(igreja) {
+    var texto = textoEndereco(igreja);
+    return window.LinkMapa ? window.LinkMapa.criar(igreja, texto) : document.createTextNode(texto);
   }
 
   /* Lista de horários de uma igreja, um dia por linha (página da igreja):
@@ -343,7 +340,7 @@
   /* Bloco de uma igreja nas páginas Missas, Confissões e Adoração (faixa de
      largura total, fundo bege alternado):
        Nome da igreja
-       Endereço: Rua ..., nº - Bairro, Itabira - MG, CEP   Como chegar? ▼
+       Endereço: Rua ..., nº - Bairro, Itabira - MG, CEP   (link para o mapa)
        Telefone: (31) ...
        Missas:
        Terça a sexta-feira - 7h
@@ -353,17 +350,9 @@
       el('h2', { classe: 'nome-igreja' }, linkIgreja(igreja))
     ]);
 
-    var endereco = el('p', { classe: 'linha-endereco' }, [
-      el('span', { classe: 'rotulo-endereco' }, 'Endereço'), ': ', textoEndereco(igreja)
-    ]);
-    // O endereço já está na linha: o painel mostra só o mapa e o botão.
-    var cc = comoChegar(igreja, false);
-    if (cc) {
-      endereco.appendChild(document.createTextNode(' '));
-      endereco.appendChild(cc.botao);
-    }
-    dentro.appendChild(endereco);
-    if (cc) { dentro.appendChild(cc.painel); }
+    dentro.appendChild(el('p', { classe: 'linha-endereco' }, [
+      el('span', { classe: 'rotulo-endereco' }, 'Endereço'), ': ', elEndereco(igreja)
+    ]));
 
     var tel = linkTelefone(igreja.telefone);
     if (tel) { dentro.appendChild(el('p', { classe: 'linha-telefone' }, ['Telefone: ', tel])); }
@@ -398,7 +387,7 @@
     el: el,
     textoEndereco: textoEndereco,
     linkTelefone: linkTelefone,
-    comoChegar: comoChegar,
+    elEndereco: elEndereco,
     listaPorDia: listaPorDia,
     blocoIgreja: blocoIgreja,
     tituloSecao: tituloSecao,

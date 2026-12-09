@@ -1,6 +1,31 @@
 {
-  "_aviso": "EXEMPLO: as 3 igrejas abaixo são FICTÍCIAS, só para testar o site. Troque pelas igrejas e horários reais antes de divulgar.",
+  "_aviso": "A Catedral é real. As 3 igrejas marcadas com (FICTÍCIA)/(FICTÍCIO) são EXEMPLOS, só para testar o site: apague-as antes de divulgar. latitude e longitude são opcionais.",
   "igrejas": [
+    {
+      "id": "catedral-nossa-senhora-do-rosario",
+      "nome": "Catedral Nossa Senhora do Rosário (Sé Catedral)",
+      "endereco": "Praça Monsenhor Felicíssimo, s/n",
+      "bairro": "Centro",
+      "cep": "35900-021",
+      "telefone": "(31) 3831-4327",
+      "missas": [
+        { "dia": "quarta", "hora": "07:00", "obs": "" },
+        { "dia": "quarta", "hora": "19:15", "obs": "" },
+        { "dia": "quinta", "hora": "07:00", "obs": "" },
+        { "dia": "sexta", "hora": "07:00", "obs": "" },
+        { "dia": "sabado", "hora": "07:00", "obs": "" },
+        { "dia": "sabado", "hora": "19:00", "obs": "" },
+        { "dia": "domingo", "hora": "08:00", "obs": "" },
+        { "dia": "domingo", "hora": "10:00", "obs": "" },
+        { "dia": "domingo", "hora": "19:00", "obs": "" }
+      ],
+      "confissoes": [
+        { "dia": "quinta", "hora": "14:00", "ate": "16:30", "obs": "" }
+      ],
+      "adoracoes": [
+        { "dia": "quarta", "hora": "18:15", "obs": "Adoração e Bênção do Santíssimo Sacramento" }
+      ]
+    },
     {
       "id": "exemplo-sao-exemplo",
       "nome": "Igreja de São Exemplo (FICTÍCIA)",

@@ -19,7 +19,9 @@ Inspirado no visual de missadiariabh.com.
   Ele é editado por não programadores pelo site do GitHub: estrutura simples,
   nomes de campos em português, sem aninhamento desnecessário.
 - Cada igreja tem: `id`, `nome`, `endereco`, `bairro`, `cep` (opcional),
-  `telefone`, `latitude`, `longitude`, `missas`, `confissoes` e `adoracoes`.
+  `telefone`, `missas`, `confissoes` e `adoracoes`. `latitude` e `longitude`
+  são **opcionais**: se preenchidas, o link do endereço usa as coordenadas
+  (mais preciso); sem elas, busca pelo nome e endereço.
 - Dados de exemplo (igrejas fictícias) devem ficar claramente marcados como exemplo.
 - Textos do Exame de Consciência ficam em `dados/exame.json`.
 
@@ -35,8 +37,6 @@ Inspirado no visual de missadiariabh.com.
       "bairro": "Centro",
       "cep": "35900-000",
       "telefone": "(31) 0000-0000",
-      "latitude": -19.6190,
-      "longitude": -43.2270,
       "missas": [
         { "dia": "domingo", "hora": "07:00", "obs": "" },
         { "dia": "domingo", "hora": "19:00", "obs": "" },
@@ -143,8 +143,9 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     centralizada (~42rem); espaçamento enxuto;
   - dentro do bloco: nome da igreja (Cormorant Garamond, letras espaçadas, sem
     maiúsculas forçadas, azul-escuro, link discreto para a página da igreja);
-    "<u>Endereço</u>: Rua …, nº - Bairro, Itabira - MG, CEP" + link pequeno
-    "Como chegar? ▼" (o painel não repete o endereço); "Telefone: (31) …" como
+    "<u>Endereço</u>: Rua …, nº - Bairro, Itabira - MG, CEP", com o texto do
+    endereço inteiro como link para o aplicativo de mapas (ver "Endereços e
+    mapas"); "Telefone: (31) …" como
     link `tel:` (só se houver telefone); título "Missas:" / "Confissões:" /
     "Adoração:" em Open Sans negrito azul; uma linha por grupo de horários,
     em Open Sans negrito azul, no formato "Dias - Horários", com a `obs` em
@@ -160,8 +161,8 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - horários no formato "7h", "17h30" (sem zero à esquerda), sempre em
     `<time datetime="07:00">7h</time>`;
   - igrejas sem horários daquele tipo **não** aparecem na página;
-  - o "Como chegar?" e o telefone são baixos na linha, mas a área de toque
-    continua com 48px (camada invisível).
+  - o link do endereço e o telefone não aumentam a altura da linha, mas a área
+    de toque continua com ~48px (preenchimento / camada invisível).
 - **Página Início** (como a do missadiariabh.com, adaptada), nesta ordem:
   1. Faixa grande de fotos (largura total; ~70% da altura da tela no computador e
      60% no celular) com fotos que passam sozinhas a cada 6 s, com esmaecimento
@@ -243,30 +244,27 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - `dados/atualizado.json` não é versionado (é gerado na publicação).
 - Se o arquivo não existir (ex.: testando no computador), a linha não aparece.
 
-## Endereços e mapas ("Como chegar?")
+## Endereços e mapas (link no endereço)
 
-- Componente isolado em `js/como-chegar.js`, reutilizado em todas as páginas.
-- Nas listas, "Como chegar? ▼" é um link pequeno (um `<button>` com cara de link)
-  no fim da linha do endereço de cada igreja, com área de toque mínima de 48px.
-- Ao tocar, abre logo abaixo um painel com:
-  0. o endereço completo, só quando ele ainda não aparece na tela (nas listas de
-     igrejas e na página da igreja ele já aparece, então o painel não o repete);
-  1. Mapa pequeno (~250px de altura, largura total), que pode ser movido e
-     aproximado ali mesmo.
-     - Google Maps Embed API, com chave restrita ao domínio do site. O lugar da
-       chave fica marcado no código com `COLE AQUI A CHAVE DO GOOGLE MAPS`.
-     - Sem chave: mapa embutido do OpenStreetMap com marcador.
-  2. **Um único** botão "Abrir no aplicativo de mapas", que se adapta ao aparelho:
-     - Android: `geo:LAT,LNG?q=LAT,LNG(Nome da igreja)` (abre a lista de apps de mapa);
-     - iPhone/iPad: `https://maps.apple.com/?q=Nome&ll=LAT,LNG`;
-     - computador: `https://www.google.com/maps/search/?api=1&query=LAT,LNG` em nova aba.
-- O iframe só é criado na primeira vez que o painel abre, com `loading="lazy"` e
-  `title="Mapa da <igreja>"`.
-- Seta ▼ fechado / ▲ aberto, com rotação suave, desligada com
-  `prefers-reduced-motion`. Texto do botão: "Como chegar?" ↔ "Fechar mapa".
-- Acessibilidade: `<button>` com `aria-expanded` e `aria-controls`; seta com
-  `aria-hidden="true"`; ao abrir, o foco continua no botão.
-- Deixar margem livre ao lado do mapa para rolar a página com o dedo.
+- Simples, como no missadiariabh.com: **sem** mapa embutido, **sem** botão
+  "Como chegar?" e sem chave do Google Maps.
+- Lógica isolada em `js/link-mapa.js` (pequeno), usada nas listas de igrejas e
+  na página da igreja.
+- O **texto do endereço inteiro** ("Rua …, nº - Bairro, Itabira - MG, CEP") é
+  um link com sublinhado discreto (área de toque grande). Ele abre a busca
+  "Nome da igreja, endereço, Itabira - MG" no aplicativo de mapas, conforme o
+  aparelho:
+  - Android: `geo:0,0?q=<busca>` (abre a lista de apps de mapa instalados:
+    Google Maps, Waze etc.);
+  - iPhone/iPad: `https://maps.apple.com/?q=<busca>`;
+  - computador: `https://www.google.com/maps/search/?api=1&query=<busca>` em
+    nova aba.
+  - Se a igreja tiver `latitude` e `longitude`, usa as coordenadas no lugar do
+    texto (Android `geo:LAT,LNG?q=LAT,LNG(Nome)`, iPhone `?q=Nome&ll=LAT,LNG`,
+    computador `query=LAT,LNG`).
+- `aria-label`: "Abrir o endereço da <igreja> no aplicativo de mapas: <endereço>"
+  (+ " (abre em outra aba)" no computador). O endereço visível vai junto no
+  nome do link para atender o critério 2.5.3 da WCAG (rótulo no nome).
 
 ## Acessibilidade (WCAG 2.2 AA no mínimo)
 
@@ -282,7 +280,7 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - Botões e links com área de toque mínima de 48x48px; foco sempre visível.
 - Contraste mínimo de **7:1** no texto.
 - Nunca usar só a cor para transmitir informação.
-- Botões com nomes completos (ex.: `aria-label="Como chegar à Igreja de São José"`).
+- Botões e links com nomes completos (ex.: `aria-label="Abrir o endereço da Igreja de São José no aplicativo de mapas: …"`).
 - Horários sempre em `<time datetime="07:00">7h</time>`.
 - Acordeões com `<details>/<summary>` ou com `aria-expanded`.
 - Toda imagem de conteúdo com `alt` descritivo; fotos de fundo puramente
@@ -359,6 +357,6 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - Caixas para marcar pecados no Exame de Consciência: só um `// TODO` no lugar.
 - Formulário Google de Sugestões: a preencher no bloco CONFIGURAÇÃO de
   `js/pagina-sugestoes.js`.
-- Chave do Google Maps e domínio próprio.
+- Domínio próprio.
 - Fotos reais das igrejas de Itabira: o responsável vai enviar; até lá, as
   fotos atuais continuam.

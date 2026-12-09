@@ -3,7 +3,7 @@
  * O tipo vem de <body data-tipo="missas">, "confissoes" ou "adoracoes".
  *
  * A página mostra só a lista de igrejas, em ordem alfabética, cada uma num
- * bloco com endereço, "Como chegar?", telefone e as linhas de horários
+ * bloco com endereço (link para o mapa), telefone e as linhas de horários
  * ("Terça a sexta-feira - 7h"). Igrejas sem horários deste tipo não aparecem.
  */
 (function () {

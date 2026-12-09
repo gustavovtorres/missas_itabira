@@ -359,19 +359,24 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .linhas-horario .obs { font-weight: 400; color: var(--texto); }
 .obs { font-style: italic; }
 
-/* O "Como chegar?" (no fim da linha do endereço) e o telefone não aumentam a
-   altura da linha: a parte visível é baixa, mas a área de toque continua com
-   48px de altura (camada invisível ::before), como pede o CLAUDE.md. */
-.linha-endereco > .como-chegar,
+/* Endereço: o texto inteiro é o link para o aplicativo de mapas
+   (js/link-mapa.js), com sublinhado discreto. O preenchimento em cima e
+   embaixo não muda a altura da linha, mas faz a área de toque ter ~48px. */
+.link-endereco {
+  padding: 0.6rem 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration-color: rgba(31, 48, 73, 0.6);
+}
+.link-endereco:hover { text-decoration-color: currentColor; }
+
+/* O telefone não aumenta a altura da linha: a parte visível é baixa, mas a
+   área de toque continua com 48px de altura (camada invisível ::before). */
 .linha-telefone > .telefone {
   position: relative;
   display: inline;
   min-height: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  vertical-align: baseline;
 }
-.linha-endereco > .como-chegar::before,
 .linha-telefone > .telefone::before {
   content: "";
   position: absolute;
@@ -381,11 +386,9 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   height: 48px;
   transform: translateY(-50%);
 }
-.bloco-dentro .como-chegar-painel { margin: 0.4rem 0 0.75rem; }
 
 .lista-dias { list-style: none; margin: 0 0 0.25rem; padding: 0; }
 .lista-dias li { margin: 0.2rem 0; }
-.linha-como-chegar { margin: 0; }
 
 .telefone {
   display: inline-flex;
@@ -393,49 +396,15 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   min-height: 48px;
 }
 
-/* ---------- Como chegar? ---------- */
-.como-chegar {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0 0.35rem;
-  vertical-align: middle;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--azul);
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  cursor: pointer;
-}
-.como-chegar:hover { text-decoration-thickness: 2px; }
+/* Seta ▼/▲ dos itens retráteis (Exame de Consciência) */
 .seta {
   display: inline-block;
   font-size: 0.75em;
   transition: transform 0.25s ease;
 }
-.como-chegar[aria-expanded="true"] .seta { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .seta { transition: none; }
 }
-
-.como-chegar-painel { margin: 0.25rem 0 1.25rem; }
-.endereco-completo { margin: 0 0 0.6rem; }
-.mapa {
-  display: block;
-  /* Margem livre à direita (3rem) para rolar a página com o dedo
-     sem arrastar o mapa. */
-  width: calc(100% - 3rem);
-  max-width: 36rem;
-  height: 250px;
-  border: 1px solid var(--linha-forte);
-}
-.como-chegar-app { margin: 0.75rem 0 0; }
-.nova-aba { font-weight: 400; }
 
 /* ---------- Botões (links com cara de botão) ---------- */
 .botao {
@@ -805,8 +774,8 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 @media print {
   html { font-size: 12pt; }
   body { background: #fff; }
-  .pular, .cabecalho, .rodape, .hero, .cartoes, .cartoes-largos, .faixa-ajude, .faixa-site-atualizado, .como-chegar,
-  .como-chegar-painel, .botao, button, .acoes-exame { display: none !important; }
+  .pular, .cabecalho, .rodape, .hero, .cartoes, .cartoes-largos, .faixa-ajude, .faixa-site-atualizado,
+  .botao, button, .acoes-exame { display: none !important; }
   .faixa { background: none; color: #000; text-align: left; min-height: 0; }
   .bloco-igreja { background: none !important; }
   .faixa-titulo { color: #000; }

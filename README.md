@@ -14,8 +14,8 @@ a partir da última alteração na pasta `dados/`.
 ## Como as páginas mostram os horários
 
 As páginas Missas, Confissões e Adoração são simples: só a lista de igrejas,
-em ordem alfabética. Cada igreja aparece com endereço, "Como chegar?",
-telefone e os horários agrupados assim:
+em ordem alfabética. Cada igreja aparece com endereço (tocando nele, abre o
+aplicativo de mapas do celular), telefone e os horários agrupados assim:
 
 - dias com os mesmos horários ficam juntos: "Terça a sexta-feira - 7h";
 - dias não seguidos viram lista: "Segunda, quarta e sexta-feira - 7h";
@@ -24,9 +24,12 @@ telefone e os horários agrupados assim:
   "1ª sexta-feira do mês - 19h".
 
 Igrejas sem horário daquele tipo não aparecem na página. O CEP (campo `cep`)
-é opcional.
+é opcional. `latitude` e `longitude` também são opcionais: sem elas, o mapa
+procura pelo nome e pelo endereço da igreja; com elas, a localização é mais
+precisa.
 
-> As igrejas que estão hoje no arquivo são **fictícias**, só para teste.
+> A Catedral Nossa Senhora do Rosário é real. As outras 3 igrejas do arquivo,
+> marcadas com "(FICTÍCIA)"/"(FICTÍCIO)", são só para teste.
 
 ## Ver o site no computador
 
@@ -38,6 +41,24 @@ py -m http.server 8000
 
 e abra http://localhost:8000 no navegador. (Abrir o `index.html` com dois
 cliques não funciona, porque o navegador bloqueia a leitura dos horários.)
+
+### Ver no celular (mesma rede Wi-Fi)
+
+1. Com o comando acima rodando, descubra o IP do computador: no PowerShell,
+   `ipconfig`, e procure "Endereço IPv4" da placa Wi-Fi (ex.: `192.168.0.10`).
+2. No celular, ligado no mesmo Wi-Fi, abra `http://<IP do computador>:8000`.
+3. Se não abrir, o Firewall do Windows está bloqueando. No PowerShell **como
+   administrador**, libere a porta 8000 só para a rede local:
+
+   ```
+   New-NetFirewallRule -DisplayName "Site missas (teste)" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private,Public -RemoteAddress LocalSubnet
+   ```
+
+   Para tirar a liberação depois:
+   `Remove-NetFirewallRule -DisplayName "Site missas (teste)"`.
+
+O botão de endereço abre o aplicativo de mapas de verdade só no celular; no
+computador abre o Google Maps numa nova aba.
 
 ## Licença
 
