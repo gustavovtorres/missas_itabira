@@ -587,9 +587,12 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 }
 .cartoes-largos { padding-top: 0.75rem; padding-bottom: 1.5rem; }
 .cartao {
+  position: relative;   /* base do "link esticado" (.cartao-link::after) */
+  overflow: hidden;     /* o zoom da foto não sai do cartão */
   display: flex;
   flex-direction: column;
   background: #f3ede1; /* bege-claro */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .cartao img {
   display: block;
@@ -597,6 +600,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   height: auto;
   aspect-ratio: 3 / 1;
   object-fit: cover;
+  transition: transform 0.2s ease;
 }
 /* Pintura "A Confissão": recorte um pouco acima do centro, para mostrar
    inteiros os rostos da penitente e do padre. */
@@ -629,6 +633,41 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* Cartão clicável por inteiro ("link esticado"): o único link do cartão
+   ("SAIBA MAIS »") ganha uma camada invisível que cobre o cartão todo.
+   Tocar/clicar na foto, no título ou no texto abre a mesma página, e o
+   leitor de tela continua ouvindo um link só por cartão. */
+.cartao-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* Mouse por cima ou foco pelo teclado: o cartão sobe ~4px, ganha uma sombra
+   suave e a foto dá um leve zoom (3%). (Exceção à regra "sem sombras": só
+   neste efeito de destaque.) */
+.cartao:hover,
+.cartao:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(31, 48, 73, 0.18);
+}
+.cartao:hover img,
+.cartao:focus-within img { transform: scale(1.03); }
+/* Contorno de foco visível em volta do cartão inteiro (e não só do texto
+   "SAIBA MAIS"), já que o cartão todo é o link. */
+.cartao-link:focus-visible { outline: none; }
+.cartao:has(.cartao-link:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; }
+@supports not selector(:has(*)) {
+  .cartao-link:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+}
+/* "Reduzir movimento": sem subir e sem zoom, só a sombra. */
+@media (prefers-reduced-motion: reduce) {
+  .cartao, .cartao img { transition: box-shadow 0.2s ease; }
+  .cartao:hover,
+  .cartao:focus-within,
+  .cartao:hover img,
+  .cartao:focus-within img { transform: none; }
 }
 
 /* 5. Faixa "Ajude a melhorar nosso site" */

@@ -223,6 +223,17 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   4. Dois cartões no mesmo estilo compacto, **lado a lado** (metade da largura
      cada; um embaixo do outro no celular): Exame de Consciência e Dias de
      preceito.
+  - **Os 5 cartões são clicáveis por inteiro** (foto, título, texto ou
+    qualquer parte levam à página do "SAIBA MAIS"), com o padrão de "link
+    esticado": um único link por cartão ("SAIBA MAIS »", que continua
+    visível como dica) com um `::after` cobrindo o cartão todo. Nada de
+    links repetidos ou aninhados: o leitor de tela ouve um link só por cartão.
+    - Mouse por cima (cursor de "mãozinha") ou foco pelo teclado: o cartão
+      sobe ~4px, ganha uma sombra suave e a foto dá um leve zoom (~3%, sem
+      sair do cartão), com transição de ~0,2s. No foco pelo teclado, o
+      contorno de foco aparece em volta do cartão inteiro.
+    - Com "reduzir movimento": sem subir e sem zoom, só a sombra.
+    - No celular: basta tocar em qualquer parte do cartão.
   5. Faixa baixa com foto escurecida "AJUDE A MELHORAR NOSSO SITE." e botão
      "QUERO CONTRIBUIR" (Sugestões).
   - Fotos dos cartões em `img/cartoes/` (a de Confissões em
@@ -234,7 +245,8 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   carrossel e 800px nos cartões, cerca de 150 a 200 KB cada.
 - Fundo branco ou quase branco (#fafafa), linhas divisórias finas, bastante
   espaço entre os blocos. **Sem** caixas com bordas grossas, sombras ou cantos
-  arredondados. Conteúdo numa coluna centralizada de largura moderada (~42rem).
+  arredondados (única exceção: a sombra suave dos cartões do Início quando o
+  mouse passa por cima ou eles recebem foco). Conteúdo numa coluna centralizada de largura moderada (~42rem).
 - Cores: azul-escuro #1f3049 nos botões, links e títulos; branco no cabeçalho;
   vermelho-escuro (#7a1414) no "Atualizado em". Contraste sempre respeitado.
 - Fotos: por enquanto, imagens de exemplo livres de direitos, marcadas no código
