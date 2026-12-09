@@ -270,18 +270,15 @@ h3, .subtitulo {
   background-position: center 20%;
 }
 
-/* Página Confissões: "Confissão com Jesus Misericordioso"
-   (img/faixa-confissoes.webp, créditos em img/CREDITOS.md). Imagem pequena
-   (480x322), centralizada no penitente, no padre e em Jesus. TROCAR FOTO por
-   versão de maior resolução. "center 30%": a faixa é baixa e mostra só ~1/4
-   da altura da imagem; 30% é o meio-termo que mostra os três (com 40% os
-   rostos de Jesus e do padre ficavam cortados no computador).
-   Película escura (0,75): texto branco ≥ 7:1. */
+/* Página Confissões: "Jesus caminhando sobre as águas"
+   (img/faixa-confissoes.webp, créditos em img/CREDITOS.md). "center 60%"
+   mostra o barco dos apóstolos à esquerda e Jesus com a luz à direita.
+   Película escura (0,75): texto branco ≥ 7:1 (≥ 8:1 mesmo sobre a luz). */
 .faixa-confissoes {
   background-image:
     linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
     url("../img/faixa-confissoes.webp");
-  background-position: center 30%;
+  background-position: center 60%;
 }
 
 /* Faixa fina cinza logo abaixo da faixa de foto: "Site atualizado em ..." */

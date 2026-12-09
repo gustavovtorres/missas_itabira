@@ -127,9 +127,10 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   - foto de fundo escurecida, **baixa** (~300px no computador). Missas: Última
     Ceia (`img/faixa-missas.webp`, `background-position: center 20%` para
     mostrar os rostos; autoria e licença **a confirmar** antes de publicar o
-    site, ver `img/CREDITOS.md`). Confissões: "Confissão com Jesus
-    Misericordioso" (`img/faixa-confissoes.webp`, 480x322, `center 30%`;
-    autoria e licença **a confirmar**; trocar por versão maior). Adoração:
+    site, ver `img/CREDITOS.md`). Confissões: "Jesus caminhando sobre as
+    águas", pintura, provavelmente séc. XIX (`img/faixa-confissoes.webp`,
+    `center 60%`: barco à esquerda, Jesus com a luz à direita; autoria e
+    licença **a confirmar** antes de publicar o site). Adoração:
     ilustração de exemplo (`img/exemplo-faixa.svg`);
   - título serifado em maiúsculas espaçadas, pequeno (~1,35rem):
     "LOCAIS E HORÁRIOS DE MISSA" / "…DE CONFISSÃO" / "…DE ADORAÇÃO";
