@@ -13,6 +13,8 @@
   <script src="js/link-mapa.js" defer></script>
   <script src="js/horarios.js" defer></script>
   <script src="js/pagina-horarios.js" defer></script>
+  <script src="js/data-real.js" defer></script>
+  <script src="js/datas-especiais.js" defer></script>
 </head>
 <body data-pagina="confissoes" data-tipo="confissoes">
   <header id="cabecalho"></header>
@@ -28,6 +30,8 @@
     </section>
     <!-- Faixa fina cinza com a data automática (dados/atualizado.json) -->
     <p id="atualizado" class="faixa-site-atualizado" data-texto="Site atualizado em" hidden></p>
+    <!-- Datas especiais (Advento e Natal, Quaresma...): dados/datas-especiais.json, montado por js/datas-especiais.js -->
+    <div id="datas-especiais" hidden></div>
 
     <noscript><p class="conteudo mensagem-erro">Para ver os horários, ative o JavaScript do navegador.</p></noscript>
     <!-- Lista das igrejas (em ordem alfabética), montada por js/pagina-horarios.js -->

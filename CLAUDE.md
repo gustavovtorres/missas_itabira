@@ -104,7 +104,7 @@ Inspirado no visual de missadiariabh.com.
 | Missas | `missas.html` (por igreja) |
 | Missas por dia de semana | `missas-por-dia.html` |
 | Confissões | `confissoes.html` (por igreja) |
-| Confissões por dia de semana | `confissoes-por-dia.html` |
+| Confissões por dia de semana | `confissoes-por-dia.html` (as duas de confissão têm, no alto, o bloco das datas especiais; ver "Datas especiais de confissão") |
 | Adoração | `adoracao.html` |
 | Detalhe da igreja | `igreja.html?id=...` (ficha enxuta; ver "Página da igreja") |
 | Exame de Consciência | `exame.html` |
@@ -258,6 +258,9 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
      sem espaço de parágrafo), em 18px; link "aqui" para Sugestões; as notas
      com * e ** em letra bem pequena (~14px), itálico, alinhadas à esquerda do
      bloco, como no modelo; depois "Atualizado em".
+  - Entre as boas-vindas e os cartões, só enquanto houver datas especiais
+    de confissão pela frente: a faixa pequena lilás "Confissões especiais no
+    Advento e Natal »" (ver "Datas especiais de confissão").
   - **Início enxuto**: espaços verticais pequenos entre as seções (faixa de
     fotos → boas-vindas → cartões, e entre os cartões). **Não** há seção
     "HOJE" (removida para simplificar).
@@ -386,6 +389,36 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   em nova aba, sem parâmetros de rastreamento.
 - **Revisão pendente**: os dias foram conferidos com o MBC e o gcatholic.org,
   mas devem ser revisados por um sacerdote antes de publicar o site.
+
+## Datas especiais de confissão (`dados/datas-especiais.json`, `js/datas-especiais.js`)
+
+- Horários com data marcada, não semanais (Advento e Natal, Quaresma...).
+  **Não inventar datas**: só as passadas pelo responsável.
+- Arquivo: `id` (âncora do bloco, ex.: `advento`), `titulo`, `frase`,
+  `chamada` (texto da faixa do Início) e `datas`: lista de
+  `{ data "AAAA-MM-DD", hora, ate?, local, paroquia?, id_igreja?, tipo
+  ("individual" | "comunitária"), obs?, telefone? }`. Dois horários no mesmo
+  dia = dois itens. Como cadastrar: README, "Datas especiais de confissão".
+- Confissões e Confissões por dia: `<div id="datas-especiais" hidden>` logo
+  abaixo de "Site atualizado em", antes da lista normal. Bloco de largura
+  total (`.bloco-especial`): fundo lilás muito claro (`--lilas` #f3eef8, cor
+  do Advento/Quaresma; azul 11:1 e texto 14:1), fio roxo fino (`--roxo`) em
+  cima e embaixo, conteúdo na coluna de 42rem, letra de 17px. Título `h2`
+  "CONFISSÕES NO ADVENTO E NATAL" (`titulo-secao`), frase em itálico,
+  `h3` por dia ("Quinta-feira, 10 de dezembro", Cormorant) e uma linha por
+  atendimento em negrito azul: "14h30 às 17h30 – Igreja Matriz São João
+  Batista (Paróquia São João Batista)" (local com link para a página da
+  igreja se houver `id_igreja`; paróquia omitida se igual ao local) e, em
+  itálico, a `obs` (ou "Confissão individual/comunitária") + ": " + telefone
+  (link `tel:`).
+- Início: `<p id="chamada-especial" class="chamada-especial" hidden>` logo
+  abaixo das boas-vindas: faixa pequena lilás com o link "Confissões
+  especiais no Advento e Natal »" para `confissoes.html#<id>`. Chegando por
+  esse link, a página rola até o bloco (que só existe depois de carregado).
+- Data e hora do servidor (`js/data-real.js`; sem ela, do aparelho): cada
+  atendimento sai depois do `ate` (sem `ate`, às 23h59 do dia). Sem nenhum
+  pela frente, o bloco e a faixa do Início não aparecem. Sem o arquivo, a
+  página segue normal.
 
 ## Cabeçalho e rodapé compartilhados
 
@@ -550,8 +583,9 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 
 ## Decisões adiadas (não implementar sem pedido)
 
-- Datas avulsas (Natal, Semana Santa, festas de padroeiro): fase futura. Por ora,
-  só horários semanais e mensais (campo `semanas`).
+- Datas avulsas de **missa** (Natal, Semana Santa, festas de padroeiro): fase
+  futura. Por ora, missas só semanais e mensais (`semanas`, `dia_do_mes`).
+  Confissões em datas avulsas já existem (ver "Datas especiais de confissão").
 
 - Caixas para marcar pecados no Exame de Consciência: só um `// TODO` no lugar.
 - Domínio próprio.

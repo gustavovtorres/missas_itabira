@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/layout.js" defer></script>
   <script src="js/carrossel.js" defer></script>
+  <script src="js/data-real.js" defer></script>
+  <script src="js/datas-especiais.js" defer></script>
 </head>
 <body data-pagina="inicio">
   <header id="cabecalho"></header>
@@ -39,6 +41,10 @@
         ** Este site não tem ligação com a Diocese de Itabira-Coronel Fabriciano.</p>
       <p id="atualizado" class="atualizado-linha" hidden></p>
     </section>
+
+    <!-- Faixa discreta das datas especiais (ex.: Advento e Natal), mostrada por
+         js/datas-especiais.js só enquanto houver datas pela frente -->
+    <p id="chamada-especial" class="chamada-especial" hidden></p>
 
     <!-- 3. Três cartões (fotos em img/cartoes/ e img/cartao-confissoes.webp, créditos em img/CREDITOS.md) -->
     <div class="cartoes">

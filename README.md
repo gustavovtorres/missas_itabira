@@ -88,6 +88,56 @@ dela é o da secretaria paroquial. A Igreja do Rosário (atendida pela
 Catedral) não tem telefone próprio cadastrado. A Paróquia Sagrado Coração de
 Jesus ainda não tem horários: aparece com "Horários ainda não informados".
 
+## Datas especiais de confissão (Advento e Natal, Quaresma...)
+
+Horários que **não** se repetem toda semana (ex.: mutirões de confissão antes
+do Natal ou da Páscoa) ficam em [`dados/datas-especiais.json`](dados/datas-especiais.json).
+Eles aparecem num bloco lilás, "CONFISSÕES NO ADVENTO E NATAL", no alto das
+páginas Confissões e Confissões por dia, agrupados por dia ("Quinta-feira,
+10 de dezembro"). O Início ganha uma faixa pequena com o link para esse
+bloco (`confissoes.html#advento`).
+
+Cada atendimento **some sozinho** depois do horário de fim (sem hora de
+fim, no fim do dia), pela data do servidor (`js/data-real.js`). Quando não
+sobrar nenhum, o bloco e a faixa do Início também somem. Não é preciso
+apagar nada à mão.
+
+### Como cadastrar novas datas (ex.: Quaresma)
+
+No arquivo `dados/datas-especiais.json`:
+
+1. troque o cabeçalho do período:
+   - `id`: o endereço do bloco, sem espaços nem acentos (ex.: `"quaresma"`;
+     o link do Início vira `confissoes.html#quaresma`);
+   - `titulo`: título do bloco (ex.: `"Confissões na Quaresma"`);
+   - `frase`: a frase abaixo do título;
+   - `chamada`: o texto da faixa do Início (ex.: `"Confissões especiais na
+     Quaresma"`);
+2. troque a lista `datas` (as antigas podem ser apagadas ou ficar: as que
+   já passaram não aparecem). Um item por horário:
+
+```json
+{ "data": "2027-03-20", "hora": "14:30", "ate": "17:30",
+  "local": "Igreja Matriz São João Batista", "paroquia": "Paróquia São João Batista",
+  "id_igreja": "paroquia-sao-joao-batista", "tipo": "individual",
+  "obs": "Confissão individual, por agendamento", "telefone": "(31) 3840-2808" }
+```
+
+- `data` (AAAA-MM-DD), `hora` e `local` são obrigatórios;
+- `ate` (hora de fim), `paroquia`, `obs`, `telefone` e `id_igreja` são
+  opcionais;
+- `tipo`: `"individual"` ou `"comunitária"`. A linha em itálico mostra a
+  `obs`; sem `obs`, mostra "Confissão individual" / "Confissão comunitária".
+  Com `telefone`, ele vem no fim, como link para ligar;
+- `id_igreja`: o `id` da igreja em `dados/horarios.json`; com ele, o nome
+  do local vira link para a página da igreja (endereço e mapa);
+- se `local` e `paroquia` forem iguais, a paróquia não se repete entre
+  parênteses;
+- dois horários no mesmo dia (ex.: 9h às 11h30 e 14h30 às 17h30) são dois
+  itens: cada um sai da lista depois do seu fim.
+
+Só um período por vez (um bloco). Para não mostrar nada, deixe `"datas": []`.
+
 ## Ver o site no computador
 
 Na pasta do projeto, rode:

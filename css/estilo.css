@@ -1127,3 +1127,64 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   .retrateis { display: none !important; }
   .conteudo { max-width: none; padding: 0; }
 }
+
+/* ---------- Datas especiais de confissão (Advento e Natal, Quaresma...) ----------
+   js/datas-especiais.js + dados/datas-especiais.json. Bloco de largura total
+   logo abaixo de "Site atualizado em" (Confissões e Confissões por dia), com
+   fundo lilás muito claro (cor do Advento/Quaresma) e fios finos roxos em
+   cima e embaixo; conteúdo na coluna central. Contraste: azul 11:1 e texto
+   14:1 sobre o lilás. */
+:root { --lilas: #f3eef8; --roxo: #5b3a7e; }
+.bloco-especial {
+  background: var(--lilas);
+  border-top: 2px solid var(--roxo);
+  border-bottom: 1px solid var(--roxo);
+}
+.bloco-especial:focus { outline: none; }
+.especial-dentro {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 1rem;
+  font-size: 0.85rem;           /* 17px, como as listas de horários */
+  line-height: 1.25;
+}
+.especial-dentro p { margin: 0; }
+.especial-titulo { margin: 0 0 0.6rem; font-size: 1.25rem; }
+.especial-titulo::after { margin-top: 0.4rem; }
+.especial-frase { font-style: italic; }
+.especial-dia {
+  margin: 0.8rem 0 0.15rem;
+  font-family: var(--serifa);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+.especial-lista { margin: 0; padding: 0; list-style: none; }
+.especial-lista li { margin: 0 0 0.3rem; }
+.especial-linha { font-weight: 700; color: var(--azul); }
+.especial-linha a {
+  padding: 0.35rem 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration-color: rgba(31, 48, 73, 0.6);
+}
+.especial-detalhe { font-style: italic; }
+
+/* Início: faixa pequena e discreta com o link para o bloco */
+.chamada-especial {
+  max-width: 42rem;
+  margin: 1.25rem auto 0;
+  padding: 0 1rem;
+  background: var(--lilas);
+  border-top: 1px solid var(--roxo);
+  border-bottom: 1px solid var(--roxo);
+  text-align: center;
+  font-size: 0.85rem;
+}
+.chamada-especial a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+}

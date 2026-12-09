@@ -1,9 +1,12 @@
 /*
  * data-real.js – descobre a data e a hora certas, sem confiar no relógio do celular.
  *
- * Usado só para saber o dia de hoje nas páginas "por dia de semana"
- * (missas-por-dia.html e confissoes-por-dia.html): marca "(hoje)" e abre a
- * página no dia de hoje.
+ * Usado para:
+ *   - o "(hoje)" das páginas por dia de semana (missas-por-dia.html e
+ *     confissoes-por-dia.html);
+ *   - esconder os dias de preceito que já passaram (dias-de-preceito.html);
+ *   - esconder as datas especiais de confissão que já passaram
+ *     (js/datas-especiais.js: Confissões, Confissões por dia e Início).
  *
  * Por quê: muitos celulares estão com a data ou a hora erradas. Se o site usasse
  * o relógio do aparelho, o "(hoje)" cairia no dia errado.
