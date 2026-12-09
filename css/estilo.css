@@ -335,38 +335,37 @@ h3, .subtitulo {
 }
 .faixa-horarios .faixa-frase { margin: 0 auto; font-size: 0.8rem; }
 
-/* Página Missas: Última Ceia (img/faixa-missas.webp, créditos em
-   img/CREDITOS.md). A faixa é baixa e larga: "center 20%" mostra a faixa
-   dos rostos de Jesus e dos apóstolos. A película escura (0,75) garante o
+/* Página Missas: "A Última Ceia", Juan de Juanes, c. 1562 (img/faixa-missas.webp,
+   domínio público, créditos em img/CREDITOS.md). A faixa é baixa e larga:
+   "center 25%" mostra Jesus com a hóstia e os rostos dos apóstolos. A película escura (0,75) garante o
    contraste do texto branco (≥ 8:1 mesmo sobre a toalha branca). */
 .faixa-missas {
   background-image:
     linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
     url("../img/faixa-missas.webp");
-  background-position: center 20%;
+  background-position: center 25%;
 }
 
-/* Página Confissões: "Jesus caminhando sobre as águas"
-   (img/faixa-confissoes.webp, créditos em img/CREDITOS.md). "center 60%"
-   mostra o barco dos apóstolos à esquerda e Jesus com a luz à direita.
+/* Página Confissões: "O Retorno do Filho Pródigo", Murillo, 1667-1670
+   (img/faixa-confissoes.webp, domínio público/CC0, créditos em
+   img/CREDITOS.md). "center 22%" mostra o rosto do pai e o abraço no filho.
    Película escura (0,75): texto branco ≥ 7:1 (≥ 8:1 mesmo sobre a luz). */
 .faixa-confissoes {
   background-image:
     linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
     url("../img/faixa-confissoes.webp");
-  background-position: center 60%;
+  background-position: center 22%;
 }
 
-/* Página Adoração: "Anjos em adoração ao Santíssimo"
-   (img/faixa-adoracao.webp, créditos em img/CREDITOS.md). TROCAR FOTO: é uma
-   cópia com marca d'água; trocar pela pintura original. "center 40%" mostra
-   o ostensório no centro e os dois anjos. Película escura (0,75): texto
+/* Página Adoração: "A Disputa do Santíssimo Sacramento", Rafael, 1509-1510
+   (img/faixa-adoracao.webp, domínio público, créditos em img/CREDITOS.md).
+   "center 65%" mostra o altar com o ostensório no centro e os santos em volta. Película escura (0,75): texto
    branco ≥ 7:1 (≥ 8:1 mesmo sobre o brilho do ostensório). */
 .faixa-adoracao {
   background-image:
     linear-gradient(rgba(15, 17, 22, 0.75), rgba(15, 17, 22, 0.75)),
     url("../img/faixa-adoracao.webp");
-  background-position: center 40%;
+  background-position: center 65%;
 }
 
 /* Faixa fina cinza logo abaixo da faixa de foto: "Site atualizado em ..." */

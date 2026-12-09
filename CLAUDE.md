@@ -186,19 +186,21 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   `<body data-tipo="missas|confissoes|adoracoes">`). A organização por dia
   fica em páginas separadas (ver "Páginas por dia de semana").
 - **Faixa do topo** (Missas, Confissões, Adoração):
-  - foto de fundo escurecida, **baixa** (~300px no computador). Missas: Última
-    Ceia (`img/faixa-missas.webp`, `background-position: center 20%` para
-    mostrar os rostos; autoria e licença **a confirmar** antes de publicar o
-    site, ver `img/CREDITOS.md`). Confissões: "Jesus caminhando sobre as
-    águas", pintura, provavelmente séc. XIX (`img/faixa-confissoes.webp`,
-    `center 60%`: barco à esquerda, Jesus com a luz à direita; autoria e
-    licença **a confirmar** antes de publicar o site). Adoração: "Anjos em
-    adoração ao Santíssimo" (`img/faixa-adoracao.webp`, `center 40%`:
-    ostensório no centro e os dois anjos; cópia com marca d'água de página
-    do Facebook: trocar pela pintura original e confirmar autoria e licença
-    **antes** de publicar o site; por isso o arquivo está no `.gitignore` e
-    não vai para o GitHub: lá a faixa fica com o fundo escuro). `img/exemplo-faixa.svg` fica só como
-    fundo de reserva da classe `.faixa`;
+  - foto de fundo escurecida, **baixa** (~300px no computador). Pinturas em
+    **domínio público** do Wikimedia Commons (créditos em `img/CREDITOS.md`),
+    recortadas em faixa larga, WebP de 1600px e ~200 KB:
+    - Missas: "A Última Ceia", Juan de Juanes, c. 1562, Museu do Prado
+      (`img/faixa-missas.webp`, `background-position: center 25%`: Jesus com
+      a hóstia e os rostos dos apóstolos);
+    - Confissões: "O Retorno do Filho Pródigo", Bartolomé Esteban Murillo,
+      1667-1670, National Gallery of Art (`img/faixa-confissoes.webp`,
+      `center 22%`: o rosto do pai e o abraço no filho);
+    - Adoração: "A Disputa do Santíssimo Sacramento", Rafael, 1509-1510,
+      Museus Vaticanos (`img/faixa-adoracao.webp`, `center 65%`: o altar com
+      o ostensório no centro e os santos em volta).
+    - Para trocar: só pinturas em domínio público (pintor morto há mais de
+      70 anos) ou fotos com licença livre, registradas em `img/CREDITOS.md`.
+    `img/exemplo-faixa.svg` fica só como fundo de reserva da classe `.faixa`;
   - título serifado em maiúsculas espaçadas, pequeno (~1,35rem):
     "LOCAIS E HORÁRIOS DE MISSA" / "…DE CONFISSÃO" / "…DE ADORAÇÃO";
   - abaixo, em letra pequena: "Encontre aqui locais e horários de missa."
