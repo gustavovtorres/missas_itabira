@@ -77,8 +77,10 @@ Inspirado no visual de missadiariabh.com.
 | Página | Arquivo |
 |---|---|
 | Início | `index.html` |
-| Missas | `missas.html` |
-| Confissões | `confissoes.html` |
+| Missas | `missas.html` (por igreja) |
+| Missas por dia de semana | `missas-por-dia.html` |
+| Confissões | `confissoes.html` (por igreja) |
+| Confissões por dia de semana | `confissoes-por-dia.html` |
 | Adoração | `adoracao.html` |
 | Detalhe da igreja | `igreja.html?id=...` (ficha enxuta; ver "Página da igreja") |
 | Exame de Consciência | `exame.html` |
@@ -113,19 +115,24 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - **Cabeçalho** branco em todas as páginas:
   - à esquerda, logo na fonte serifada: "HORÁRIOS DE" pequeno em cima e
     "MISSA" grande com "EM ITABIRA" pequeno ao lado, como no print;
-  - à direita, o menu: Início, Missas, Confissões, Adoração,
-    Exame de Consciência, Sugestões — em MAIÚSCULAS, letra menor e fina, sem
-    negrito;
+  - à direita, o menu, nesta ordem: Início · Missas · Missas por dia de
+    semana · Confissões · Confissões por dia de semana · Adoração · Exame de
+    Consciência · Sugestões — em MAIÚSCULAS, letra pequena (~13px) e fina, sem
+    negrito, pouco espaço entre os itens, para caber numa linha em telas de
+    1366px; se não couber (telas menores ou zoom), quebra em duas linhas
+    centralizadas (nunca esconder itens);
   - a aba da página atual fica sublinhada e com `aria-current="page"`.
 - **Sem botões A+ / A−**: o tamanho da letra é controlado pelo zoom do navegador.
 - No celular, o menu **nunca** fica escondido num ícone de três tracinhos: as abas
-  aparecem como botões visíveis, em duas colunas, logo abaixo do logo.
+  aparecem como botões visíveis, em duas colunas (4 linhas de 2), logo abaixo
+  do logo.
 - **Objetivo principal: simplicidade.** As páginas Missas, Confissões e
   Adoração são iguais às "Locais e horários de confissão" do missadiariabh.com:
-  **sem** organização por dia da semana (sem botões dos dias, "Lista completa",
-  "Por igreja", seções "SEGUNDA-FEIRA" nem marcação "(hoje)"). Cada página é só
-  a lista de igrejas, em ordem alfabética. Mesmo código para as três:
-  `js/pagina-horarios.js` (tipo em `<body data-tipo="missas|confissoes|adoracoes">`).
+  **sem** organização por dia da semana (sem botões dos dias nem seções por
+  dia). Cada página é só a lista de igrejas, em ordem alfabética. Mesmo código
+  para as três: `js/pagina-horarios.js` (tipo em
+  `<body data-tipo="missas|confissoes|adoracoes">`). A organização por dia
+  fica em páginas separadas (ver "Páginas por dia de semana").
 - **Faixa do topo** (Missas, Confissões, Adoração):
   - foto de fundo escurecida, **baixa** (~300px no computador). Missas: Última
     Ceia (`img/faixa-missas.webp`, `background-position: center 20%` para
@@ -153,7 +160,15 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
 - **Lista de igrejas** (Missas, Confissões, Adoração):
   - cada igreja é um bloco de **largura total**, com fundo alternado entre dois
     tons de bege (um mais escuro, um mais claro); conteúdo numa coluna
-    centralizada (~42rem); espaçamento enxuto;
+    centralizada (~42rem); espaçamento **enxuto**, como no missadiariabh
+    (altura de linha 1,25 e pouco preenchimento: o bloco tem ~2/3 da altura
+    que tinha antes);
+  - **tamanhos**: nome da igreja em destaque (~28px no computador, ~24px no
+    celular); todo o resto (Endereço, Telefone, "Missas:"/"Confissões:"/
+    "Adoração:" e as linhas de horário) em **~17px** (0,85rem). Endereço e
+    telefone em peso normal; títulos e horários em negrito azul; `obs` em
+    itálico. O mesmo vale para a página da igreja (nome um pouco maior:
+    ~32px/~27px) e para as páginas por dia de semana;
   - dentro do bloco: nome da igreja (Cormorant Garamond, letras espaçadas, sem
     maiúsculas forçadas, azul-escuro, link discreto para a página da igreja);
     "<u>Endereço</u>: Rua …, nº - Bairro, Itabira - MG, CEP", com o texto do
@@ -256,6 +271,36 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   com o comentário `TROCAR FOTO` para substituição futura por fotos de igrejas de
   Itabira tiradas pela equipe.
 
+## Páginas por dia de semana (`missas-por-dia.html`, `confissoes-por-dia.html`)
+
+- Código único: `js/pagina-por-dia.js` (tipo em `<body data-tipo="missas|confissoes">`).
+  As páginas por igreja continuam como estão.
+- Cabeçalho igual ao das páginas por igreja: faixa baixa com a mesma foto da
+  página correspondente (`.faixa-missas` / `.faixa-confissoes`), título
+  "LOCAIS E HORÁRIOS DE MISSA POR DIA DE SEMANA" / "…DE CONFISSÃO POR DIA DE
+  SEMANA", a frase "Clique no dia para ir direto a ele ou role a página para
+  ver a semana inteira.", a linha "ATENÇÃO: sugerimos ligar…" e, abaixo da
+  faixa, "Site atualizado em".
+- Na faixa, 8 botões (4 x 2 no computador, 2 colunas no celular):
+  Segunda-feira … Domingo (levam a `#segunda` … `#domingo`, na própria página)
+  e "Horários por igreja" (botão claro, leva a `missas.html` /
+  `confissoes.html`).
+- A semana inteira na página: um bloco por dia (segunda a domingo), de largura
+  total, com o mesmo fundo bege alternado das listas; título do dia em
+  Cormorant Garamond espaçada ("Segunda-feira"); horários agrupados: o horário
+  em negrito azul ("7h"; nas confissões, o intervalo "14h às 16h30") e,
+  embaixo, as igrejas daquele horário (link para a página da igreja, bairro em
+  itálico entre parênteses e a `obs`). Dia sem horários: "Não há missas
+  cadastradas neste dia." Mesmo tamanho de letra enxuto das listas (17px).
+- Horários mensais (`semanas`) aparecem no dia com o aviso em texto:
+  "(só na 1ª sexta-feira do mês)", "(só no 1º e 3º sábado do mês)".
+- Dia de hoje: vem de `js/data-real.js` (data do servidor, pelo cabeçalho
+  `Date`, no fuso de Itabira; se falhar, usa a do aparelho), usado **só** para
+  isso. O dia ganha "(hoje)" em texto no botão (em negrito, borda mais grossa)
+  e no título, e a página abre rolada no dia de hoje (a não ser que o
+  endereço tenha `#dia` ou a pessoa já tenha começado a rolar). **Sem** aviso
+  de "data do celular errada".
+
 ## Dias de preceito (`dias-de-preceito.html`, `js/pagina-preceito.js`)
 
 - Fora do menu do topo (acesso pelo cartão do Início).
@@ -348,6 +393,10 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   por página; títulos em ordem; link "Pular para o conteúdo".
 - **Nunca** usar `maximum-scale` nem `user-scalable=no` no viewport.
 - Fonte base de 20px, tamanhos em `rem`; `line-height: 1.5`.
+  - Exceção decidida pelo responsável: nas listas de horários (páginas por
+    igreja, por dia de semana e página da igreja) o texto é de **17px**, com
+    `line-height` 1,25, para ficarem enxutas como no missadiariabh. O zoom do
+    navegador continua liberado (nada de `maximum-scale`).
 - Funcionar com zoom de 400% e em telas de 320px sem rolagem horizontal.
 - Texto sobre foto sempre com fundo escurecido suficiente para o contraste.
 - Botões e links com área de toque mínima de 48x48px; foco sempre visível.

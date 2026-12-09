@@ -21,7 +21,9 @@
   var MENU = [
     { id: 'inicio', texto: 'Início', href: 'index.html' },
     { id: 'missas', texto: 'Missas', href: 'missas.html' },
+    { id: 'missas-por-dia', texto: 'Missas por dia de semana', href: 'missas-por-dia.html' },
     { id: 'confissoes', texto: 'Confissões', href: 'confissoes.html' },
+    { id: 'confissoes-por-dia', texto: 'Confissões por dia de semana', href: 'confissoes-por-dia.html' },
     { id: 'adoracao', texto: 'Adoração', href: 'adoracao.html' },
     { id: 'exame', texto: 'Exame de Consciência', href: 'exame.html' },
     { id: 'sugestoes', texto: 'Sugestões', href: 'sugestoes.html' }

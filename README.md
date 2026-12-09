@@ -28,6 +28,20 @@ Igrejas sem horário daquele tipo não aparecem na página. O CEP (campo `cep`)
 procura pelo nome e pelo endereço da igreja; com elas, a localização é mais
 precisa.
 
+As listas são enxutas, como no missadiariabh: o nome da igreja em destaque e
+o resto em letra de 17px. Quem precisar de letra maior pode usar o zoom do
+navegador (ou "aumentar" com dois dedos no celular).
+
+### Por dia de semana
+
+Missas e confissões também têm uma versão por dia da semana
+(`missas-por-dia.html` e `confissoes-por-dia.html`): botões de segunda a
+domingo, a semana inteira na página, um bloco por dia, com os horários em
+ordem e as igrejas de cada horário. O dia de hoje aparece com "(hoje)" e a
+página já abre nele. Esse "hoje" usa a data do servidor (`js/data-real.js`),
+não a do celular, que muitas vezes está errada. Missas mensais aparecem só
+com o aviso "(só na 1ª sexta-feira do mês)".
+
 > A Catedral Nossa Senhora do Rosário é real. As outras 3 igrejas do arquivo,
 > marcadas com "(FICTÍCIA)"/"(FICTÍCIO)", são só para teste.
 

@@ -194,15 +194,18 @@ h3, .subtitulo {
 }
 
 /* Telas largas: logo à esquerda, menu à direita, abas só com texto */
+/* 8 itens: letra e espaços menores para caber numa linha; se não couber,
+   quebra em duas linhas centralizadas (nunca esconde itens). */
 @media (min-width: 56em) {
-  .menu { flex: 1 1 auto; }
+  .cabecalho-dentro { gap: 0.5rem 1.5rem; }
+  .menu { flex: 1 1 0; min-width: 0; }
   .menu ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0 1.75rem;
+    justify-content: center;
+    gap: 0 0.8rem;
   }
-  .menu a { border: 0; padding: 0 0.1rem; }
+  .menu a { border: 0; padding: 0 0.05rem; font-size: 0.65rem; letter-spacing: 0.04em; }
   .menu a[aria-current="page"] { background: none; }
 }
 
@@ -367,21 +370,28 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .bloco-dentro {
   max-width: 42rem;
   margin: 0 auto;
-  padding: 1rem 1rem 1.1rem;
-  font-size: 0.9rem;
+  padding: 0.45rem 1rem 0.55rem;
+  font-size: 0.85rem;   /* texto das listas: 17px (o zoom do navegador continua liberado) */
+  line-height: 1.25;
 }
 .bloco-dentro p { margin: 0; }
+/* Nome da igreja em destaque: ~24px no celular, ~28px no computador */
 .nome-igreja {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.15rem;
   font-family: var(--serifa);
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+@media (min-width: 48em) {
+  .nome-igreja { font-size: 1.4rem; }
 }
 .nome-igreja a { text-decoration: none; }
 .nome-igreja a:hover { text-decoration: underline; }
 .rotulo-endereco { text-decoration: underline; text-underline-offset: 0.18em; }
 .tipo-horarios { margin-top: 0.6rem !important; font-weight: 700; color: var(--azul); } /* ~12px entre os grupos */
+.bloco-dentro .tipo-horarios { margin-top: 0.3rem !important; }
 .linhas-horario {
   list-style: none;
   margin: 0;
@@ -389,7 +399,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   font-weight: 700;
   color: var(--azul);
 }
-.linhas-horario li { margin: 0.1rem 0; }
+.linhas-horario li { margin: 0; }
 .linhas-horario .obs { font-weight: 400; color: var(--texto); }
 .obs { font-style: italic; }
 
@@ -421,17 +431,91 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   transform: translateY(-50%);
 }
 
+/* ---------- Páginas por dia de semana (missas-por-dia.html, confissoes-por-dia.html) ----------
+   Mesmo visual enxuto das listas por igreja: um bloco por dia, com fundo
+   bege alternado (.bloco-igreja), título do dia serifado e os horários
+   agrupados (horário em negrito azul, igrejas embaixo). */
+.caixa-botoes-dias { margin-top: 0.9rem; }
+.botoes-dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7rem, calc(50% - 0.2rem))), 1fr));
+  gap: 0.4rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40em) {
+  .botoes-dias { grid-template-columns: repeat(4, minmax(0, 1fr)); } /* 4 x 2 */
+}
+.botao-dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 48px;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.botao-dia:hover { background: rgba(255, 255, 255, 0.15); text-decoration: underline; }
+.botao-dia.hoje { border-width: 2px; font-weight: 700; }
+/* "Horários por igreja": botão claro, diferente dos dias (texto, não só cor) */
+.botao-por-igreja { background: #fff; color: var(--azul); font-weight: 600; }
+.botao-por-igreja:hover { background: #e9edf3; }
+.marca-hoje { font-family: var(--sem-serifa); font-size: 0.8em; font-weight: 600; letter-spacing: 0; }
+
+.titulo-dia {
+  margin: 0 0 0.15rem;
+  font-family: var(--serifa);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+@media (min-width: 48em) {
+  .titulo-dia { font-size: 1.4rem; }
+}
+.titulo-dia .marca-hoje { font-size: 0.55em; }
+.hora-dia {
+  margin: 0.3rem 0 0;
+  color: var(--azul);
+  font-family: var(--sem-serifa);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: inherit;
+}
+.igrejas-hora { margin: 0; padding: 0 0 0 0.9rem; list-style: none; }
+.igrejas-hora li { margin: 0; }
+/* Link da igreja: sem aumentar a linha, mas com área de toque maior */
+.igrejas-hora a {
+  padding: 0.35rem 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration-color: rgba(31, 48, 73, 0.6);
+}
+.dia-vazio { font-style: italic; }
+
 /* ---------- Página da igreja (igreja.html) ----------
    Mesmo estilo do bloco das listas, num único bloco bege-claro, numa coluna
    centralizada; enxuta para caber sem rolar no computador. */
 .conteudo-ficha { padding-top: 1.5rem; padding-bottom: 2rem; }
 .ficha-igreja {
-  padding: 0.5rem 1.25rem 1.1rem;
+  padding: 0.4rem 1.25rem 0.9rem;
   background: #f6f1e7;           /* bege-claro, igual ao das listas */
-  font-size: 0.9rem;
+  font-size: 0.85rem;            /* 17px, como nas listas */
+  line-height: 1.25;
 }
 .ficha-igreja p { margin: 0; }
-.nome-igreja-ficha { font-size: 1.75rem; margin-bottom: 0.4rem; } /* um pouco maior que nas listas */
+.nome-igreja-ficha { font-size: 1.35rem; margin-bottom: 0.25rem; } /* um pouco maior que nas listas */
+@media (min-width: 48em) {
+  .nome-igreja-ficha { font-size: 1.6rem; }
+}
 /* "« Voltar": discreto, mas com 48px de altura para o toque */
 .voltar a {
   display: inline-flex;
