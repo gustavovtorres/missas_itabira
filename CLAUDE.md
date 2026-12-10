@@ -168,10 +168,17 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   `<button class="menu-botao">` só com o ícone ☰ (SVG, 52x52px),
   `aria-label` "Abrir menu"/"Fechar menu", `aria-expanded` e
   `aria-controls="menu-principal"`.
-  - Ao tocar, abre um painel de largura total logo abaixo do cabeçalho, com os
-    8 itens um embaixo do outro, letra de 20px, 56px de altura cada, fios
-    finos entre eles; a página atual em negrito, sublinhada e com fundo
-    azul-claro. Se não couber na tela, o painel rola por dentro.
+  - Ao tocar, abre um painel que ocupa **toda a tela abaixo do cabeçalho**
+    (`100dvh` menos a altura do cabeçalho), fundo bege-claro dos blocos
+    (#f6f1e7), como o do missadiariabh: os 8 itens centralizados, em
+    MAIÚSCULAS, Open Sans ~15px com letras espaçadas (0,12em), azul-escuro,
+    52px de altura cada, separados por fios finos e **curtos** centralizados;
+    a página atual em negrito e sublinhada (sem fundo). Se não couber na
+    tela, o painel rola por dentro. Aberto, a página de trás não rola
+    (`body.menu-travado`) e volta à mesma posição ao fechar.
+  - Animação: abre com fade e deslize de 8px em 0,3s, itens em sequência
+    (30ms entre um e outro, `--i` no `<li>`); fecha com fade de 0,2s; o ☰
+    gira e vira ✕. Com "reduzir movimento", sem animação.
   - Aberto, o ícone vira ✕. Fecha ao tocar num item, no ✕, fora do painel
     ou com Esc. Ao abrir, o foco vai para o primeiro item; ao fechar (✕, Esc,
     toque fora), volta para o botão; aberto, o Tab circula entre o ✕ e os

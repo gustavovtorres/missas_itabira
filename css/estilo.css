@@ -4,7 +4,7 @@
  * maiúsculas espaçadas, texto sem serifa, botões retangulares azul-escuros,
  * linhas finas e bastante espaço.
  * Público: pessoas idosas no celular. Contraste de no mínimo 7:1 no texto,
- * áreas de toque de 48px, nada escondido em menus de "três tracinhos".
+ * áreas de toque de 48px.
  * Tamanhos em rem: base de 20px (125% do padrão do navegador).
  */
 
@@ -189,14 +189,18 @@ h3, .subtitulo {
 .logo-2 { font-size: 1.75rem; letter-spacing: 0.16em; font-weight: 600; }
 .logo-3 { font-size: 0.75rem; letter-spacing: 0.22em; font-weight: 600; }
 
-/* Celular (< 56em): botão de três barrinhas no canto direito (48x48 ou
-   mais); o menu abre num painel de largura total logo abaixo do cabeçalho,
-   com os itens um embaixo do outro, em letra grande. Com o menu aberto, o
-   ícone vira ✕ (js/layout.js). */
+/* Celular (< 56em): botão de três barrinhas no canto direito (52x52). O
+   menu abre num painel que ocupa toda a tela abaixo do cabeçalho, fundo
+   bege-claro, itens centralizados em maiúsculas espaçadas, separados por
+   fios curtos. Abre com fade e leve deslize (0,3s; itens em sequência de
+   30ms) e fecha com fade (0,2s). Com o menu aberto, o ícone ☰ vira ✕ e a
+   página de trás não rola (js/layout.js). */
 .menu-botao {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   width: 52px;
   height: 52px;
   padding: 0;
@@ -206,46 +210,101 @@ h3, .subtitulo {
   cursor: pointer;
 }
 .menu-botao:hover { background: #e9edf3; }
-.menu-botao .icone-fechar,
-.menu-aberto .menu-botao .icone-abrir { display: none; }
-.menu-aberto .menu-botao .icone-fechar { display: block; }
+/* Os dois ícones ficam um sobre o outro; um gira e some, o outro aparece. */
+.menu-botao svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -14px 0 0 -14px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.menu-botao .icone-fechar { opacity: 0; transform: rotate(-90deg); }
+.menu-aberto .menu-botao .icone-abrir { opacity: 0; transform: rotate(90deg); }
+.menu-aberto .menu-botao .icone-fechar { opacity: 1; transform: none; }
 
 .menu {
-  display: none;
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  max-height: calc(100vh - var(--altura-cabecalho, 4rem));
+  /* top: 100% começa antes do fio de 1px do cabeçalho: +1px até o fim da tela */
+  height: calc(100vh - var(--altura-cabecalho, 4rem) + 1px);
+  height: calc(100dvh - var(--altura-cabecalho, 4rem) + 1px);
   overflow-y: auto;
-  background: #fff;
+  overscroll-behavior: contain;
+  background: #f6f1e7;      /* bege-claro dos blocos das listas */
   border-top: 1px solid var(--linha);
-  border-bottom: 2px solid var(--azul);
+  /* Fechado: invisível e fora do Tab. Ao fechar: fade de 0,2s e só então
+     some de vez (visibility com atraso). */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
-.menu-aberto .menu { display: block; }
-.menu ul { list-style: none; margin: 0; padding: 0.25rem 0 0.5rem; }
-.menu li + li { border-top: 1px solid var(--linha); }
+.menu-aberto .menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+}
+.menu ul { list-style: none; margin: 0; padding: 1rem 0 2rem; }
+.menu li {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+/* Itens aparecem em sequência rápida (30ms entre um e outro). */
+.menu-aberto .menu li {
+  opacity: 1;
+  transition: opacity 0.3s ease calc(var(--i, 0) * 30ms);
+}
+/* Fio fino e curto, centralizado, entre os itens */
+.menu li + li::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 0 auto;
+  background: #c9bda6;
+}
 .menu a {
   display: flex;
   align-items: center;
-  min-height: 56px;
-  padding: 0.4rem 1.25rem;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.4rem 1rem;
   line-height: 1.3;
-  color: var(--azul);
-  font-size: 1rem;
+  color: var(--azul);       /* 11:1 sobre o bege-claro */
+  font-size: 0.75rem;       /* ~15px */
   font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
   text-decoration: none;
 }
 .menu a:hover { text-decoration: underline; }
 /* Contorno de foco por dentro do item (o painel rola e cortaria o de fora) */
 .menu a:focus-visible { outline-offset: -4px; }
-/* Página atual: negrito, sublinhado grosso e fundo azul-claro (não só cor) */
+/* Página atual: negrito e sublinhado (não só cor), sem fundo */
 .menu a[aria-current="page"] {
-  background: #e9edf3;
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
+  text-underline-offset: 0.4em;
+}
+/* "Reduzir movimento": abre e fecha sem animação */
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu-aberto .menu, .menu li, .menu-aberto .menu li, .menu-botao svg {
+    transition: none !important;
+  }
+  .menu, .menu-botao svg { transform: none !important; }
+}
+/* Página de trás travada enquanto o menu do celular está aberto
+   (js/layout.js guarda e devolve a posição da rolagem). */
+body.menu-travado {
+  position: fixed;
+  left: 0;
+  right: 0;
+  overflow: hidden;
 }
 
 /* Computador (≥ 56em): logo à esquerda, menu à direita, abas só com texto.
@@ -259,9 +318,14 @@ h3, .subtitulo {
     position: static;
     flex: 1 1 0;
     min-width: 0;
-    max-height: none;
+    height: auto;
     overflow: visible;
     border: 0;
+    background: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .menu ul {
     display: flex;
@@ -270,7 +334,8 @@ h3, .subtitulo {
     gap: 0 0.8rem;
     padding: 0;
   }
-  .menu li + li { border: 0; }
+  .menu li { opacity: 1; transition: none; }
+  .menu li + li::before { content: none; }
   .menu a {
     min-height: 48px;
     padding: 0 0.05rem;
@@ -278,7 +343,7 @@ h3, .subtitulo {
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
-  .menu a[aria-current="page"] { background: none; font-weight: 400; text-underline-offset: 0.35em; }
+  .menu a[aria-current="page"] { font-weight: 400; text-underline-offset: 0.35em; }
   .menu a:focus-visible { outline-offset: 2px; }
 }
 

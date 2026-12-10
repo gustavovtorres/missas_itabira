@@ -19,7 +19,8 @@
  * volta ao subir um pouco. Perto do topo (~100px), com o menu do celular
  * aberto ou com o foco do teclado nele, fica sempre visível.
  * Celular (< 56em): logo + botão de três barrinhas, que abre o menu num
- * painel de largura total (Esc, ✕, toque fora ou num item fecham).
+ * painel de tela inteira, abaixo do cabeçalho (Esc, ✕, toque fora ou num
+ * item fecham); enquanto aberto, a página de trás não rola.
  */
 (function () {
   'use strict';
@@ -50,9 +51,10 @@
     if (!cabecalho) { return; }
     cabecalho.className = 'cabecalho';
 
-    var itens = MENU.map(function (item) {
+    // --i: posição do item (no celular, os itens aparecem em sequência).
+    var itens = MENU.map(function (item, i) {
       var corrente = item.id === atual ? ' aria-current="page"' : '';
-      return '<li><a href="' + item.href + '"' + corrente + '>' + item.texto + '</a></li>';
+      return '<li style="--i:' + i + '"><a href="' + item.href + '"' + corrente + '>' + item.texto + '</a></li>';
     }).join('');
 
     cabecalho.innerHTML =
@@ -80,6 +82,25 @@
   var CELULAR = window.matchMedia('(max-width: 55.99em)');
   var menuAberto = false;
 
+  /* Trava a página de trás enquanto o menu do celular está aberto e devolve
+     a posição da rolagem ao fechar. */
+  var posicaoGuardada = 0;
+  function travarRolagem() {
+    posicaoGuardada = window.pageYOffset;
+    document.body.style.top = -posicaoGuardada + 'px';
+    document.body.classList.add('menu-travado');
+  }
+  function destravarRolagem() {
+    document.body.classList.remove('menu-travado');
+    document.body.style.top = '';
+    // "instant": sem a rolagem suave do site, a página volta direto ao lugar.
+    try {
+      window.scrollTo({ top: posicaoGuardada, left: 0, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, posicaoGuardada);
+    }
+  }
+
   /* ---------- Menu do celular (três barrinhas) ---------- */
 
   function menuCelular(cabecalho) {
@@ -91,6 +112,7 @@
       menuAberto = true;
       cabecalho.classList.add('menu-aberto');
       cabecalho.classList.remove('escondido');
+      travarRolagem();
       botao.setAttribute('aria-expanded', 'true');
       botao.setAttribute('aria-label', 'Fechar menu');
       links()[0].focus();
@@ -100,6 +122,7 @@
       if (!menuAberto) { return; }
       menuAberto = false;
       cabecalho.classList.remove('menu-aberto');
+      destravarRolagem();
       botao.setAttribute('aria-expanded', 'false');
       botao.setAttribute('aria-label', 'Abrir menu');
       if (devolverFoco) { botao.focus(); }
@@ -174,6 +197,8 @@
     // O evento de rolagem já vem no máximo uma vez por quadro, e a conta é
     // pequena: não precisa de requestAnimationFrame.
     function aoRolar() {
+      // Menu aberto: a página está travada (e volta ao mesmo lugar ao fechar).
+      if (menuAberto) { return; }
       var y = window.pageYOffset;
       if (y <= TOPO) {
         mostrar(true);
