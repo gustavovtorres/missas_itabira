@@ -1,5 +1,5 @@
 {
-  "_aviso": "Igrejas reais de Itabira. Dados marcados como A CONFIRMAR estão listados no README. Campos opcionais: cep, telefone, whatsapp, latitude, longitude, busca_mapa, semanas, dia_do_mes, confissoes_info, confissoes_aviso.",
+  "_aviso": "Igrejas reais de Itabira. Dados marcados como A CONFIRMAR estão listados no README. Campos opcionais: cep, telefone, whatsapp, latitude, longitude, busca_mapa, semanas, dia_do_mes, confissoes_info, confissoes_aviso, sem_confissoes (true = igreja que não atende confissões; some das páginas de confissão e da parte de confissões da página da igreja).",
   "igrejas": [
     {
       "id": "catedral-nossa-senhora-do-rosario",
@@ -38,6 +38,7 @@
       "bairro": "Penha",
       "cep": "35900-066",
       "telefone": "",
+      "sem_confissoes": true,
       "missas": [
         { "dia": "domingo", "hora": "17:00", "obs": "" }
       ],

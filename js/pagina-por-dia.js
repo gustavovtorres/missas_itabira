@@ -92,6 +92,7 @@
   function agrupar(dados, teste) {
     var itens = [];
     dados.igrejas.forEach(function (igreja) {
+      if (!H.atende(igreja, tipo)) { return; }   // ex.: "sem_confissoes"
       igreja[tipo].forEach(function (h) {
         if (teste(h)) { itens.push({ igreja: igreja, horario: h }); }
       });
@@ -147,7 +148,9 @@
   /* "Por agendamento": igrejas sem horário fixo, com texto como
      "Por agendamento. Ligue para a paróquia." ("confissoes_info"). */
   function blocoAgendamento(dados) {
-    var igrejas = dados.igrejas.filter(function (igreja) { return igreja.info[tipo]; });
+    var igrejas = dados.igrejas.filter(function (igreja) {
+      return H.atende(igreja, tipo) && igreja.info[tipo];
+    });
     if (!igrejas.length) { return null; }
     var lista = el('ul', { classe: 'igrejas-hora igrejas-agendamento' }, igrejas.map(function (igreja) {
       return linhaIgreja(igreja, { obs: igreja.info[tipo] });
@@ -162,7 +165,9 @@
   /* "Horários ainda não informados": igrejas sem nenhum horário deste tipo,
      só com o nome (link) e o telefone. Some quando todas tiverem horários. */
   function blocoSemHorarios(dados) {
-    var igrejas = dados.igrejas.filter(function (igreja) { return !H.temHorarios(igreja, tipo); });
+    var igrejas = dados.igrejas.filter(function (igreja) {
+      return H.atende(igreja, tipo) && !H.temHorarios(igreja, tipo);
+    });
     if (!igrejas.length) { return null; }
     var lista = el('ul', { classe: 'igrejas-hora igrejas-agendamento' }, igrejas.map(function (igreja) {
       var li = el('li', {}, H.linkIgreja(igreja));

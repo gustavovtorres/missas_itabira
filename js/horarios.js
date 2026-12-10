@@ -172,6 +172,7 @@
         buscaMapa: texto(bruta.busca_mapa),    // opcional: busca do link do mapa
         latitude: bruta.latitude,     // opcional (usado só pelo link do mapa)
         longitude: bruta.longitude,
+        semConfissoes: bruta.sem_confissoes === true,  // opcional: não atende confissões
         info: {},    // "confissoes_info": texto no lugar dos horários (ex.: por agendamento)
         aviso: {}    // "confissoes_aviso": aviso em itálico abaixo dos horários
       };
@@ -412,6 +413,7 @@
        Terça a sexta-feira - 7h
      Devolve uma lista de elementos (vazia se não houver horários). */
   function horariosIgreja(igreja, tipo) {
+    if (!atende(igreja, tipo)) { return []; }   // ex.: "sem_confissoes"
     if (!temHorarios(igreja, tipo)) {
       // Missas e confissões: a igreja aparece mesmo sem horários, com a frase
       // automática (some sozinha quando os horários forem cadastrados).
@@ -444,7 +446,15 @@
   /* A igreja aparece na página deste tipo? Missas e Confissões: todas;
      Adoração: só quem tem horário. */
   function apareceNaPagina(igreja, tipo) {
+    if (!atende(igreja, tipo)) { return false; }
     return SEMPRE_APARECE[tipo] || temHorarios(igreja, tipo);
+  }
+
+  /* A igreja atende este tipo? "sem_confissoes": true = não atende
+     confissões: some das páginas de confissão e da parte de confissões da
+     página da igreja (sem frase nenhuma no lugar). */
+  function atende(igreja, tipo) {
+    return !(tipo === 'confissoes' && igreja.semConfissoes);
   }
 
   /* Bloco de uma igreja nas páginas Missas, Confissões e Adoração (faixa de
@@ -485,6 +495,7 @@
     horariosIgreja: horariosIgreja,
     temHorarios: temHorarios,
     apareceNaPagina: apareceNaPagina,
+    atende: atende,
     linkTelefone: linkTelefone,
     blocoIgreja: blocoIgreja,
     mostrarErro: mostrarErro,

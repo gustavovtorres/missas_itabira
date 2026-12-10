@@ -36,7 +36,12 @@ Inspirado no visual de missadiariabh.com.
     confissões: **não** há `missas_info` (missas sem horário usam a frase
     automática, ver abaixo);
   - `confissoes_aviso`: aviso em itálico (peso normal) logo abaixo das linhas
-    de confissão (classe `aviso-horarios`).
+    de confissão (classe `aviso-horarios`);
+  - `sem_confissoes`: `true` = igreja que não atende confissões; some das
+    páginas de confissão (Confissões, Confissões por dia, inclusive
+    "Horários ainda não informados" e "Por agendamento") e da parte de
+    confissões da página da igreja, **sem** nenhuma frase no lugar
+    (`Horarios.atende`). Missas e adoração não mudam. Ex.: Igreja do Rosário.
 - Todas as igrejas são reais (as fictícias foram removidas); dados pendentes
   ficam listados no README em "Dados A CONFIRMAR". **Nunca inventar horários.**
 - Textos do Exame de Consciência ficam em `dados/exame.json`.
@@ -251,8 +256,8 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
     `<time datetime="07:00">7h</time>`;
   - **igrejas sem horário** (regra automática, `Horarios.apareceNaPagina`
     e `horariosIgreja`): em Missas e Confissões aparecem **todas** as
-    igrejas; sem horário (e, nas confissões, sem `confissoes_info`), no
-    lugar das linhas vem, em itálico, "Horários ainda não informados. Ligue
+    igrejas (nas Confissões, menos as com `sem_confissoes`); sem horário
+    (e, nas confissões, sem `confissoes_info`), no lugar das linhas vem, em itálico, "Horários ainda não informados. Ligue
     para a paróquia." (classe `sem-horarios`). O mesmo em "Missas:" e
     "Confissões:" na página da igreja. A frase some sozinha quando houver
     horário. Adoração mostra só quem tem horário de adoração (sem a frase);

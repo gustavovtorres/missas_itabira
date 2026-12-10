@@ -45,6 +45,9 @@ Campos opcionais de cada igreja (vazios, simplesmente não aparecem):
   sem horário fixo ("Por agendamento. Ligue para a paróquia."). A igreja
   aparece na página Confissões mesmo sem horários;
 - `confissoes_aviso`: aviso em itálico logo abaixo dos horários de confissão.
+- `sem_confissoes`: `true` para igreja que não atende confissões; some das
+  páginas de confissão e da parte de confissões da página da igreja (sem
+  nenhuma frase no lugar). Ex.: Igreja do Rosário.
 
 Exemplo de horários:
 
