@@ -433,21 +433,38 @@ mais próximo possível deles: limpo e solene, sem "cara de site feito por IA".
   **Não inventar datas**: só as passadas pelo responsável.
 - Arquivo: `id` (âncora do bloco, ex.: `advento`), `titulo`, `frase`,
   `chamada` (texto da faixa do Início) e `datas`: lista de
-  `{ data "AAAA-MM-DD", hora, ate?, local, paroquia?, id_igreja?, tipo
+  `{ data "AAAA-MM-DD", hora, ate?, paroquia, local?, id_igreja?, tipo
   ("individual" | "comunitária"), obs?, telefone? }`. Dois horários no mesmo
   dia = dois itens. Como cadastrar: README, "Datas especiais de confissão".
+- **Nomes**: a paróquia vem primeiro e o local entre parênteses:
+  "Paróquia São João Batista (Machado)", "… (Igreja Matriz)"; sem `local`,
+  só "Paróquia Nossa Senhora da Piedade". `id_igreja` (id da paróquia em
+  `horarios.json`) em todos os itens, inclusive nas comunidades.
 - Confissões e Confissões por dia: `<div id="datas-especiais" hidden>` logo
-  abaixo de "Site atualizado em", antes da lista normal. Bloco de largura
-  total (`.bloco-especial`): fundo lilás muito claro (`--lilas` #f3eef8, cor
-  do Advento/Quaresma; azul 11:1 e texto 14:1), fio roxo fino (`--roxo`) em
-  cima e embaixo, conteúdo na coluna de 42rem, letra de 17px. Título `h2`
-  "CONFISSÕES NO ADVENTO E NATAL" (`titulo-secao`), frase em itálico,
-  `h3` por dia ("Quinta-feira, 10 de dezembro", Cormorant) e uma linha por
-  atendimento em negrito azul: "14h30 às 17h30 – Igreja Matriz São João
-  Batista (Paróquia São João Batista)" (local com link para a página da
-  igreja se houver `id_igreja`; paróquia omitida se igual ao local) e, em
-  itálico, a `obs` (ou "Confissão individual/comunitária") + ": " + telefone
-  (link `tel:`).
+  abaixo de "Site atualizado em", antes da lista normal. Seção
+  `.bloco-especial` com fio roxo (`--roxo`) em cima e embaixo; no alto, na
+  coluna de 42rem, o `h2` "CONFISSÕES NO ADVENTO E NATAL" (`titulo-secao`) e
+  a frase em itálico. Embaixo, blocos de largura total (`.bloco-especial-item`,
+  dentro de `.especial-blocos`) no **mesmo formato dos blocos de igreja**
+  (`.bloco-dentro`, 17px, line-height 1,25), com fundo alternado entre dois
+  lilases bem claros (`--lilas` #f3eef8 e #e8def2; azul ≥ 10:1, texto ≥ 12:1),
+  para diferenciar dos blocos bege:
+  - **Confissões** (um bloco por paróquia, em ordem alfabética): nome da
+    paróquia (`h3.nome-igreja`, link para a página dela); "Endereço:" e
+    "Telefone:"/"WhatsApp:" de `horarios.json` (`Horarios.contatoIgreja`);
+    rótulos em negrito azul "Confissão individual (por agendamento):" e/ou
+    "Confissões comunitárias:"; embaixo, uma linha por data, em negrito azul:
+    "Quinta-feira, 10/12 - 14h30 às 17h30", "Sexta-feira, 11/12 - 9h às
+    11h30 e 14h30 às 17h30", "Segunda-feira, 21/12 - 19h30 (Machado) e 19h30
+    (Barreiro)" (o local entre parênteses só se o grupo tiver mais de um
+    local; mesma hora: ordem do arquivo). Cada `obs` diferente aparece uma
+    vez, em itálico, embaixo das linhas: `obs` + " " + telefone (link
+    `tel:`), ex.: "…com agendamento pelo telefone/WhatsApp (31) 3831-6687".
+  - **Confissões por dia** (um bloco por data, como os dias da semana):
+    `h3.titulo-dia` "Quinta-feira, 10 de dezembro"; `h4.hora-dia` com o
+    horário em negrito; embaixo, "Paróquia São João Batista (Chapada)" (link
+    para a página da paróquia) e, na linha de baixo, em itálico, a `obs` (ou
+    "Confissão individual/comunitária") + telefone.
 - Início: `<p id="chamada-especial" class="chamada-especial" hidden>` logo
   abaixo das boas-vindas: faixa pequena lilás com o link "Confissões
   especiais no Advento e Natal »" para `confissoes.html#<id>`. Chegando por

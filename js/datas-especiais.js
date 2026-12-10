@@ -2,11 +2,15 @@
  * datas-especiais.js – confissões em datas especiais (Advento e Natal,
  * Quaresma...), lidas de dados/datas-especiais.json.
  *
- * - Páginas Confissões e Confissões por dia: bloco de destaque logo abaixo
- *   de "Site atualizado em" (<div id="datas-especiais">), agrupado por dia:
- *     Quinta-feira, 10 de dezembro
- *     14h30 às 17h30 – Igreja Matriz São João Batista (Paróquia São João Batista)
- *     Confissão individual, por agendamento: (31) 3840-2808   (itálico)
+ * - Páginas Confissões e Confissões por dia: seção logo abaixo de "Site
+ *   atualizado em" (<div id="datas-especiais">): título, frase e blocos de
+ *   largura total com fundo lilás alternado, no mesmo formato das listas:
+ *   - Confissões: um bloco por paróquia (nome, endereço e telefone de
+ *     dados/horarios.json, "Confissão individual (por agendamento):" e/ou
+ *     "Confissões comunitárias:" com linhas "Quinta-feira, 10/12 - 14h30 às
+ *     17h30" e a observação em itálico, uma vez);
+ *   - Confissões por dia: um bloco por data, como os dias da semana
+ *     (horário em negrito e, embaixo, "Paróquia São João Batista (Chapada)").
  * - Início: faixa pequena (<p id="chamada-especial">) com link para o bloco
  *   (confissoes.html#<id>).
  *
@@ -72,7 +76,7 @@
   function limpar(bruto) {
     var data = texto(bruto && bruto.data);
     var hora = normalizarHora(bruto && bruto.hora);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || !hora || !texto(bruto.local)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || !hora || !(texto(bruto.paroquia) || texto(bruto.local))) {
       console.warn('Data especial ignorada:', bruto);
       return null;
     }
@@ -80,8 +84,9 @@
       data: data,
       hora: hora,
       ate: normalizarHora(bruto.ate),
-      local: texto(bruto.local),
-      paroquia: texto(bruto.paroquia),
+      // Sem "paroquia", o "local" faz as vezes do nome.
+      paroquia: texto(bruto.paroquia) || texto(bruto.local),
+      local: texto(bruto.paroquia) ? texto(bruto.local) : '',
       idIgreja: texto(bruto.id_igreja),
       tipo: texto(bruto.tipo),
       obs: texto(bruto.obs),
@@ -117,8 +122,8 @@
       var itens = (Array.isArray(json.datas) ? json.datas : []).map(limpar)
         .filter(function (i) { return i && i.fim > momento; })
         .sort(function (a, b) {
-          return a.data.localeCompare(b.data) || a.hora.localeCompare(b.hora) ||
-            a.local.localeCompare(b.local, 'pt-BR');
+          // Mesmo dia e hora: fica a ordem do arquivo (o sort é estável).
+          return a.data.localeCompare(b.data) || a.hora.localeCompare(b.hora);
         });
       var dias = [];
       itens.forEach(function (i) {
@@ -136,42 +141,143 @@
     });
   }
 
-  /* <li> de um atendimento:
-       14h30 às 17h30 – Igreja Matriz São João Batista (Paróquia São João Batista)
-       Confissão individual, por agendamento: (31) 3840-2808 */
-  function elItem(i) {
-    var linha = el('p', { classe: 'especial-linha' }, elHora(i.hora));
-    if (i.ate) { linha.appendChild(document.createTextNode(' às ')); linha.appendChild(elHora(i.ate)); }
-    linha.appendChild(document.createTextNode(' – '));
-    linha.appendChild(i.idIgreja ?
-      el('a', { href: 'igreja.html?id=' + encodeURIComponent(i.idIgreja) }, i.local) :
-      document.createTextNode(i.local));
-    if (i.paroquia && i.paroquia !== i.local) {
-      linha.appendChild(document.createTextNode(' (' + i.paroquia + ')'));
-    }
-    var descricao = i.obs || (i.tipo ? 'Confissão ' + i.tipo : '');
-    var tel = linkTelefone(i.telefone);
-    var detalhe = null;
-    if (descricao || tel) {
-      detalhe = el('p', { classe: 'especial-detalhe' }, descricao);
-      if (tel) {
-        detalhe.appendChild(document.createTextNode(descricao ? ': ' : 'Telefone: '));
-        detalhe.appendChild(el('span', { classe: 'linha-telefone' }, tel));
-      }
-    }
-    return el('li', {}, [linha, detalhe]);
+  /* "Paróquia São João Batista (Machado)"; sem local: só a paróquia. */
+  function nomeCompleto(i) {
+    return i.local ? i.paroquia + ' (' + i.local + ')' : i.paroquia;
   }
 
-  /* Bloco de destaque das páginas de confissão. */
-  function montarBloco(caixa, info) {
-    var dentro = el('div', { classe: 'especial-dentro' }, [
+  /* "Quinta-feira, 10/12" */
+  function textoDataCurta(data) {
+    var p = data.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return DIAS[d.getUTCDay()] + ', ' + dois(p[2]) + '/' + dois(p[1]);
+  }
+
+  /* "9h às 11h30" */
+  function elIntervalo(i) {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(elHora(i.hora));
+    if (i.ate) { frag.appendChild(document.createTextNode(' às ')); frag.appendChild(elHora(i.ate)); }
+    return frag;
+  }
+
+  /* Observação em itálico: "Confissão individual..., com agendamento pelo
+     telefone (31) 3840-2808" (telefone como link para ligar). */
+  function elObs(descricao, telefone, classe) {
+    var tel = linkTelefone(telefone);
+    if (!descricao && !tel) { return null; }
+    var p = el('p', { classe: classe }, descricao || 'Telefone:');
+    if (tel) {
+      p.appendChild(document.createTextNode(' '));
+      p.appendChild(el('span', { classe: 'linha-telefone' }, tel));
+    }
+    return p;
+  }
+
+  /* Junta os itens em grupos pela chave, mantendo a ordem de chegada. */
+  function agrupar(itens, chave) {
+    var grupos = [];
+    var porChave = {};
+    itens.forEach(function (i) {
+      var k = chave(i);
+      if (!porChave[k]) { porChave[k] = { chave: k, itens: [] }; grupos.push(porChave[k]); }
+      porChave[k].itens.push(i);
+    });
+    return grupos;
+  }
+
+  var ROTULO_TIPO = {
+    'individual': 'Confissão individual (por agendamento):',
+    'comunitária': 'Confissões comunitárias:'
+  };
+  var ORDEM_TIPO = { 'individual': 0, 'comunitária': 1 };
+
+  /* Página Confissões: um bloco por paróquia, igual aos blocos da lista.
+       Paróquia São João Batista
+       Endereço: ... / Telefone: ...            (de dados/horarios.json)
+       Confissão individual (por agendamento):
+       Quinta-feira, 10/12 - 14h30 às 17h30
+       Sexta-feira, 11/12 - 9h às 11h30 e 14h30 às 17h30
+       Confissão individual, com agendamento pelo telefone (31) ...   (itálico)
+       Confissões comunitárias:
+       Segunda-feira, 21/12 - 19h30 (Machado) e 19h30 (Barreiro) */
+  function blocoParoquia(grupo, igrejas) {
+    var primeiro = grupo.itens[0];
+    var igreja = igrejas[primeiro.idIgreja] || null;
+    var nome = primeiro.paroquia;
+    var dentro = el('div', { classe: 'bloco-dentro' }, el('h3', { classe: 'nome-igreja' },
+      primeiro.idIgreja ? el('a', { href: 'igreja.html?id=' + encodeURIComponent(primeiro.idIgreja) }, nome) : nome));
+    if (igreja && window.Horarios) {
+      window.Horarios.contatoIgreja(igreja).forEach(function (p) { dentro.appendChild(p); });
+    }
+    var tipos = agrupar(grupo.itens, function (i) { return i.tipo; }).sort(function (a, b) {
+      return (a.chave in ORDEM_TIPO ? ORDEM_TIPO[a.chave] : 9) - (b.chave in ORDEM_TIPO ? ORDEM_TIPO[b.chave] : 9);
+    });
+    tipos.forEach(function (t) {
+      dentro.appendChild(el('p', { classe: 'tipo-horarios' }, ROTULO_TIPO[t.chave] || 'Confissões:'));
+      // O local só aparece entre parênteses se houver mais de um neste grupo.
+      var locais = {};
+      t.itens.forEach(function (i) { locais[i.local] = true; });
+      var comLocal = Object.keys(locais).length > 1;
+      var linhas = agrupar(t.itens, function (i) { return i.data; }).map(function (dia) {
+        var li = el('li', {}, [el('time', { datetime: dia.chave }, textoDataCurta(dia.chave)), ' - ']);
+        dia.itens.forEach(function (i, n, todos) {
+          if (n > 0) { li.appendChild(document.createTextNode(n === todos.length - 1 ? ' e ' : ', ')); }
+          li.appendChild(elIntervalo(i));
+          if (comLocal && i.local) { li.appendChild(document.createTextNode(' (' + i.local + ')')); }
+        });
+        return li;
+      });
+      dentro.appendChild(el('ul', { classe: 'linhas-horario' }, linhas));
+      // Cada observação diferente aparece uma vez, embaixo das linhas.
+      agrupar(t.itens.filter(function (i) { return i.obs || i.telefone; }), function (i) {
+        return i.obs + '|' + i.telefone;
+      }).forEach(function (o) {
+        dentro.appendChild(elObs(o.itens[0].obs, o.itens[0].telefone, 'aviso-horarios'));
+      });
+    });
+    return el('div', { classe: 'bloco-especial-item' }, dentro);
+  }
+
+  /* Página Confissões por dia: um bloco por data, como os dias da semana.
+       Quinta-feira, 10 de dezembro
+       14h30 às 17h30
+         Paróquia São João Batista (Igreja Matriz)
+         Confissão individual, com agendamento pelo telefone (31) ...  (itálico) */
+  function blocoData(dia) {
+    var dentro = el('div', { classe: 'bloco-dentro' },
+      el('h3', { classe: 'titulo-dia' }, el('time', { datetime: dia.data }, textoData(dia.data))));
+    agrupar(dia.itens, function (i) { return i.hora + '-' + (i.ate || ''); }).forEach(function (g) {
+      dentro.appendChild(el('h4', { classe: 'hora-dia' }, elIntervalo(g.itens[0])));
+      dentro.appendChild(el('ul', { classe: 'igrejas-hora' }, g.itens.map(function (i) {
+        var nome = nomeCompleto(i);
+        return el('li', {}, [
+          i.idIgreja ? el('a', { href: 'igreja.html?id=' + encodeURIComponent(i.idIgreja) }, nome) : nome,
+          elObs(i.obs || (i.tipo ? 'Confissão ' + i.tipo : ''), i.telefone, 'obs especial-obs')
+        ]);
+      })));
+    });
+    return el('div', { classe: 'bloco-especial-item' }, dentro);
+  }
+
+  /* Bloco das páginas de confissão: título, frase e os blocos lilases
+     (por paróquia em Confissões; por data em Confissões por dia). */
+  function montarBloco(caixa, info, igrejas) {
+    var porDia = document.body.getAttribute('data-pagina') === 'confissoes-por-dia';
+    var blocos;
+    if (porDia) {
+      blocos = info.dias.map(blocoData);
+    } else {
+      var todos = [];
+      info.dias.forEach(function (d) { todos = todos.concat(d.itens); });
+      blocos = agrupar(todos, function (i) { return i.idIgreja || i.paroquia; })
+        .sort(function (a, b) { return a.itens[0].paroquia.localeCompare(b.itens[0].paroquia, 'pt-BR'); })
+        .map(function (g) { return blocoParoquia(g, igrejas); });
+    }
+    var cabeca = el('div', { classe: 'especial-dentro' }, [
       el('h2', { classe: 'titulo-secao especial-titulo', id: 'titulo-' + info.id }, info.titulo),
       info.frase ? el('p', { classe: 'especial-frase' }, info.frase) : null
     ]);
-    info.dias.forEach(function (dia) {
-      dentro.appendChild(el('h3', { classe: 'especial-dia' }, el('time', { datetime: dia.data }, textoData(dia.data))));
-      dentro.appendChild(el('ul', { classe: 'especial-lista' }, dia.itens.map(elItem)));
-    });
     // Se a página já foi para outro ponto (ex.: #quarta), volta a ele depois
     // de o bloco entrar em cima, para não deslocar o que a pessoa está vendo.
     var alvo = location.hash.length > 1 && decodeURIComponent(location.hash.slice(1)) !== info.id ?
@@ -179,7 +285,7 @@
     caixa.textContent = '';
     caixa.appendChild(el('section', {
       classe: 'bloco-especial', id: info.id, tabindex: '-1', 'aria-labelledby': 'titulo-' + info.id
-    }, dentro));
+    }, [cabeca, el('div', { classe: 'especial-blocos' }, blocos)]));
     caixa.hidden = false;
     // Veio pelo link do Início (confissoes.html#advento): o bloco só existe
     // agora, então o navegador não conseguiu ir sozinho até ele.
@@ -205,7 +311,15 @@
 
   carregar().then(function (info) {
     if (!info.dias.length) { return; }   // nada pela frente: nada aparece
-    if (bloco) { montarBloco(bloco, info); }
+    if (bloco) {
+      // Endereço e telefone de cada paróquia vêm de dados/horarios.json.
+      var horarios = window.Horarios ? window.Horarios.carregar().catch(function () { return null; }) : Promise.resolve(null);
+      horarios.then(function (dados) {
+        var igrejas = {};
+        ((dados && dados.igrejas) || []).forEach(function (ig) { igrejas[ig.id] = ig; });
+        montarBloco(bloco, info, igrejas);
+      });
+    }
     if (chamada) { montarChamada(chamada, info); }
   }).catch(function (erro) {
     console.error(erro);   // sem o arquivo: a página segue normal, sem o bloco

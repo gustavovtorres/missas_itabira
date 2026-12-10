@@ -1261,7 +1261,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
   .pular, .cabecalho, .rodape, .hero, .cartoes, .cartoes-largos, .faixa-ajude, .faixa-site-atualizado,
   .botao, button, .acoes-exame { display: none !important; }
   .faixa { background: none; color: #000; text-align: left; min-height: 0; }
-  .bloco-igreja { background: none !important; }
+  .bloco-igreja, .bloco-especial-item { background: none !important; }
   .faixa-titulo { color: #000; }
   .retrateis { display: none !important; }
   .conteudo { max-width: none; padding: 0; }
@@ -1283,7 +1283,7 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .especial-dentro {
   max-width: 42rem;
   margin: 0 auto;
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.9rem 1rem 0.7rem;
   font-size: 0.85rem;           /* 17px, como as listas de horários */
   line-height: 1.25;
 }
@@ -1291,24 +1291,16 @@ section:first-child > .titulo-secao:first-child { margin-top: 0; }
 .especial-titulo { margin: 0 0 0.6rem; font-size: 1.25rem; }
 .especial-titulo::after { margin-top: 0.4rem; }
 .especial-frase { font-style: italic; }
-.especial-dia {
-  margin: 0.8rem 0 0.15rem;
-  font-family: var(--serifa);
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-}
-.especial-lista { margin: 0; padding: 0; list-style: none; }
-.especial-lista li { margin: 0 0 0.3rem; }
-.especial-linha { font-weight: 700; color: var(--azul); }
-.especial-linha a {
-  padding: 0.35rem 0;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  text-decoration-color: rgba(31, 48, 73, 0.6);
-}
-.especial-detalhe { font-style: italic; }
+/* Blocos lilases, no mesmo formato dos blocos de igreja das listas (mesmo
+   espaçamento e tamanhos), com fundo alternado entre dois tons de lilás
+   bem claro, para diferenciar dos blocos bege dos horários de sempre.
+   Confissões: um bloco por paróquia; Confissões por dia: um por data.
+   Contraste no tom mais escuro: azul 10:1, texto 12:1. */
+.especial-blocos { border-top: 1px solid var(--roxo); }
+.bloco-especial-item { background: var(--lilas); }
+.bloco-especial-item:nth-child(odd) { background: #e8def2; }
+/* Observação na página por dia: em itálico, na linha de baixo da paróquia */
+.especial-obs { margin: 0; }
 
 /* Início: faixa pequena e discreta com o link para o bloco */
 .chamada-especial {

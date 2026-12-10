@@ -93,8 +93,8 @@ Jesus ainda não tem horários: aparece com "Horários ainda não informados".
 Horários que **não** se repetem toda semana (ex.: mutirões de confissão antes
 do Natal ou da Páscoa) ficam em [`dados/datas-especiais.json`](dados/datas-especiais.json).
 Eles aparecem num bloco lilás, "CONFISSÕES NO ADVENTO E NATAL", no alto das
-páginas Confissões e Confissões por dia, agrupados por dia ("Quinta-feira,
-10 de dezembro"). O Início ganha uma faixa pequena com o link para esse
+páginas Confissões (um bloco por paróquia) e Confissões por dia (um bloco
+por data, "Quinta-feira, 10 de dezembro"). O Início ganha uma faixa pequena com o link para esse
 bloco (`confissoes.html#advento`).
 
 Cada atendimento **some sozinho** depois do horário de fim (sem hora de
@@ -118,21 +118,26 @@ No arquivo `dados/datas-especiais.json`:
 
 ```json
 { "data": "2027-03-20", "hora": "14:30", "ate": "17:30",
-  "local": "Igreja Matriz São João Batista", "paroquia": "Paróquia São João Batista",
+  "paroquia": "Paróquia São João Batista", "local": "Igreja Matriz",
   "id_igreja": "paroquia-sao-joao-batista", "tipo": "individual",
-  "obs": "Confissão individual, por agendamento", "telefone": "(31) 3840-2808" }
+  "obs": "Confissão individual, com agendamento pelo telefone", "telefone": "(31) 3840-2808" }
 ```
 
-- `data` (AAAA-MM-DD), `hora` e `local` são obrigatórios;
-- `ate` (hora de fim), `paroquia`, `obs`, `telefone` e `id_igreja` são
-  opcionais;
-- `tipo`: `"individual"` ou `"comunitária"`. A linha em itálico mostra a
-  `obs`; sem `obs`, mostra "Confissão individual" / "Confissão comunitária".
-  Com `telefone`, ele vem no fim, como link para ligar;
-- `id_igreja`: o `id` da igreja em `dados/horarios.json`; com ele, o nome
-  do local vira link para a página da igreja (endereço e mapa);
-- se `local` e `paroquia` forem iguais, a paróquia não se repete entre
-  parênteses;
+- `data` (AAAA-MM-DD), `hora` e `paroquia` são obrigatórios;
+- `local` (opcional): aparece entre parênteses depois da paróquia, ex.:
+  `"paroquia": "Paróquia São João Batista", "local": "Machado"` →
+  "Paróquia São João Batista (Machado)". Sem `local`, só a paróquia;
+- `ate` (hora de fim), `obs`, `telefone` e `id_igreja` são opcionais;
+- `tipo`: `"individual"` ou `"comunitária"`. Na página Confissões, cada
+  paróquia ganha um bloco com "Confissão individual (por agendamento):" e/ou
+  "Confissões comunitárias:" e uma linha por data ("Quinta-feira, 10/12 -
+  14h30 às 17h30"). A `obs` aparece uma vez, em itálico, embaixo das linhas;
+  com `telefone`, ele vem logo depois, como link para ligar (escreva a `obs`
+  terminando em "pelo telefone", por exemplo). Em Confissões por dia, sem
+  `obs`, aparece "Confissão individual" / "Confissão comunitária";
+- `id_igreja`: o `id` da paróquia em `dados/horarios.json`; com ele, o nome
+  vira link para a página da paróquia, e o bloco mostra o endereço e o
+  telefone cadastrados lá;
 - dois horários no mesmo dia (ex.: 9h às 11h30 e 14h30 às 17h30) são dois
   itens: cada um sai da lista depois do seu fim.
 
